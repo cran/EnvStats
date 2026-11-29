@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Trend tests and serial correlation</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Trend tests and serial correlation</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#serialcorrelationtest" id="toc-serialcorrelationtest">serialCorrelationTest</a></li>
+<li><a href="#kendalltrendtest" id="toc-kendalltrendtest">kendallTrendTest</a></li>
+<li><a href="#kendallseasonaltrendtest" id="toc-kendallseasonaltrendtest">kendallSeasonalTrendTest</a></li>
+</ul>
+</div>
+
+<p>This vignette describes tests for serial correlation and monotonic
+trends, including seasonal Kendall tests and adjustments for serial
+dependence. It explains the test statistics, slope estimates, and
+assumptions used when analysing observations collected over time.</p>
+<p>Related vignettes:</p>
+<ul>
+<li><a href="power-and-study-design.html">Statistical power and study
+design</a></li>
+<li><a href="nonparametric-methods.html">Nonparametric estimation and
+two-sample tests</a></li>
+<li><a href="distribution-diagnostics.html">Distribution diagnostics,
+transformations, and probability plots</a></li>
+</ul>
+<p>For planning a study to detect a linear trend, see <a href="power-and-study-design.html#lineartrendtestpower">linear trend
+test power</a>.</p>
+<div id="serialcorrelationtest" class="section level2">
+<h2>serialCorrelationTest</h2>
+<p>Help topic: <a href="../help/serialCorrelationTest"><code>serialCorrelationTest</code></a>.</p>
+<p>Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote <span class="math inline">\(n\)</span> observations
+from a stationary time series sampled at equispaced points in time with
+normal (Gaussian) errors. The function
+<code>serialCorrelationTest</code> tests the null hypothesis:</p>
+<p><span class="math display">\[H_0: \rho_1 = 0 \;\;\;\;\;\;
+(1)\]</span></p>
+<p>where <span class="math inline">\(\rho_1\)</span> denotes the true
+lag-1 autocorrelation (also called the lag-1 serial correlation
+coefficient). Actually, the null hypothesis is that the lag-<span class="math inline">\(k\)</span> autocorrelation is 0 for all values of
+<span class="math inline">\(k\)</span> greater than 0 (i.e., the time
+series is purely random).</p>
+<p>In the case when the argument <code>x</code> is a linear model, the
+function <code>serialCorrelationTest</code> tests the null hypothesis
+(1) for the residuals.</p>
+<p>The three possible alternative hypotheses are the upper one-sided
+alternative (<code>alternative=&quot;greater&quot;</code>):</p>
+<p><span class="math display">\[H_a: \rho_1 &gt; 0 \;\;\;\;\;\;
+(2)\]</span></p>
+<p>the lower one-sided alternative
+(<code>alternative=&quot;less&quot;</code>):</p>
+<p><span class="math display">\[H_a: \rho_1 &lt; 0 \;\;\;\;\;\;
+(3)\]</span></p>
+<p>and the two-sided alternative:</p>
+<p><span class="math display">\[H_a: \rho_1 \ne 0 \;\;\;\;\;\;
+(4)\]</span></p>
+<p><strong>Testing the Null Hypothesis of No Lag-1
+Autocorrelation</strong><br />
+There are several possible methods for testing the null hypothesis (1)
+versus any of the three alternatives (2)-(4). The function
+<code>serialCorrelationTest</code> allows you to use one of three
+possible tests:</p>
+<ul>
+<li>The rank von Neuman ratio test.</li>
+<li>The test based on the normal approximation for the distribution of
+the Yule-Walker estimate of lag-one correlation.</li>
+<li>The test based on the normal approximation for the distribution of
+the maximum likelihood estimate (MLE) of lag-one correlation.</li>
+</ul>
+<p>Each of these tests is described below.</p>
+<p><em>Test Based on Yule-Walker Estimate</em>
+(<code>test=&quot;AR1.yw&quot;</code>)<br />
+The Yule-Walker estimate of the lag-1 autocorrelation is given by:</p>
+<p><span class="math display">\[\hat{\rho}_1 =
+\frac{\hat{\gamma}_1}{\hat{\gamma}_0} \;\;\;\;\;\; (5)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\gamma}_k = \frac{1}{n}
+\sum_{t=1}^{n-k} (x_t - \bar{x})(x_{t+k} - \bar{x}) \;\;\;\;\;\;
+(6)\]</span></p>
+<p>is the estimate of the lag-<span class="math inline">\(k\)</span>
+autocovariance. (This estimator does not allow for missing values.)</p>
+<p>Under the null hypothesis (1), the estimator of lag-1 correlation in
+Equation (5) is approximately distributed as a normal (Gaussian) random
+variable with mean 0 and variance given by:</p>
+<p><span class="math display">\[Var(\hat{\rho}_1) \approx \frac{1}{n}
+\;\;\;\;\;\; (7)\]</span></p>
+<p>(Box and Jenkins, 1976, pp.34-35). Thus, the null hypothesis (1) can
+be tested with the statistic</p>
+<p><span class="math display">\[z = \sqrt{n} \hat{\rho_1} \;\;\;\;\;\;
+(8)\]</span></p>
+<p>which is distributed approximately as a standard normal random
+variable under the null hypothesis that the lag-1 autocorrelation is
+0.</p>
+<p><em>Test Based on the MLE</em> (<code>test=&quot;AR1.mle&quot;</code>)<br />
+The function <code>serialCorrelationTest</code> the R function
+<code>arima</code> to compute the MLE of the lag-one autocorrelation and
+the estimated variance of this estimator. As for the test based on the
+Yule-Walker estimate, the z-statistic is computed as the estimated
+lag-one autocorrelation divided by the square root of the estimated
+variance.</p>
+<p><em>Test Based on Rank von Neumann Ratio</em>
+(<code>test=&quot;rank.von.Neumann&quot;</code>)<br />
+The null distribution of the serial correlation coefficient may be badly
+affected by departures from normality in the underlying process (Cox,
+1966; Bartels, 1977). It is therefore a good idea to consider using a
+nonparametric test for randomness if the normality of the underlying
+process is in doubt (Bartels, 1982).</p>
+<p>Wald and Wolfowitz (1943) introduced the rank serial correlation
+coefficient, which for lag-1 autocorrelation is simply the Yule-Walker
+estimate (Equation (5) above) with the actual observations replaced with
+their ranks.</p>
+<p>von Neumann et al. (1941) introduced a test for randomness in the
+context of testing for trend in the mean of a process. Their statistic
+is given by:</p>
+<p><span class="math display">\[V = \frac{\sum_{i=1}^{n-1}(x_i -
+x_{i+1})^2}{\sum_{i=1}^n (x_i - \bar{x})^2} \;\;\;\;\;\;
+(9)\]</span></p>
+<p>which is the ratio of the square of successive differences to the
+usual sums of squared deviations from the mean. This statistic is
+bounded between 0 and 4, and for a purely random process is symmetric
+about 2. Small values of this statistic indicate possible positive
+autocorrelation, and large values of this statistics indicate possible
+negative autocorrelation. Durbin and Watson (1950, 1951, 1971) proposed
+using this statistic in the context of checking the independence of
+residuals from a linear regression model and provided tables for the
+distribution of this statistic. This statistic is therefore often called
+the “Durbin-Watson statistic” (Draper and Smith, 1998, p.181).</p>
+<p>The rank version of the von Neumann ratio statistic is given by:</p>
+<p><span class="math display">\[V_{rank} = \frac{\sum_{i=1}^{n-1}(R_i -
+R_{i+1})^2}{\sum_{i=1}^n (R_i - \bar{R})^2} \;\;\;\;\;\;
+(10)\]</span></p>
+<p>where <span class="math inline">\(R_i\)</span> denotes the rank of
+the <span class="math inline">\(i\)</span>’th observation (Bartels,
+1982). (This test statistic does not allow for missing values.) In the
+absence of ties, the denominator of this test statistic is equal to</p>
+<p><span class="math display">\[\sum_{i=1}^n (R_i - \bar{R})^2 =
+\frac{n(n^2 - 1)}{12} \;\;\;\;\;\; (11)\]</span></p>
+<p>The range of the <span class="math inline">\(V_{rank}\)</span> test
+statistic is given by:</p>
+<p><span class="math display">\[[\frac{12}{(n)(n+1)} , 4 -
+\frac{12}{(n)(n+1)}] \;\;\;\;\;\; (12)\]</span></p>
+<p>if n is even, with a negligible adjustment if n is odd (Bartels,
+1982), so asymptotically the range is from 0 to 4, just as for the <span class="math inline">\(V\)</span> test statistic in Equation (9)
+above.</p>
+<p>Bartels (1982) shows that asymptotically, the rank von Neumann ratio
+statistic is a linear transformation of the rank serial correlation
+coefficient, so any asymptotic results apply to both statistics.</p>
+<p>For any fixed sample size <span class="math inline">\(n\)</span>, the
+exact distribution of the <span class="math inline">\(V_{rank}\)</span>
+statistic in Equation (10) above can be computed by simply computing the
+value of <span class="math inline">\(V_{rank}\)</span> for all possible
+permutations of the serial order of the ranks. Based on this exact
+distribution, Bartels (1982) presents a table of critical values for the
+numerator of the RVN statistic for sample sizes between 4 and 10.</p>
+<p>Determining the exact distribution of <span class="math inline">\(V_{rank}\)</span> becomes impractical as the
+sample size increases. For values of n between 10 and 100, Bartels
+(1982) approximated the distribution of <span class="math inline">\(V_{rank}\)</span> by a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> over the range 0 to 4 with shape parameters
+<code>shape1=</code><span class="math inline">\(\nu\)</span> and
+<code>shape2=</code><span class="math inline">\(\omega\)</span> and:</p>
+<p><span class="math display">\[\nu = \omega =
+\frac{5n(n+1)(n-1)^2}{2(n-2)(5n^2 - 2n - 9)} - \frac{1}{2} \;\;\;\;\;\;
+(13)\]</span></p>
+<p>Bartels (1982) checked this approximation by simulating the
+distribution of <span class="math inline">\(V_{rank}\)</span> for <span class="math inline">\(n=25\)</span> and <span class="math inline">\(n=50\)</span> and comparing the empirical
+quantiles at <span class="math inline">\(0.005\)</span>, <span class="math inline">\(0.01\)</span>, <span class="math inline">\(0.025\)</span>, <span class="math inline">\(0.05\)</span>, and <span class="math inline">\(0.1\)</span> with the approximated quantiles based
+on the beta distribution. He found that the quantiles agreed to 2
+decimal places for eight of the 10 values, and differed by <span class="math inline">\(0.01\)</span> for the other two values.</p>
+<p><strong>Note</strong>: The definition of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> assumes the random variable ranges from 0 to 1. This
+definition can be generalized as follows. Suppose the random variable
+<span class="math inline">\(Y\)</span> has a beta distribution over the
+range <span class="math inline">\(a \le y \le b\)</span>, with shape
+parameters <span class="math inline">\(\nu\)</span> and <span class="math inline">\(\omega\)</span>. Then the random variable <span class="math inline">\(X\)</span> defined as:</p>
+<p><span class="math display">\[X = \frac{Y-a}{b-a} \;\;\;\;\;\;
+(14)\]</span></p>
+<p>has the “standard beta distribution” as described in the help file
+for Beta (Johnson et al., 1995, p.210).</p>
+<p>Bartels (1982) shows that asymptotically, <span class="math inline">\(V_{rank}\)</span> has normal distribution with
+mean 2 and variance <span class="math inline">\(4/n\)</span>, but notes
+that a slightly better approximation is given by using a variance of
+<span class="math inline">\(20/(5n + 7)\)</span>.</p>
+<p>To test the null hypothesis (1) when
+<code>test=&quot;rank.von.Neumann&quot;</code>, the function<br />
+<code>serialCorrelationTest</code> does the following:</p>
+<ul>
+<li>When the sample size is between 3 and 10, the exact distribution of
+<span class="math inline">\(V_{rank}\)</span> is used to compute the
+p-value.</li>
+<li>When the sample size is between 11 and 100, the beta approximation
+to the distribution of <span class="math inline">\(V_{rank}\)</span> is
+used to compute the p-value.</li>
+<li>When the sample size is larger than 100, the normal approximation to
+the distribution of <span class="math inline">\(V_{rank}\)</span> is
+used to compute the p-value. (This uses the variance <span class="math inline">\(20/(5n + 7)\)</span>.)</li>
+</ul>
+<p>When ties are present in the observations and midranks are used for
+the tied observations, the distribution of the <span class="math inline">\(V_{rank}\)</span> statistic based on the
+assumption of no ties is not applicable. If the number of ties is small,
+however, they may not grossly affect the assumed p-value.</p>
+<p>When ties are present, the function
+<code>serialCorrelationTest</code> issues a warning. When the sample
+size is between 3 and 10, the p-value is computed based on rounding up
+the computed value of <span class="math inline">\(V_{rank}\)</span> to
+the nearest possible value that could be observed in the case of no
+ties.</p>
+<p><strong>Computing a Confidence Interval for the Lag-1
+Autocorrelation</strong><br />
+The function <code>serialCorrelationTest</code> computes an approximate
+<span class="math inline">\(100(1-\alpha)\%\)</span> confidence interval
+for the lag-1 autocorrelation as follows:</p>
+<p><span class="math display">\[[\hat{\rho}_1 -
+z_{1-\alpha/2}\hat{\sigma}_{\hat{\rho}_1},  \hat{\rho}_1 +
+z_{1-\alpha/2}\hat{\sigma}_{\hat{\rho}_1}] \;\;\;\;\;\;
+(15)\]</span></p>
+<p>where <span class="math inline">\(\hat{\sigma}_{\hat{\rho}_1}\)</span> denotes the
+estimated standard deviation of the estimated of lag-1 autocorrelation
+and <span class="math inline">\(z_p\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of the standard <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a>.</p>
+<p>When <code>test=&quot;AR1.yw&quot;</code> or
+<code>test=&quot;rank.von.Neumann&quot;</code>, the Yule-Walker estimate of lag-1
+autocorrelation is used and the variance of the estimated lag-1
+autocorrelation is approximately:</p>
+<p><span class="math display">\[Var(\hat{\rho}_1) \approx \frac{1}{n} (1
+- \rho_1^2) \;\;\;\;\;\; (16)\]</span></p>
+<p>(Box and Jenkins, 1976, p.34), so</p>
+<p><span class="math display">\[\hat{\sigma}_{\hat{\rho}_1} =
+\sqrt{\frac{1 - \hat{\rho}_1^2}{n}} \;\;\;\;\;\; (17)\]</span></p>
+<p>When <code>test=&quot;AR1.mle&quot;</code>, the MLE of the lag-1
+autocorrelation is used, and its standard deviation is estimated with
+the square root of the estimated variance returned by
+<code>arima</code>.</p>
+</div>
+<div id="kendalltrendtest" class="section level2">
+<h2>kendallTrendTest</h2>
+<p>Help topic: <a href="../help/kendallTrendTest"><code>kendallTrendTest</code></a>.</p>
+<p><code>kendallTrendTest</code> performs Kendall’s nonparametric test
+for a monotonic trend, which is a special case of the test for
+independence based on Kendall’s tau statistic (see
+<code>cor.test</code>). The slope is estimated using the method of Theil
+(1950) and Sen (1968). When <code>ci.slope=TRUE</code>, the confidence
+interval for the slope is computed using Gilbert’s (1987) Modification
+of the Theil/Sen Method.</p>
+<p>Kendall’s test for a monotonic trend is a special case of the test
+for independence based on Kendall’s tau statistic. The first section
+below explains the general case of testing for independence. The second
+section explains the special case of testing for monotonic trend. The
+last section explains how a simple linear regression model is a special
+case of a monotonic trend and how the slope may be estimated.</p>
+<p><strong>The General Case of Testing for Independence</strong></p>
+<p><em>Definition of Kendall’s Tau</em><br />
+Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> denote two continuous random variables
+with some joint (bivariate) distribution. Let <span class="math inline">\((X_1, Y_1), (X_2, Y_2), \ldots, (X_n,
+Y_n)\)</span> denote a set of <span class="math inline">\(n\)</span>
+bivariate observations from this distribution, and assume these
+bivariate observations are mutually independent. Kendall (1938, 1975)
+proposed a test for the hypothesis that the <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> random variables are independent based
+on estimating the following quantity:</p>
+<p><span class="math display">\[\tau = \{ 2 Pr[(X_2 - X_1)(Y_2 - Y_1)
+&gt; 0] \} - 1 \;\;\;\;\;\; (1)\]</span></p>
+<p>The quantity in Equation (1) is called Kendall’s tau, although this
+term is more often applied to the estimate of <span class="math inline">\(\tau\)</span> (see Equation (2) below). If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\tau=0\)</span>. Furthermore, for most
+distributions of interest, if <span class="math inline">\(\tau=0\)</span> then the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. (It can be shown that
+there exist some distributions for which <span class="math inline">\(\tau=0\)</span> and the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not independent; see Hollander and
+Wolfe (1999, p.364)).</p>
+<p>Note that Kendall’s tau is similar to a correlation coefficient in
+that <span class="math inline">\(-1 \le \tau \le 1\)</span>. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> always vary in the same direction, that
+is if <span class="math inline">\(X_1 &lt; X_2\)</span> always implies
+<span class="math inline">\(Y_1 &lt; Y_2\)</span>, then <span class="math inline">\(\tau = 1\)</span>. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> always vary in the opposite direction,
+that is if <span class="math inline">\(X_1 &lt; X_2\)</span> always
+implies <span class="math inline">\(Y_1 &gt; Y_2\)</span>, then <span class="math inline">\(\tau = -1\)</span>. If <span class="math inline">\(\tau &gt; 0\)</span>, this indicates <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are positively associated. If <span class="math inline">\(\tau &lt; 0\)</span>, this indicates <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are negatively associated.</p>
+<p><em>Estimating Kendall’s Tau</em><br />
+The quantity in Equation (1) can be estimated by:</p>
+<p><span class="math display">\[\hat{\tau} = \frac{2S}{n(n-1)}
+\;\;\;\;\;\; (2)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[S = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n}
+sign[(X_j - X_i)(Y_j - Y_i)] \;\;\;\;\;\; (3)\]</span></p>
+<p>and <span class="math inline">\(sign()\)</span> denotes the
+<code>sign</code> function:</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(-1\)</span>
+</td>
+<td>
+<span class="math inline">\(x &lt; 0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(sign(x) =\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(x = 0 \;\;\;\;\;\; (4)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(x &gt; 0\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>(Hollander and Wolfe, 1999, Chapter 8; Conover, 1980, pp.256–260;
+Gilbert, 1987, Chapter 16; Helsel and Hirsch, 1992, pp.212–216; Gibbons
+et al., 2009, Chapter 11). The quantity defined in Equation (2) is
+called Kendall’s rank correlation coefficient or more often Kendall’s
+tau.</p>
+<p>Note that the quantity <span class="math inline">\(S\)</span> defined
+in Equation (3) is equal to the number of concordant pairs minus the
+number of discordant pairs. Hollander and Wolfe (1999, p.364) use the
+notation <span class="math inline">\(K\)</span> instead of <span class="math inline">\(S\)</span>, and Conover (1980, p.257) uses the
+notation <span class="math inline">\(T\)</span>.</p>
+<p><em>Testing the Null Hypothesis of Independence</em><br />
+The null hypothesis <span class="math inline">\(H_0: \tau = 0\)</span>,
+can be tested using the statistic <span class="math inline">\(S\)</span>
+defined in Equation (3) above. Tables of the distribution of <span class="math inline">\(S\)</span> for small samples are given in
+Hollander and Wolfe (1999), Conover (1980, pp.458–459), Gilbert (1987,
+p.272), Helsel and Hirsch (1992, p.469), and Gibbons (2009, p.210). The
+function <code>kendallTrendTest</code> uses the large sample
+approximation to the distribution of <span class="math inline">\(S\)</span> under the null hypothesis, which is
+given by:</p>
+<p><span class="math display">\[z = \frac{S - E(S)}{\sqrt{Var(S)}}
+\;\;\;\;\;\; (5)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[E(S) = 0 \;\;\;\;\;\; (6)\]</span></p>
+<p><span class="math display">\[Var(S) = \frac{n(n-1)(2n+5)}{18}
+\;\;\;\;\;\; (7)\]</span></p>
+<p>Under the null hypothesis, the quantity <span class="math inline">\(z\)</span> defined in Equation (5) is
+approximately distributed as a standard normal random variable.</p>
+<p>Both Kendall (1975) and Mann (1945) show that the normal
+approximation is excellent even for samples as small as <span class="math inline">\(n=10\)</span>, provided that the following
+continuity correction is used:</p>
+<p><span class="math display">\[z = \frac{S - sign(S)}{\sqrt{Var(S)}}
+\;\;\;\;\;\; (8)\]</span></p>
+<p>The function <code>kendallTrendTest</code> performs the usual
+one-sample z-test using the statistic computed in Equation (8) or
+Equation (5). The argument <code>correct</code> determines which
+equation is used to compute the z-statistic. By default,
+<code>correct=TRUE</code> so Equation (8) is used.</p>
+<p>In the case of tied observations in either the observed <span class="math inline">\(X\)</span>’s and/or observed <span class="math inline">\(Y\)</span>’s, the formula for the variance of
+<span class="math inline">\(S\)</span> given in Equation (7) must be
+modified as follows:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(Var(S) =\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{n(n-1)(2n+5)}{18} -\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{\sum_{i=1}^{g} t_i(t_i-1)(2t_i+5)}{18}
+-\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{\sum_{j=1}^{h} u_j(u_j-1)(2u_j+5)}{18}
++\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{[\sum_{i=1}^{g}
+t_i(t_i-1)(t_i-2)][\sum_{j=1}^{h} u_j(u_j-1)(u_j-2)]}{9n(n-1)(n-2)}
++\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{[\sum_{i=1}^{g}
+t_i(t_i-1)][\sum_{j=1}^{h} u_j(u_j-1)]}{2n(n-1)} \;\;\;\;\;\;
+(9)\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>where <span class="math inline">\(g\)</span> is the number of tied
+groups in the <span class="math inline">\(X\)</span> observations, <span class="math inline">\(t_i\)</span> is the size of the <span class="math inline">\(i\)</span>’th tied group in the <span class="math inline">\(X\)</span> observations, <span class="math inline">\(h\)</span> is the number of tied groups in the
+<span class="math inline">\(Y\)</span> observations, and <span class="math inline">\(u_j\)</span> is the size of the <span class="math inline">\(j\)</span>’th tied group in the <span class="math inline">\(Y\)</span> observations. In the case of no ties in
+either the <span class="math inline">\(X\)</span> or <span class="math inline">\(Y\)</span> observations, Equation (9) reduces to
+Equation (7).</p>
+<p><strong>The Special Case of Testing for Monotonic
+Trend</strong><br />
+Often in environmental sampling, observations are taken periodically
+over time (Hirsch et al., 1982; van Belle and Hughes, 1984; Hirsch and
+Slack, 1984). In this case, the random variables <span class="math inline">\(Y_1, Y_2, \ldots, Y_n\)</span> can be thought of
+as representing the observations, and the variables <span class="math inline">\(X_1, X_2, \ldots, X_n\)</span> are no longer
+random but represent the time at which the <span class="math inline">\(i\)</span>’th observation was taken. If the
+observations are equally spaced over time, then it is useful to make the
+simplification <span class="math inline">\(X_i = i\)</span> for <span class="math inline">\(i = 1, 2, \ldots, n\)</span>. This is in fact the
+default value of the argument <code>x</code> for the function
+<code>kendallTrendTest</code>.</p>
+<p>In the case where the <span class="math inline">\(X\)</span>’s
+represent time and are all distinct, the test for independence between
+<span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is equivalent to testing for a
+monotonic trend in <span class="math inline">\(Y\)</span>, and the test
+statistic <span class="math inline">\(S\)</span> simplifies to:</p>
+<p><span class="math display">\[S = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n}
+sign(Y_j - Y_i) \;\;\;\;\;\; (10)\]</span></p>
+<p>Also, the formula for the variance of <span class="math inline">\(S\)</span> in the presence of ties (under the null
+hypothesis <span class="math inline">\(H_0: \tau = 0\)</span>)
+simplifies to:</p>
+<p><span class="math display">\[Var(S) = \frac{n(n-1)(2n+5)}{18} -
+\frac{\sum_{j=1}^{h} u_j(u_j-1)(2u_j+5)}{18} \;\;\;\;\;\;
+(11)\]</span></p>
+<p>A form of the test statistic <span class="math inline">\(S\)</span>
+in Equation (10) was introduced by Mann (1945).</p>
+<p><strong>The Special Case of a Simple Linear Model: Estimating the
+Slope</strong><br />
+Consider the simple linear regression model</p>
+<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \epsilon_i
+\;\;\;\;\;\; (12)\]</span></p>
+<p>where <span class="math inline">\(\beta_0\)</span> denotes the
+intercept, <span class="math inline">\(\beta_1\)</span> denotes the
+slope, <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, and the
+<span class="math inline">\(\epsilon\)</span>’s are assumed to be
+independent and identically distributed random variables from the same
+distribution. This is a special case of dependence between the <span class="math inline">\(X\)</span>’s and the <span class="math inline">\(Y\)</span>’s, and the null hypothesis of a zero
+slope can be tested using Kendall’s test statistic <span class="math inline">\(S\)</span> (Equation (3) or (10) above) and the
+associated z-statistic (Equation (5) or (8) above) (Hollander and Wolfe,
+1999, pp.415–420).</p>
+<p>Theil (1950) proposed the following nonparametric estimator of the
+slope:</p>
+<p><span class="math display">\[\hat{\beta}_1 = Median(\frac{Y_j -
+Y_i}{X_j - X_i}); \;\; i &lt; j \;\;\;\;\;\; (13)\]</span></p>
+<p>Note that the computation of the estimated slope involves
+computing</p>
+<p><span class="math display">\[N = {n \choose 2} = \frac{n(n-1)}{2}
+\;\;\;\;\;\; (14)\]</span></p>
+<p>“two-point” estimated slopes (assuming no tied <span class="math inline">\(X\)</span> values), and taking the median of these
+N values.</p>
+<p>Sen (1968) generalized this estimator to the case where there are
+possibly tied observations in the <span class="math inline">\(X\)</span>’s. In this case, Sen simply ignores the
+two-point estimated slopes where the <span class="math inline">\(X\)</span>’s are tied and computes the median
+based on the remaining <span class="math inline">\(N&#39;\)</span>
+two-point estimated slopes. That is, Sen’s estimator is given by:</p>
+<p><span class="math display">\[\hat{\beta}_1 = Median(\frac{Y_j -
+Y_i}{X_j - X_i}); \;\; i &lt; j, X_i \ne X_j  \;\;\;\;\;\;
+(15)\]</span></p>
+<p>(Hollander and Wolfe, 1999, pp.421–422).</p>
+<p>Conover (1980, p. 267) suggests the following estimator for the
+intercept:</p>
+<p><span class="math display">\[\hat{\beta}_0 = Y_{0.5} - \hat{\beta}_1
+X_{0.5} \;\;\;\;\;\; (16)\]</span></p>
+<p>where <span class="math inline">\(X_{0.5}\)</span> and <span class="math inline">\(Y_{0.5}\)</span> denote the sample medians of the
+<span class="math inline">\(X\)</span>’s and <span class="math inline">\(Y\)</span>’s, respectively. With these estimators
+of slope and intercept, the estimated regression line passes through the
+point <span class="math inline">\((X_{0.5}, Y_{0.5})\)</span>.</p>
+<p><strong>NOTE:</strong> The function <code>kendallTrendTest</code>
+always returns estimates of slope and intercept assuming a linear model
+(Equation (12)), while the p-value is based on Kendall’s tau, which is
+testing for the broader alternative of any kind of dependence between
+the <span class="math inline">\(X\)</span>’s and <span class="math inline">\(Y\)</span>’s.</p>
+<p><em>Confidence Interval for the Slope</em><br />
+Theil (1950) and Sen (1968) proposed methods to compute a confidence
+interval for the true slope, assuming the linear model of Equation (12)
+(see Hollander and Wolfe, 1999, pp.421-422). Gilbert (1987, p.218)
+illustrates a simpler method than the one given by Sen (1968) that is
+based on a normal approximation. Gilbert’s (1987) method is an extension
+of the one given in Hollander and Wolfe (1999, p.424) that allows for
+ties and/or multiple observations per time period. This method is valid
+for a sample size as small as <span class="math inline">\(n=10\)</span>
+unless there are several tied observations.</p>
+<p>Let <span class="math inline">\(N&#39;\)</span> denote the number of
+defined two-point estimated slopes that are used in Equation (15) above
+(if there are no tied <span class="math inline">\(X\)</span> values then
+<span class="math inline">\(N&#39; = N\)</span>), and let <span class="math inline">\(\hat{\beta}_{1_{(1)}}, \hat{\beta}_{1_{(2)}},
+\ldots, \hat{\beta}_{1_{(N&#39;)}}\)</span> denote the <span class="math inline">\(N&#39;\)</span> ordered slopes. For Gilbert’s
+(1987) method, a <span class="math inline">\(100(1-\alpha)\%\)</span>
+two-sided confidence interval for the true slope is given by:</p>
+<p><span class="math display">\[[\hat{\beta}_{1_{(M1)}},
+\hat{\beta}_{1_{(M2+1)}}] \;\;\;\;\;\; (17)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[M1 = \frac{N&#39; - C_{\alpha}}{2}
+\;\;\;\;\;\; (18)\]</span></p>
+<p><span class="math display">\[M2 = \frac{N&#39; + C_{\alpha}}{2}
+\;\;\;\;\;\; (19)\]</span></p>
+<p><span class="math display">\[C_\alpha = z_{1 - \alpha/2}
+\sqrt{Var(S)} \;\;\;\;\;\; (20)\]</span></p>
+<p><span class="math inline">\(Var(S)\)</span> is defined in Equations
+(7), (9), or (11), and <span class="math inline">\(z_p\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the standard
+normal distribution. One-sided confidence intervals may computed in a
+similar fashion.</p>
+<p>Usually the quantities <span class="math inline">\(M1\)</span> and
+<span class="math inline">\(M2\)</span> will not be integers. Gilbert
+(1987, p.219) suggests interpolating between adjacent values in this
+case, which is what the function <code>kendallTrendTest</code> does.</p>
+</div>
+<div id="kendallseasonaltrendtest" class="section level2">
+<h2>kendallSeasonalTrendTest</h2>
+<p>Help topic: <a href="../help/kendallSeasonalTrendTest"><code>kendallSeasonalTrendTest</code></a>.</p>
+<p>Hirsch et al. (1982) introduced a modification of Kendall’s test for
+trend (see <a href="../help/kendallTrendTest"><code>kendallTrendTest</code></a>) that
+allows for seasonality in observations collected over time. They call
+this test the <em>seasonal Kendall test</em>. Their test is appropriate
+for testing for trend in each season when the trend is always in the
+same direction across all seasons. van Belle and Hughes (1984)
+introduced a heterogeneity test for trend which is appropriate for
+testing for trend in any direction in any season. Hirsch and Slack
+(1984) proposed an extension to the seasonal Kendall test that allows
+for serial dependence in the observations. The function <a href="../help/kendallSeasonalTrendTest"><code>kendallSeasonalTrendTest</code></a>
+includes all of these tests, as well as an extension of the van
+Belle-Hughes heterogeneity test to the case of serial dependence.</p>
+<p><strong>Testing for Trend Assuming Serial Independence</strong></p>
+<p><em>The Model</em><br />
+Assume observations are taken over two or more years, and assume a
+single year can be divided into two or more seasons. Let <span class="math inline">\(p\)</span> denote the number of seasons. Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> denote two continuous random variables
+with some joint (bivariate) distribution (which may differ from season
+to season). Let <span class="math inline">\(N_j\)</span> denote the
+number of bivariate observations taken in the <span class="math inline">\(j\)</span>’th season (over two or more years)
+(<span class="math inline">\(j = 1, 2, \ldots, p\)</span>), so that</p>
+<p><span class="math display">\[(X_{1j}, Y_{1j}), (X_{2j}, Y_{2j}),
+\ldots, (X_{N_jj}, Y_{N_jj})\]</span></p>
+<p>denote the <span class="math inline">\(N_j\)</span> bivariate
+observations from this distribution for season <span class="math inline">\(j\)</span>, assume these bivariate observations
+are mutually independent, and let</p>
+<p><span class="math display">\[\tau_j = \{ 2 Pr[(X_{2j} -
+X_{1j})(Y_{2j} - Y_{1j}) &gt; 0] \} - 1 \;\;\;\;\;\; (1)\]</span></p>
+<p>denote the value of Kendall’s tau for that season (see <a href="../help/kendallTrendTest"><code>kendallTrendTest</code></a>).
+Also, assume all of the <span class="math inline">\(Y\)</span>
+observations are independent.</p>
+<p>The function <code>kendallSeasonalTrendTest</code> assumes that the
+<span class="math inline">\(X\)</span> values always denote the year in
+which the observation was taken. Note that within any season, the <span class="math inline">\(X\)</span> values need not be unique. That is,
+there may be more than one observation within the same year within the
+same season. In this case, the argument <code>y</code> must be a numeric
+vector, and you must supply the additional arguments <code>season</code>
+and <code>year</code>.</p>
+<p>If there is only one observation per season per year (missing values
+allowed), it is usually easiest to supply the argument <code>y</code> as
+an <span class="math inline">\(n \times p\)</span> matrix or data frame,
+where <span class="math inline">\(n\)</span> denotes the number of
+years. In this case</p>
+<p><span class="math display">\[N_1 = N_2 = \cdots = N_p = n
+\;\;\;\;\;\; (2)\]</span></p>
+<p>and</p>
+<p><span class="math display">\[X_{ij} = i \;\;\;\;\;\; (3)\]</span></p>
+<p>for <span class="math inline">\(i = 1, 2, \ldots, n\)</span> and
+<span class="math inline">\(j = 1, 2, \ldots, p\)</span>, so if <span class="math inline">\(Y\)</span> denotes the <span class="math inline">\(n \times p\)</span> matrix of observed <span class="math inline">\(Y\)</span>’s and <span class="math inline">\(X\)</span> denotes the <span class="math inline">\(n \times p\)</span> matrix of the <span class="math inline">\(X\)</span>’s, then</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(Y_{11}\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{12}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{1p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(Y_{21}\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{22}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{2p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{Y} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (4)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(Y_{n1}\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{n2}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(Y_{np}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(2\)</span>
+</td>
+<td>
+<span class="math inline">\(2\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(2\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{X} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (5)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(n\)</span>
+</td>
+<td>
+<span class="math inline">\(n\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(n\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p>The null hypothesis is that within each season the <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> random variables are independent; that
+is, within each season there is no trend in the <span class="math inline">\(Y\)</span> observations over time. This null
+hypothesis can be expressed as:</p>
+<p><span class="math display">\[H_0: \tau_1 = \tau_2 = \cdots = \tau_p =
+0 \;\;\;\;\;\; (6)\]</span></p>
+<p><em>The Seasonal Kendall Test for Trend</em><br />
+Hirsch et al.’s (1982) extension of Kendall’s tau statistic to test the
+null hypothesis (6) is based on simply summing together the Kendall
+<span class="math inline">\(S\)</span>-statistics for each season and
+computing the following statistic:</p>
+<p><span class="math display">\[z = \frac{S&#39;}{\sqrt{Var(S&#39;)}}
+\;\;\;\;\;\; (7)\]</span></p>
+<p>or, using the correction for continuity,</p>
+<p><span class="math display">\[z = \frac{S&#39; -
+sign(S&#39;)}{\sqrt{Var(S&#39;)}} \;\;\;\;\;\; (8)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[S&#39; = \sum_{j=1}^p S_j \;\;\;\;\;\;
+(9)\]</span></p>
+<p><span class="math display">\[S_j = \sum_{i=1}^{N_j-1}
+\sum_{k=i+1}^{N_j} sign[(X_{kj} - X_{ij})(Y_{kj} - Y_{ij})] \;\;\;\;\;\;
+(10)\]</span></p>
+<p>and <span class="math inline">\(sign()\)</span> denotes the
+<code>sign</code> function:</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(-1\)</span>
+</td>
+<td>
+<span class="math inline">\(x &lt; 0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(sign(x) =\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(x = 0 \;\;\;\;\;\; (11)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(x &gt; 0\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Note that the quantity in Equation (10) is simply the Kendall <span class="math inline">\(S\)</span>-statistic for season <span class="math inline">\(j\)</span> (<span class="math inline">\(j = 1, 2,
+\ldots, p\)</span>) (see Equation (3) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p>For each season, if the predictor variables (the <span class="math inline">\(X\)</span>’s) are strictly increasing (e.g.,
+Equation (3) above), then Equation (10) simplifies to</p>
+<p><span class="math display">\[S_j = \sum_{i=1}^{N_j-1}
+\sum_{k=i+1}^{N_j} sign[(Y_{kj} - Y_{ij})] \;\;\;\;\;\;
+(12)\]</span></p>
+<p>Under the null hypothesis (6), the quantity <span class="math inline">\(z\)</span> defined in Equation (7) or (8) is
+approximately distributed as a standard normal random variable.</p>
+<p>Note that there may be missing values in the observations, so let
+<span class="math inline">\(n_j\)</span> denote the number of <span class="math inline">\((X,Y)\)</span> pairs without missing values for
+season <span class="math inline">\(j\)</span>.</p>
+<p>The statistic <span class="math inline">\(S&#39;\)</span> in Equation
+(9) has mean and variance given by:</p>
+<p><span class="math display">\[E(S&#39;) = \sum_{j = 1}^p E(S_j)
+\;\;\;\;\;\; (13)\]</span></p>
+<p><span class="math display">\[Var(S&#39;) = \sum_{j = 1}^p Var(S_j) +
+\sum_{g=1}^{p-1} \sum_{h=g+1}^{p} 2 Cov(S_g, S_h) \;\;\;\;\;\;
+(14)\]</span></p>
+<p>Since all the observations are assumed to be mutually
+independent,</p>
+<p><span class="math display">\[\sigma_{gh} = Cov(S_g, S_h) = 0, \;\; g
+\ne h, \;\; g,h = 1, 2, \ldots, p \;\;\;\;\;\; (15)\]</span></p>
+<p>Furthermore, under the null hypothesis (6),</p>
+<p><span class="math display">\[E(S_j) = 0, \;\; j = 1, 2, \ldots, p
+\;\;\;\;\;\; (16)\]</span></p>
+<p>and, in the case of no tied observations,</p>
+<p><span class="math display">\[Var(S_j) = \frac{n_j(n_j-1)(2n_j+5)}{18}
+\;\;\;\;\;\; (17)\]</span></p>
+<p>for <span class="math inline">\(j=1,2, \ldots, p\)</span> (see
+equation (7) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p>In the case of tied observations,</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(Var(S_j) =\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{n_j(n_j-1)(2n_j+5)}{18} -\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{\sum_{i=1}^{g} t_i(t_i-1)(2t_i+5)}{18}
+-\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{\sum_{k=1}^{h} u_k(u_k-1)(2u_k+5)}{18}
++\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{[\sum_{i=1}^{g}
+t_i(t_i-1)(t_i-2)][\sum_{k=1}^{h}
+u_k(u_k-1)(u_k-2)]}{9n_k(n_k-1)(n_k-2)} +\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{[\sum_{i=1}^{g}
+t_i(t_i-1)][\sum_{k=1}^{h} u_k(u_k-1)]}{2n_k(n_k-1)} \;\;\;\;\;\;
+(18)\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>where <span class="math inline">\(g\)</span> is the number of tied
+groups in the <span class="math inline">\(X\)</span> observations for
+season <span class="math inline">\(j\)</span>, <span class="math inline">\(t_i\)</span> is the size of the <span class="math inline">\(i\)</span>’th tied group in the <span class="math inline">\(X\)</span> observations for season <span class="math inline">\(j\)</span>, <span class="math inline">\(h\)</span>
+is the number of tied groups in the <span class="math inline">\(Y\)</span> observations for season <span class="math inline">\(j\)</span>, and <span class="math inline">\(u_k\)</span> is the size of the <span class="math inline">\(k\)</span>’th tied group in the <span class="math inline">\(Y\)</span> observations for season <span class="math inline">\(j\)</span> (see Equation (9) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p><em>Estimating <span class="math inline">\(\tau\)</span>, Slope, and
+Intercept</em><br />
+The function <code>kendall.SeasonalTrendTest</code> returns estimated
+values of Kendall’s <span class="math inline">\(\tau\)</span>, the
+slope, and the intercept for each season, as well as a single estimate
+for each of these three quantities combined over all seasons. The
+overall estimate of <span class="math inline">\(\tau\)</span> is the
+weighted average of the p seasonal <span class="math inline">\(\tau\)</span>’s:</p>
+<p><span class="math display">\[\hat{\tau} = \frac{\sum_{j=1}^p n_j
+\hat{\tau}_j}{\sum_{j=1}^p n_j} \;\;\;\;\;\; (19)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\tau}_j = \frac{2S_j}{n_j(n_j-1)}
+\;\;\;\;\;\; (20)\]</span></p>
+<p>(see Equation (2) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p>We can compute the estimated slope for season <span class="math inline">\(j\)</span> as:</p>
+<p><span class="math display">\[\hat{\beta}_{1_j} = Median(\frac{Y_{kj}
+- Y_{ij}}{X_{kj} - X_{ij}}); \;\; i &lt; k; \;\; X_{kj} \ne X_{ik}
+\;\;\;\;\;\; (21)\]</span></p>
+<p>for <span class="math inline">\(j = 1, 2, \ldots, p\)</span>. The
+overall estimate of slope, however, is <strong>not</strong> the median
+of these <span class="math inline">\(p\)</span> estimates of slope;
+instead, following Hirsch et al. (1982, p.117), the overall estimate of
+slope is the median of all two-point slopes computed within each
+season:</p>
+<p><span class="math display">\[\hat{\beta}_1 = Median(\frac{Y_{kj} -
+Y_{ij}}{X_{kj} - X_{ij}}); \;\; i &lt; k; \;\; X_{kj} \ne X_{ik}; \;\; j
+= 1, 2, \ldots, p \;\;\;\;\;\; (22)\]</span></p>
+<p>(see Equation (15) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p>The overall estimate of intercept is the median of the <span class="math inline">\(p\)</span> seasonal estimates of intercept:</p>
+<p><span class="math display">\[\hat{\beta}_0 =
+Median(\hat{\beta}_{0_1}, \hat{\beta}_{0_2}, \ldots, \hat{\beta}_{0_p})
+\;\;\;\;\;\; (23)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\beta}_{0_j} = Y_{0.5_j} -
+\hat{\beta}_{1_j} X_{0.5_j} \;\;\;\;\;\; (24)\]</span></p>
+<p>and <span class="math inline">\(X_{0.5_j}\)</span> and <span class="math inline">\(Y_{0.5_j}\)</span> denote the sample medians of
+the <span class="math inline">\(X\)</span>’s and <span class="math inline">\(Y\)</span>’s, respectively, for season <span class="math inline">\(j\)</span> (see Equation (16) in the section on <a href="trend-and-correlation.html#kendalltrendtest"><code>kendallTrendTest</code></a>).</p>
+<p><em>Confidence Interval for the Slope</em><br />
+Gilbert (1987, p.227-228) extends his method of computing a confidence
+interval for the slope to the case of seasonal observations. Let <span class="math inline">\(N&#39;\)</span> denote the number of defined
+two-point estimated slopes that are used in Equation (22) above and
+let</p>
+<p><span class="math display">\[\hat{\beta}_{1_{(1)}},
+\hat{\beta}_{1_{(2)}}, \ldots, \hat{\beta}_{1_{(N&#39;)}}\]</span></p>
+<p>denote the <span class="math inline">\(N&#39;\)</span> ordered
+slopes. For Gilbert’s (1987) method, a <span class="math inline">\(100(1-\alpha)\%\)</span> two-sided confidence
+interval for the true over-all slope across all seasons is given by:</p>
+<p><span class="math display">\[[\hat{\beta}_{1_{(M1)}},
+\hat{\beta}_{1_{(M2+1)}}] \;\;\;\;\;\; (25)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[M1 = \frac{N&#39; - C_{\alpha}}{2}
+\;\;\;\;\;\; (26)\]</span></p>
+<p><span class="math display">\[M2 = \frac{N&#39; + C_{\alpha}}{2}
+\;\;\;\;\;\; (27)\]</span></p>
+<p><span class="math display">\[C_\alpha = z_{1 - \alpha/2}
+\sqrt{Var(S&#39;)} \;\;\;\;\;\; (28)\]</span></p>
+<p><span class="math inline">\(Var(S&#39;)\)</span> is defined in
+Equation (14), and <span class="math inline">\(z_p\)</span> denotes the
+<span class="math inline">\(p\)</span>’th quantile of the standard
+normal distribution. One-sided confidence intervals may computed in a
+similar fashion.</p>
+<p>Usually the quantities <span class="math inline">\(M1\)</span> and
+<span class="math inline">\(M2\)</span> will not be integers. Gilbert
+(1987, p.219) suggests interpolating between adjacent values in this
+case, which is what the function <code>kendallSeasonalTrendTest</code>
+does.</p>
+<p><em>The Van Belle-Hughes Heterogeneity Test for Trend</em><br />
+The seasonal Kendall test described above is appropriate for testing the
+null hypothesis (6) against the alternative hypothesis of a trend in at
+least one season. All of the trends in each season should be in the same
+direction.</p>
+<p>The seasonal Kendall test is not appropriate for testing for trend
+when there are trends in a positive direction in one or more seasons and
+also negative trends in one or more seasons. For example, for the
+following set of observations, the seasonal Kendall statistic <span class="math inline">\(S&#39;\)</span> is 0 with an associated two-sided
+p-value of 1, even though there is clearly a positive trend in season 1
+and a negative trend in season 2.</p>
+<table>
+<tbody>
+<tr>
+<td>
+<strong>Year</strong>
+</td>
+<td>
+<strong>Season 1</strong>
+</td>
+<td>
+<strong>Season 2</strong>
+</td>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td>
+5
+</td>
+<td>
+8
+</td>
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+6
+</td>
+<td>
+7
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+7
+</td>
+<td>
+6
+</td>
+</tr>
+<tr>
+<td>
+4
+</td>
+<td>
+8
+</td>
+<td>
+5
+</td>
+</tr>
+</tbody>
+</table>
+<p>Van Belle and Hughes (1984) suggest using the following statistic to
+test for heterogeneity in trend prior to applying the seasonal Kendall
+test:</p>
+<p><span class="math display">\[\chi_{het}^2 = \sum_{j=1}^p Z_j^2 - p
+\bar{Z}^2 \;\;\;\;\;\; (29)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[Z_j = \frac{S_j}{Var(S_j)} \;\;\;\;\;\;
+(30)\]</span></p>
+<p><span class="math display">\[\bar{Z} = \frac{1}{p} \sum_{j=1}^p Z_j
+\;\;\;\;\;\; (31)\]</span></p>
+<p>Under the null hypothesis (6), the statistic defined in Equation (29)
+is approximately distributed as a
+<code>chi-square random variable</code> with <span class="math inline">\(p-1\)</span> degrees of freedom. Note that the
+continuity correction is not used to compute the <span class="math inline">\(Z_j\)</span>’s defined in Equation (30) since
+using it results in an unacceptably conservative test (van Belle and
+Hughes, 1984, p.132). Van Belle and Hughes (1984) actually call the
+statistic in (29) a homogeneous chi-square statistic. Here it is called
+a heterogeneous chi-square statistic after the alternative hypothesis it
+is meant to test.</p>
+<p>Van Belle and Hughes (1984) imply that the heterogeneity statistic
+defined in Equation (29) may be used to test the null hypothesis:</p>
+<p><span class="math display">\[H_0: \tau_1 = \tau_2 = \cdots = \tau_p =
+\tau \;\;\;\;\;\; (32)\]</span></p>
+<p>where <span class="math inline">\(\tau\)</span> is some arbitrary
+number between -1 and 1. For this case, however, the distribution of the
+test statistic in Equation (29) is unknown since it depends on the
+unknown value of <span class="math inline">\(\tau\)</span> (Equations
+(16)-(18) above assume <span class="math inline">\(\tau = 0\)</span> and
+are not correct if <span class="math inline">\(\tau \ne 0\)</span>). The
+heterogeneity chi-square statistic of Equation (29) may be assumed to be
+approximately distributed as chi-square with <span class="math inline">\(p-1\)</span> degrees of freedom under the null
+hypothesis (32), but further study is needed to determine how well this
+approximation works.</p>
+<p><strong>Testing for Trend Assuming Serial Dependence</strong></p>
+<p><em>The Model</em><br />
+Assume the same model as for the case of serial independence, except now
+the observed <span class="math inline">\(Y\)</span>’s are not assumed to
+be independent of one another, but are allowed to be serially correlated
+over time. Furthermore, assume one observation per season per year
+(Equations (2)-(5) above).</p>
+<p><em>The Seasonal Kendall Test for Trend Modified for Serial
+Dependence</em><br />
+Hirsch and Slack (1984) introduced a modification of the seasonal
+Kendall test that is robust against serial dependence (in terms of Type
+I error) except when the observations have a very strong long-term
+persistence (very large autocorrelation) or when the sample sizes are
+small (e.g., 5 years of monthly data). This modification is based on a
+multivariate test introduced by Dietz and Killeen (1981).</p>
+<p>In the case of serial dependence, Equation (15) is no longer true, so
+an estimate of the correct value of <span class="math inline">\(\sigma_{gh}\)</span> must be used to compute
+Var(S’) in Equation (14). Let <span class="math inline">\(R\)</span>
+denote the <span class="math inline">\(n \times p\)</span> matrix of
+ranks for the <span class="math inline">\(Y\)</span> observations
+(Equation (4) above), where the <span class="math inline">\(Y\)</span>’s
+are ranked within season:</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(R_{11}\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{12}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{1p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(R_{21}\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{22}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{2p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{R} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (33)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(R_{n1}\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{n2}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(R_{np}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p>where</p>
+<p><span class="math display">\[R_{ij} = \frac{1}{2} [n_j + 1
+\sum_{k=1}^{n_j} sign(Y_{ij} - Y_{kj})] \;\;\;\;\;\; (34)\]</span></p>
+<p>the <span class="math inline">\(sign\)</span> function is defined in
+Equation (11) above, and as before <span class="math inline">\(n_j\)</span> denotes the number of <span class="math inline">\((X,Y)\)</span> pairs without missing values for
+season <span class="math inline">\(j\)</span>. Note that by this
+definition, missing values are assigned the mid-rank of the non-missing
+values.</p>
+<p>Hirsch and Slack (1984) suggest using the following formula, given by
+Dietz and Killeen (1981), in the case where there are no missing
+values:</p>
+<p><span class="math display">\[\hat{\sigma}_{gh} = \frac{1}{3} [K_{gh}
++ 4 \sum_{i=1}^n R_{ig}R_{ih} - n(n+1)^2] \;\;\;\;\;\; (35)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[K_{gh} = \sum_{i=1}^{n-1} \sum_{j=i+1}^n
+sign[(Y_{jg} - Y_{ig})(Y_{jh} - Y_{ih})] \;\;\;\;\;\; (36)\]</span></p>
+<p>Note that the quantity defined in Equation (36) is Kendall’s tau for
+season <span class="math inline">\(g\)</span> vs. season <span class="math inline">\(h\)</span>.</p>
+<p>For the case of missing values, Hirsch and Slack (1984) derive the
+following modification of Equation (35):</p>
+<p><span class="math display">\[\hat{\sigma}_{gh} = \frac{1}{3} [K_{gh}
++ 4 \sum_{i=1}^n R_{ig}R_{ih} - n(n_g + 1)(n_h + 1)] \;\;\;\;\;\;
+(37)\]</span></p>
+<p>Technically, the estimates in Equations (35) and (37) are not correct
+estimators of covariance, and Equations (17) and (18) are not correct
+estimators of variance, because the model Dietz and Killeen (1981) use
+assumes that observations within the rows of <span class="math inline">\(Y\)</span> (Equation (4) above) may be correlated,
+but observations between rows are independent. Serial dependence induces
+correlation between all of the <span class="math inline">\(Y\)</span>’s.
+In most cases, however, the serial dependence shows an exponential decay
+in correlation across time and so these estimates work fairly well (see
+more discussion in the background discussion in the <a href="../help/kendallSeasonalTrendTest"><code>kendallSeasonalTrendTest</code>
+help page</a>).</p>
+<p><em>Estimates and Confidence Intervals</em><br />
+The seasonal and over-all estimates of <span class="math inline">\(\tau\)</span>, slope, and intercept are computed
+using the same methods as in the case of serial independence. Also, the
+method for computing the confidence interval for the slope is the same
+as in the case of serial independence. Note that the serial dependence
+is accounted for in the term <span class="math inline">\(Var(S&#39;)\)</span> in Equation (28).</p>
+<p><em>The Van Belle-Hughes Heterogeneity Test for Trend Modified for
+Serial Dependence</em><br />
+Like its counterpart in the case of serial independence, the seasonal
+Kendall test modified for serial dependence described above is
+appropriate for testing the null hypothesis (6) against the alternative
+hypothesis of a trend in at least one season. All of the trends in each
+season should be in the same direction.</p>
+<p>The modified seasonal Kendall test is not appropriate for testing for
+trend when there are trends in a positive direction in one or more
+seasons and also negative trends in one or more seasons. This section
+describes a modification of the van Belle-Hughes heterogeneity test for
+trend in the presence of serial dependence.</p>
+<p>Let <span class="math inline">\(\underline{S}\)</span> denote the
+<span class="math inline">\(p \times 1\)</span> vector of Kendall <span class="math inline">\(S\)</span>-statistics for each season:</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(S_1\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(S_2\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{S} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (38)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(S_p\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p>The distribution of <span class="math inline">\(\underline{S}\)</span> is approximately
+multivariate normal with</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\mu_1\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\mu_2\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(E(\underline{S}) = \underline{\mu}
+=\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (39)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\mu_p\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\sigma_1^2\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_{12}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_{1p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\sigma_{21}\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_2^2\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_{2p}\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(Var(\underline{S}) = \Sigma =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (40)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\sigma_{n1}\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_{n2}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(\sigma_n^2\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p>where</p>
+<p><span class="math display">\[\mu_j = \frac{n_j(n_j - 1)}{2} \tau_j,
+\;\; j = 1, 2, \ldots, p \;\;\;\;\;\; (41)\]</span></p>
+<p>Define the <span class="math inline">\(p \times p\)</span> matrix
+<span class="math inline">\(\underline{m}\)</span> as</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\frac{2}{n_1(n_1 - 1)}\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{2}{n_2(n_2 - 1)}\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{m} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (42)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(\frac{2}{n_p(n_p - 1)}\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Then the vector of the seasonal estimates of <span class="math inline">\(\tau\)</span> can be written as:</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\hat{\tau}_1\)</span>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(2S_1/[n_1(n_1-1)]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\hat{\tau}_2\)</span>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(2S_2/[n_2(n_2-1)]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{\hat{\tau}} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(= \underline{m} \; \underline{S} \;\;\;\;\;
+(43)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\hat{\tau}_p\)</span>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(2S_p/[n_p(n_p-1)]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p>so the distribution of the vector in Equation (43) is approximately
+multivariate normal with</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\tau_1\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\tau_2\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(E(\underline{\hat{\tau}}) =\)</span>
+</td>
+<td>
+<span class="math inline">\(E(\underline{m} \underline{S}) =\)</span>
+</td>
+<td>
+<span class="math inline">\(\underline{m} \underline{\mu} =\)</span>
+</td>
+<td>
+<span class="math inline">\(\underline{\tau} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+<span class="math inline">\(\;\;\;\;\;\; (44)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(\tau_p\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[Var(\underline{\hat{\tau}}) =
+Var(\underline{m} \; \underline{S}) = \underline{m} \Sigma
+\underline{m}^T = \Sigma_{\hat{\tau}} \;\;\;\;\;\; (45)\]</span></p>
+<p>where <span class="math inline">\(^T\)</span> denotes the transpose
+operator. Let <span class="math inline">\(\underline{C}\)</span> denote
+the <span class="math inline">\((p-1) \times p\)</span> contrast
+matrix</p>
+<p><span class="math display">\[\underline{C} = [\; \underline{1} \; |
+\; -I_p] \;\;\;\;\;\; (46)\]</span></p>
+<p>where <span class="math inline">\(I_p\)</span> denotes the <span class="math inline">\(p \times p\)</span> identity matrix. That is,</p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(-1\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(-1\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(\underline{C} =\)</span>
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+.
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(1\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(0\)</span>
+</td>
+<td>
+<span class="math inline">\(\cdots\)</span>
+</td>
+<td>
+<span class="math inline">\(-1\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Then the null hypothesis (32) is equivalent to the null
+hypothesis:</p>
+<p><span class="math display">\[H_0: \underline{C} \underline{\tau} = 0
+\;\;\;\;\;\; (47)\]</span></p>
+<p>Based on theory for samples from a multivariate normal distribution
+(Johnson and Wichern, 2007), under the null hypothesis (47) the
+quantity</p>
+<p><span class="math display">\[\chi_{het}^2 = (\underline{C} \;
+\underline{\hat{\tau}})^T (\underline{C} \hat{\Sigma}_{\hat{\tau}}
+\underline{C}^T)^{-1} (\underline{C} \; \underline{\hat{\tau}})
+\;\;\;\;\;\; (48)\]</span></p>
+<p>has approximately a chi-square distribution with <span class="math inline">\(p-1\)</span> degrees of freedom for “large” values
+of seasonal sample sizes, where</p>
+<p><span class="math display">\[\hat{\Sigma}_{\hat{\tau}} =
+\underline{m} \hat{\Sigma} \underline{m}^T \;\;\;\;\;\;
+(49)\]</span></p>
+<p>The estimate of <span class="math inline">\(\Sigma\)</span> in
+Equation (49) can be computed using the same formulas that are used for
+the modified seasonal Kendall test (i.e., Equation (35) or (37) for the
+off-diagonal elements and Equation (17) or (18) for the diagonal
+elements). As previously noted, the formulas for the variances are
+actually only valid if <span class="math inline">\(t = 0\)</span> and
+there is no correlation between the rows of <span class="math inline">\(Y\)</span>. The same is true of the formulas for
+the covariances. More work is needed to determine the goodness of the
+chi-square approximation for the test statistic in (48). The
+pseudo-heterogeneity test statistic of Equation (48), however, should
+provide some guidance as to whether the null hypothesis (32) (or
+equivalently (47)) appears to be true.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

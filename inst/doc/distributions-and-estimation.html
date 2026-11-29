@@ -1,0 +1,4060 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Probability distributions and parameter estimation</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Probability distributions and parameter
+estimation</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#distribution-df" id="toc-distribution-df">Distribution.df</a></li>
+<li><a href="#egamma" id="toc-egamma">egamma</a></li>
+<li><a href="#elnormalt" id="toc-elnormalt">elnormAlt</a></li>
+<li><a href="#elnorm3" id="toc-elnorm3">elnorm3</a></li>
+<li><a href="#hoskingetal1985" id="toc-hoskingetal1985">HoskingEtAl1985</a></li>
+</ul>
+</div>
+
+<p>This vignette describes the probability distributions available in
+EnvStats and the methods used to estimate gamma, lognormal, and
+generalized extreme value distribution parameters. It includes
+likelihood, moment, and probability-weighted moment estimators and their
+statistical properties.</p>
+<p>Related vignettes:</p>
+<ul>
+<li><a href="censored-estimation.html">Estimation with censored
+data</a></li>
+<li><a href="distribution-diagnostics.html">Distribution diagnostics,
+transformations, and probability plots</a></li>
+<li><a href="nonparametric-methods.html">Nonparametric estimation and
+two-sample tests</a></li>
+</ul>
+<div id="distribution-df" class="section level2">
+<h2>Distribution.df</h2>
+<p>Help topic: <a href="../help/Distribution.df"><code>Distribution.df</code></a>.</p>
+<p>The table below summarizes the probability distributions available in
+R and EnvStats. For each distribution, there are four associated
+functions for computing density values, percentiles, quantiles, and
+random numbers. The form of the names of these functions are
+<code>d</code><em>abb</em>, <code>p</code><em>abb</em>,
+<code>q</code><em>abb</em>, and <code>r</code><em>abb</em>, where
+<em>abb</em> is the abbreviated name of the distribution (see table
+below). These functions are described in the help file with the name of
+the distribution (see the first column of the table below). For example,
+the help file for <code>Beta</code> describes the behavior of
+<code>dbeta</code>, <code>pbeta</code>, <code>qbeta</code>, and
+<code>rbeta</code>.</p>
+<p>For most distributions, there is also an associated function for
+estimating the distribution parameters, and the form of the names of
+these functions is <code>e</code><em>abb</em>, where <em>abb</em> is the
+abbreviated name of the distribution (see table below). All of these
+functions are listed in the help file <a href="../help/FcnsByCatEstDistParams">Estimating Distribution
+Parameters</a>. For example, the function <a href="../help/ebeta"><code>ebeta</code></a> estimates the shape
+parameters of a Beta distribution based on a random sample of
+observations from this distribution.</p>
+<p>For some distributions, there are functions to estimate distribution
+parameters based on Type I censored data. The form of the names of these
+functions is <code>e</code><em>abb</em><code>SinglyCensored</code> for
+singly censored data and
+<code>e</code><em>abb</em><code>MultiplyCensored</code> for multiply
+censored data. All of these functions are listed under the heading
+<em>Estimating Distribution Parameters</em> in the <a href="censored-estimation.html#fcnsbycatcensoreddata">censored-data
+overview</a>.</p>
+<p><strong>Table 1a. Available Distributions: Name, Abbreviation, Type,
+and Range</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<strong>Name</strong>
+</td>
+<td>
+<strong>Abbreviation</strong>
+</td>
+<td>
+<strong>Type</strong>
+</td>
+<td>
+<strong>Range</strong>
+</td>
+</tr>
+<tr>
+<td>
+<code>Beta</code>
+</td>
+<td>
+<code>beta</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Binomial</code>
+</td>
+<td>
+<code>binom</code>
+</td>
+<td>
+Finite
+</td>
+<td>
+<span class="math inline">\([0, size]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+Discrete
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<code>Cauchy</code>
+</td>
+<td>
+<code>cauchy</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Chi">Chi</a>
+</td>
+<td>
+<code>chi</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Chi-square</code>
+</td>
+<td>
+<code>chisq</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Exponential</code>
+</td>
+<td>
+<code>exp</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/EVD">Extreme</a>
+</td>
+<td>
+<code>evd</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/EVD">Value</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>F</code>
+</td>
+<td>
+<code>f</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Gamma</code>
+</td>
+<td>
+<code>gamma</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GammaAlt">Gamma</a>
+</td>
+<td>
+<code>gammaAlt</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GammaAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Generalized</a>
+</td>
+<td>
+<code>gevd</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Extreme</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+for <span class="math inline">\(shape = 0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Value</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((-\infty, location +
+\frac{scale}{shape}]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+for <span class="math inline">\(shape &gt; 0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([location + \frac{scale}{shape},
+\infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+for <span class="math inline">\(shape &lt; 0\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Geometric</code>
+</td>
+<td>
+<code>geom</code>
+</td>
+<td>
+Discrete
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<code>Hypergeometric</code>
+</td>
+<td>
+<code>hyper</code>
+</td>
+<td>
+Finite
+</td>
+<td>
+<span class="math inline">\([0, min(k,m)]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+Discrete
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<code>Logistic</code>
+</td>
+<td>
+<code>logis</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Lognormal</code>
+</td>
+<td>
+<code>lnorm</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalAlt">Lognormal</a>
+</td>
+<td>
+<code>lnormAlt</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMix">Lognormal</a>
+</td>
+<td>
+<code>lnormMix</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMix">Mixture</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">Lognormal</a>
+</td>
+<td>
+<code>lnormMixAlt</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">Mixture</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Three-</a>
+</td>
+<td>
+<code>lnorm3</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([threshold, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Parameter</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Lognormal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTrunc">Truncated</a>
+</td>
+<td>
+<code>lnormTrunc</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([min, max]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTrunc">Lognormal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">Truncated</a>
+</td>
+<td>
+<code>lnormTruncAlt</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([min, max]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">Lognormal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Negative</code>
+</td>
+<td>
+<code>nbinom</code>
+</td>
+<td>
+Discrete
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Binomial</code>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<code>Normal</code>
+</td>
+<td>
+<code>norm</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalMix">Normal</a>
+</td>
+<td>
+<code>normMix</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalMix">Mixture</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalTrunc">Truncated</a>
+</td>
+<td>
+<code>normTrunc</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([min, max]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalTrunc">Normal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Pareto">Pareto</a>
+</td>
+<td>
+<code>pareto</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([location, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Poisson</code>
+</td>
+<td>
+<code>pois</code>
+</td>
+<td>
+Discrete
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<code>Student’s t</code>
+</td>
+<td>
+<code>t</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Triangular">Triangular</a>
+</td>
+<td>
+<code>tri</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([min, max]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Uniform</code>
+</td>
+<td>
+<code>unif</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([min, max]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Weibull</code>
+</td>
+<td>
+<code>weibull</code>
+</td>
+<td>
+Continuous
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Wilcoxon</code>
+</td>
+<td>
+<code>wilcox</code>
+</td>
+<td>
+Finite
+</td>
+<td>
+<span class="math inline">\([0, m n]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<code>Rank Sum</code>
+</td>
+<td>
+ 
+</td>
+<td>
+Discrete
+</td>
+<td>
+(integer)
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">Zero-Modified</a>
+</td>
+<td>
+<code>zmlnorm</code>
+</td>
+<td>
+Mixed
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">Lognormal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">(Delta)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">Zero-Modified</a>
+</td>
+<td>
+<code>zmlnormAlt</code>
+</td>
+<td>
+Mixed
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">Lognormal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">(Delta)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedNormal">Zero-Modified</a>
+</td>
+<td>
+<code>zmnorm</code>
+</td>
+<td>
+Mixed
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedNormal">Normal</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 1b. Available Distributions: Name, Parameters,
+Parameter Default Values, Parameter Ranges, Estimation
+Method(s)</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<strong>Default</strong>
+</td>
+<td>
+<strong>Parameter</strong>
+</td>
+<td>
+<strong>Estimation</strong>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Name</strong>
+</td>
+<td>
+<strong>Parameter(s)</strong>
+</td>
+<td>
+<strong>Value(s)</strong>
+</td>
+<td>
+<strong>Range(s)</strong>
+</td>
+<td>
+<strong>Method(s)</strong>
+</td>
+</tr>
+<tr>
+<td>
+<code>Beta</code>
+</td>
+<td>
+<code>shape1</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ebeta">mle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>shape2</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>ncp</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Binomial</code>
+</td>
+<td>
+<code>size</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ebinom">mle/mme/mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>prob</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Cauchy</code>
+</td>
+<td>
+<code>location</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Chi">Chi</a>
+</td>
+<td>
+<code>df</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Chi-square</code>
+</td>
+<td>
+<code>df</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>ncp</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Exponential</code>
+</td>
+<td>
+<code>rate</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/eexp">mle/mme</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/EVD">Extreme</a>
+</td>
+<td>
+<code>location</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/eevd">mle, mme, mmue, pwme</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/EVD">Value</a>
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>F</code>
+</td>
+<td>
+<code>df1</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>df2</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>ncp</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Gamma</code>
+</td>
+<td>
+<code>shape</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/egamma">mle, bcmle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GammaAlt">Gamma</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/egamma">mle, bcmle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GammaAlt">(Alternative)</a>
+</td>
+<td>
+<code>cv</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Generalized</a>
+</td>
+<td>
+<code>location</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/egevd">mle, pwme, tsoe</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Extreme</a>
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/GEVD">Value</a>
+</td>
+<td>
+<code>shape</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Geometric</code>
+</td>
+<td>
+<code>prob</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, 1)\)</span>
+</td>
+<td>
+<a href="../help/egeom">mle/mme, mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>Hypergeometric</code>
+</td>
+<td>
+<code>m</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ehyper">mle, mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>n</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>k</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([1, m+n]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Logistic</code>
+</td>
+<td>
+<code>location</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elogis">mle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Lognormal</code>
+</td>
+<td>
+<code>meanlog</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnorm">mle/mme, mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>sdlog</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalAlt">Lognormal</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>exp(1/2)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnormAlt">mle, mme, mmue,</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalAlt">(Alternative)</a>
+</td>
+<td>
+<code>cv</code>
+</td>
+<td>
+<code>sqrt(exp(1)-1)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnormAlt">mvue, qmle</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMix">Lognormal</a>
+</td>
+<td>
+<code>meanlog1</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMix">Mixture</a>
+</td>
+<td>
+<code>sdlog1</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>meanlog2</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>sdlog2</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>p.mix</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">Lognormal</a>
+</td>
+<td>
+<code>mean1</code>
+</td>
+<td>
+<code>exp(1/2)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">Mixture</a>
+</td>
+<td>
+<code>cv1</code>
+</td>
+<td>
+<code>sqrt(exp(1)-1)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalMixAlt">(Alternative)</a>
+</td>
+<td>
+<code>mean2</code>
+</td>
+<td>
+<code>exp(1/2)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>cv2</code>
+</td>
+<td>
+<code>sqrt(exp(1)-1)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>p.mix</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Three-</a>
+</td>
+<td>
+<code>meanlog</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnorm3">lmle, mme,</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Parameter</a>
+</td>
+<td>
+<code>sdlog</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnorm3">mmue, mmme,</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Lognormal3">Lognormal</a>
+</td>
+<td>
+<code>threshold</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/elnorm3">royston.skew,</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+<a href="../help/elnorm3">zero.skew</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTrunc">Truncated</a>
+</td>
+<td>
+<code>meanlog</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTrunc">Lognormal</a>
+</td>
+<td>
+<code>sdlog</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>min</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\([0, max)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>max</code>
+</td>
+<td>
+<code>Inf</code>
+</td>
+<td>
+<span class="math inline">\((min, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">Truncated</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>exp(1/2)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">Lognormal</a>
+</td>
+<td>
+<code>cv</code>
+</td>
+<td>
+<code>sqrt(exp(1)-1)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/LognormalTruncAlt">(Alternative)</a>
+</td>
+<td>
+<code>min</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\([0, max)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>max</code>
+</td>
+<td>
+<code>Inf</code>
+</td>
+<td>
+<span class="math inline">\((min, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Negative</code>
+</td>
+<td>
+<code>size</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([1, \infty)\)</span>
+</td>
+<td>
+<a href="../help/enbinom">mle/mme, mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>Binomial</code>
+</td>
+<td>
+<code>prob</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>mu</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Normal</code>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/enorm">mle/mme, mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>sd</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalMix">Normal</a>
+</td>
+<td>
+<code>mean1</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalMix">Mixture</a>
+</td>
+<td>
+<code>sd1</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>mean2</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>sd2</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>p.mix</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalTrunc">Truncated</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/NormalTrunc">Normal</a>
+</td>
+<td>
+<code>sd</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>min</code>
+</td>
+<td>
+<code>-Inf</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, max)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>max</code>
+</td>
+<td>
+<code>Inf</code>
+</td>
+<td>
+<span class="math inline">\((min, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Pareto">Pareto</a>
+</td>
+<td>
+<code>location</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/epareto">lse, mle</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>shape</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Poisson</code>
+</td>
+<td>
+<code>lambda</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/epois">mle/mme/mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>Student’s t</code>
+</td>
+<td>
+<code>df</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>ncp</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/Triangular">Triangular</a>
+</td>
+<td>
+<code>min</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, max)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>max</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((min, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>mode</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\((min, max)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Uniform</code>
+</td>
+<td>
+<code>min</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, max)\)</span>
+</td>
+<td>
+<a href="../help/eunif">mle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>max</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((min, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Weibull</code>
+</td>
+<td>
+<code>shape</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/eweibull">mle, mme, mmue</a>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>scale</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Wilcoxon</code>
+</td>
+<td>
+<code>m</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([1, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<code>Rank Sum</code>
+</td>
+<td>
+<code>n</code>
+</td>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\([1, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">Zero-Modified</a>
+</td>
+<td>
+<code>meanlog</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ezmlnorm">mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">Lognormal</a>
+</td>
+<td>
+<code>sdlog</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormal">(Delta)</a>
+</td>
+<td>
+<code>p.zero</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">Zero-Modified</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>exp(1/2)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ezmlnorm">mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">Lognormal</a>
+</td>
+<td>
+<code>cv</code>
+</td>
+<td>
+<code>sqrt(exp(1)-1)</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">(Delta)</a>
+</td>
+<td>
+<code>p.zero</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedLognormalAlt">(Alternative)</a>
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedNormal">Zero-Modified</a>
+</td>
+<td>
+<code>mean</code>
+</td>
+<td>
+<code>0</code>
+</td>
+<td>
+<span class="math inline">\((-\infty, \infty)\)</span>
+</td>
+<td>
+<a href="../help/ezmnorm">mvue</a>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ZeroModifiedNormal">Normal</a>
+</td>
+<td>
+<code>sd</code>
+</td>
+<td>
+<code>1</code>
+</td>
+<td>
+<span class="math inline">\((0, \infty)\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<code>p.zero</code>
+</td>
+<td>
+<code>0.5</code>
+</td>
+<td>
+<span class="math inline">\([0, 1]\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="egamma" class="section level2">
+<h2>egamma</h2>
+<p>Help topic: <a href="../help/egamma"><code>egamma</code></a>.</p>
+<p>If <code>x</code> contains any missing (<code>NA</code>), undefined
+(<code>NaN</code>) or infinite (<code>Inf</code>, <code>-Inf</code>)
+values, they will be removed prior to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a random sample of <span class="math inline">\(n\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html">gamma
+distribution</a> with parameters <code>shape=</code><span class="math inline">\(\kappa\)</span> and <code>scale=</code><span class="math inline">\(\theta\)</span>. The relationship between these
+parameters and the mean (<code>mean=</code><span class="math inline">\(\mu\)</span>) and coefficient of variation
+(<code>cv=</code><span class="math inline">\(\tau\)</span>) of this
+distribution is given by:</p>
+<p><span class="math display">\[\kappa = \tau^{-2} \;\;\;\;\;\;
+(1)\]</span></p>
+<p><span class="math display">\[\theta = \mu/\kappa \;\;\;\;\;\;
+(2)\]</span></p>
+<p><span class="math display">\[\mu = \kappa \; \theta \;\;\;\;\;\;
+(3)\]</span></p>
+<p><span class="math display">\[\tau = \kappa^{-1/2} \;\;\;\;\;\;
+(4)\]</span></p>
+<p>The function <code>egamma</code> returns estimates of the shape and
+scale parameters. The function <code>egammaAlt</code> returns estimates
+of the mean (<span class="math inline">\(\mu\)</span>) and coefficient
+of variation (<span class="math inline">\(cv\)</span>) based on the
+estimates of the shape and scale parameters.</p>
+<p><strong>Estimation</strong></p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+The maximum likelihood estimators (mle’s) of the shape and scale
+parameters <span class="math inline">\(\kappa\)</span> and <span class="math inline">\(\theta\)</span> are solutions of the simultaneous
+equations:</p>
+<p><span class="math display">\[\hat{\kappa}_{mle}
+=  \frac{1}{n}\sum_{i=1}^n log(x_i) - log(\bar{x}) =
+\psi(\hat{\kappa}_{mle}) - log(\hat{\kappa}_{mle}) \ \;\;\;\;\;\;
+(5)\]</span></p>
+<p><span class="math display">\[\hat{\theta}_{mle} = \bar{x} /
+\hat{\kappa}_{mle} \;\;\;\;\;\; (6)\]</span></p>
+<p>where <span class="math inline">\(\psi\)</span> denotes the <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html"><code>digamma function</code></a>,
+and <span class="math inline">\(\bar{x}\)</span> denotes the sample
+mean:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i
+\;\;\;\;\;\; (7)\]</span></p>
+<p>(Forbes et al., 2011, chapter 22; Johnson et al., 1994, chapter
+17).</p>
+<p><em>Bias-Corrected Maximum Likelihood Estimation</em>
+(<code>method=&quot;bcmle&quot;</code>)<br />
+The “bias-corrected” maximum likelihood estimator of the shape parameter
+is based on the suggestion of Anderson and Ray (1975; see also Johnon et
+al., 1994, p.366 and Singh et al., 2010b, p.48), who noted that the bias
+of the maximum likelihood estimator of the shape parameter can be
+considerable when the sample size is small. This estimator is given
+by:</p>
+<p><span class="math display">\[\hat{\kappa}_{bcmle} =
+\frac{n-3}{n}\hat{\kappa}_{mle} + \frac{2}{3n} \;\;\;\;\;\;
+(8)\]</span></p>
+<p>When <code>method=&quot;bcmle&quot;</code>, Equation (6) above is modified so
+that the estimate of the scale paramter is based on the “bias-corrected”
+maximum likelihood estimator of the shape parameter:</p>
+<p><span class="math display">\[\hat{\theta}_{bcmle} = \bar{x} /
+\hat{\kappa}_{bcmle} \;\;\;\;\;\; (9)\]</span></p>
+<p><em>Method of Moments Estimation</em>
+(<code>method=&quot;mme&quot;</code>)<br />
+The method of moments estimators (mme’s) of the shape and scale
+parameters <span class="math inline">\(\kappa\)</span> and <span class="math inline">\(\theta\)</span> are:</p>
+<p><span class="math display">\[\hat{\kappa}_{mme} = (\bar{x}/s_m)^2
+\;\;\;\;\;\; (10)\]</span></p>
+<p><span class="math display">\[\hat{\theta}_{mme} = s_m^2 / \bar{x}
+\;\;\;\;\;\; (11)\]</span></p>
+<p>where <span class="math inline">\(s_m^2\)</span> denotes the method
+of moments estimator of variance:</p>
+<p><span class="math display">\[s_m^2 = \frac{1}{n} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (12)\]</span></p>
+<p><em>Method of Moments Estimation Based on the Unbiased Estimator of
+Variance</em> (<code>method=&quot;mmue&quot;</code>)<br />
+The method of moments estimators based on the unbiased estimator of
+variance are exactly the same as the method of moments estimators,
+except that the method of moments estimator of variance is replaced with
+the unbiased estimator of variance:</p>
+<p><span class="math display">\[\hat{\kappa}_{mmue} = (\bar{x}/s)^2
+\;\;\;\;\;\; (13)\]</span></p>
+<p><span class="math display">\[\hat{\theta}_{mmue} = s^2 / \bar{x}
+\;\;\;\;\;\; (14)\]</span></p>
+<p>where <span class="math inline">\(s^2\)</span> denotes the unbiased
+estimator of variance:</p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (15)\]</span></p>
+<p><strong>Confidence Intervals</strong><br />
+This section discusses how confidence intervals for the mean <span class="math inline">\(\mu\)</span> are computed.</p>
+<p><em>Normal Approximation</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+The normal approximation method is based on the method of Kulkarni and
+Powar (2010), who use a power transformation of the the original data to
+approximate a sample from a normal distribuiton, compute the confidence
+interval for the mean on the transformed scale using the usual formula
+for a confidence interval for the mean of a normal distribuiton, and
+then tranform the limits back to the original space using equations
+based on the expected value of a gamma random variable raised to a
+power.</p>
+<p>The particular power used for the normal approximation is defined by
+the argument<br />
+<code>normal.approx.transform</code>. The value
+<code>normal.approx.transform=&quot;cube.root&quot;</code> uses the cube root
+transformation suggested by Wilson and Hilferty (1931), and the
+value<br />
+<code>&quot;fourth.root&quot;</code> uses the fourth root transformation suggested
+by Hawkins and Wixley (1986). The default value
+<code>&quot;kulkarni.powar&quot;</code> uses the “Optimum Power Normal
+Approximation Method” of Kulkarni and Powar (2010), who show this method
+performs the best in terms of maintining coverage and minimizing
+confidence interval width compared to eight other methods. The “optimum”
+power <span class="math inline">\(p\)</span> is determined by:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(p = -0.0705 - 0.178\hat{\kappa} + 0.475
+\sqrt{\hat{\kappa}}\)</span>
+</td>
+<td>
+if <span class="math inline">\(\hat{\kappa} \le 1.5\)</span>
+</td>
+<td>
+ 
+</td>
+</tr>
+<tr>
+<td>
+<span class="math inline">\(p = 0.246\)</span>
+</td>
+<td>
+if <span class="math inline">\(\hat{\kappa} &gt; 1.5\)</span>
+</td>
+<td>
+(16)
+</td>
+</tr>
+</tbody>
+</table>
+<p>where <span class="math inline">\(\hat{\kappa}\)</span> denotes the
+estimate of the shape parameter. Kulkarni and Powar (2010) derived this
+equation by determining what power transformation yields a skew closest
+to 0 and a kurtosis closest to 3 for a gamma random variable with a
+given shape parameter. Although Kulkarni and Powar (2010) use the
+maximum likelihood estimate of shape to determine the power to use to
+induce approximate normality, for the functions <code>egamma</code> and
+<code>egammaAlt</code> the power is based on whatever estimate of shape
+is used (e.g., <code>method=&quot;mle&quot;</code>, <code>method=&quot;bcmle&quot;</code>,
+etc.).</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\mu\)</span> while treating the coefficient of
+variation <span class="math inline">\(\tau\)</span> as a nuisance
+parameter.</p>
+<p>The likelihood function is given by:</p>
+<p><span class="math display">\[L(\mu, \tau | \underline{x}) =
+\prod_{i=1}^n \frac{x_i^{\kappa-1} e^{-x_i/\theta}}{\theta^\kappa
+\Gamma(\kappa)} \;\;\;\;\;\; (17)\]</span></p>
+<p>where <span class="math inline">\(\kappa\)</span>, <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\mu\)</span>, and <span class="math inline">\(\tau\)</span> are defined in Equations (1)-(4)
+above, and <span class="math inline">\(\Gamma(t)\)</span> denotes the <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html">Gamma
+function</a> evaluated at <span class="math inline">\(t\)</span>.</p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimates of the mean and coefficient of variation by <span class="math inline">\((\mu^*, \tau^*)\)</span>. The likelihood ratio
+test statistic (<span class="math inline">\(G^2\)</span>) of the
+hypothesis <span class="math inline">\(H_0: \mu = \mu_0\)</span> (where
+<span class="math inline">\(\mu_0\)</span> is a fixed value) equals the
+drop in <span class="math inline">\(2 log(L)\)</span> between the “full”
+model and the reduced model with <span class="math inline">\(\mu\)</span> fixed at <span class="math inline">\(\mu_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\mu^*, \tau^*)] -
+log[L(\mu_0, \tau_0^*)]\} \;\;\;\;\;\; (18)\]</span></p>
+<p>where <span class="math inline">\(\tau_0^*\)</span> is the maximum
+likelihood estimate of <span class="math inline">\(\tau\)</span> for the
+reduced model (i.e., when <span class="math inline">\(\mu =
+\mu_0\)</span>). Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>Alternatively, we may express the test statistic in terms of the
+profile likelihood function <span class="math inline">\(L_1\)</span> for
+the mean <span class="math inline">\(\mu\)</span>, which is obtained
+from the usual likelihood function by maximizing over the parameter
+<span class="math inline">\(\tau\)</span>, i.e.,</p>
+<p><span class="math display">\[L_1(\mu) = max_{\tau} L(\mu, \tau)
+\;\;\;\;\;\; (19)\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[G^2 = 2 \{log[L_1(\mu^*)] -
+log[L_1(\mu_0)]\} \;\;\;\;\;\; (20)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\mu\)</span> consists of all values of <span class="math inline">\(\mu_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\mu_0: G^2 \le \chi^2_{1, {1-\alpha}}
+\;\;\;\;\;\; (21)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (21) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><em>Chi-Square Approximation</em>
+(<code>ci.method=&quot;chisq.approx&quot;</code>)<br />
+This method is based on the relationship between the sample mean of the
+gamma distribution and the chi-squared distribution (Grice and Bain,
+1980):</p>
+<p><span class="math display">\[\frac{2n\bar{x}}{\theta} \sim
+\chi^2_{2n\kappa} \;\;\;\;\;\; (22)\]</span></p>
+<p>Therefore, an exact one-sided upper <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the mean <span class="math inline">\(\mu\)</span> is given by:</p>
+<p><span class="math display">\[[0, \,
+\frac{2n\bar{x}\kappa}{\chi^2_{2n\kappa, \alpha}}] \;\;\;\;\;\;
+(23)\]</span></p>
+<p>an exact one-sided lower <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval is
+given by:</p>
+<p><span class="math display">\[[\frac{2n\bar{x}\kappa}{\chi^2_{2n\kappa,
+1-\alpha}}, \, \infty] \;\;\;\;\;\; (24)\]</span></p>
+<p>and a two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval is given by:</p>
+<p><span class="math display">\[[\frac{2n\bar{x}\kappa}{\chi^2_{2n\kappa,
+1-\alpha/2}}, \, \frac{2n\bar{x}\kappa}{\chi^2_{2n\kappa, \alpha/2}}]
+\;\;\;\;\;\; (25)\]</span></p>
+<p>Because this method is exact only when the shape parameter <span class="math inline">\(\kappa\)</span> is known, the method used here is
+called the “chi-square approximation” method because the estimate of the
+shape parameter, <span class="math inline">\(\hat{\kappa}\)</span>, is
+used in place of <span class="math inline">\(\kappa\)</span> in
+Equations (23)-(25) above. The Chi-Square Approximation method is
+<strong>not</strong> the method proposed by Grice and Bain (1980) in
+which the confidence interval is adjusted based on adjusting for the
+fact that the shape parameter <span class="math inline">\(\kappa\)</span> is estimated (see the explanation
+of the Chi-Square Adjusted method below). The Chi-Square Approximation
+method used by <code>egamma</code> and <code>egammaAlt</code> is
+equivalent to the “approximate gamma” method of <em>ProUCL</em> (USEPA,
+2015, equation (2-34), p.62).</p>
+<p><em>Chi-Square Adjusted</em>
+(<code>ci.method=&quot;chisq.adj&quot;</code>)<br />
+This is the same method as the Chi-Square Approximation method discussed
+above, execpt that the value of <span class="math inline">\(\alpha\)</span> is adjusted to account for the
+fact that the shape parameter <span class="math inline">\(\kappa\)</span> is estimated rather than known.
+Grice and Bain (1980) performed Monte Carlo simulations to determine how
+to adjust <span class="math inline">\(\alpha\)</span> and the values in
+their Table 2 are given in the matrix <a href="../help/Grice.Bain.80.mat"><code>Grice.Bain.80.mat</code></a>.
+This method requires that the sample size <span class="math inline">\(n\)</span> is at least 5 and the confidence level
+is between 75% and 99.5% (except when <span class="math inline">\(n=5\)</span>, in which case the confidence level
+must be less than 99%). For values of the sample size <span class="math inline">\(n\)</span> and/or <span class="math inline">\(\alpha\)</span> that are not listed in the table,
+linear interpolation is used (when the sample size <span class="math inline">\(n\)</span> is greater than 40, linear
+interpolation on <span class="math inline">\(1/n\)</span> is used, as
+recommended by Grice and Bain (1980)). The Chi-Square Adjusted method
+used by <code>egamma</code> and <code>egammaAlt</code> is equivalent to
+the “adjusted gamma” method of <em>ProUCL</em> (USEPA, 2015, equation
+(2-35), p.63).</p>
+</div>
+<div id="elnormalt" class="section level2">
+<h2>elnormAlt</h2>
+<p>Help topic: <a href="../help/elnormAlt"><code>elnormAlt</code></a>.</p>
+<p>If <code>x</code> contains any missing (<code>NA</code>), undefined
+(<code>NaN</code>) or infinite (<code>Inf</code>, <code>-Inf</code>)
+values, they will be removed prior to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> be a vector of
+<span class="math inline">\(n\)</span> observations from a <a href="../help/LognormalAlt">lognormal distribution</a> with parameters
+<code>mean=</code><span class="math inline">\(\theta\)</span> and
+<code>cv=</code><span class="math inline">\(\tau\)</span>. Let <span class="math inline">\(\eta\)</span> denote the standard deviation of
+this distribution, so that <span class="math inline">\(\eta = \theta
+\tau\)</span>. Set <span class="math inline">\(\underline{y} =
+log(\underline{x})\)</span>. Then <span class="math inline">\(\underline{y}\)</span> is a vector of observations
+from a normal distribution with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. See the help file for <a href="../help/LognormalAlt">LognormalAlt</a> for the relationship
+between <span class="math inline">\(\theta, \tau, \eta, \mu\)</span>,
+and <span class="math inline">\(\sigma\)</span>.</p>
+<p><strong>Estimation</strong><br />
+This section explains how each of the estimators of
+<code>mean=</code><span class="math inline">\(\theta\)</span> and
+<code>cv=</code><span class="math inline">\(\tau\)</span> are computed.
+The approach is to first compute estimates of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> (the mean and variance of the
+lognormal distribution), say <span class="math inline">\(\hat{\theta}\)</span> and <span class="math inline">\(\hat{\eta}^2\)</span>, then compute the estimate
+of the cv <span class="math inline">\(\tau\)</span> by <span class="math inline">\(\hat{\tau} = \hat{\eta}/\hat{\theta}\)</span>.</p>
+<p><em>Minimum Variance Unbiased Estimation</em>
+(<code>method=&quot;mvue&quot;</code>)<br />
+The minimum variance unbiased estimators (mvue’s) of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> were derived by Finney (1941) and
+are discussed in Gilbert (1987, pp. 164-167) and Cohn et al. (1989).
+These estimators are computed as:</p>
+<p><span class="math display">\[\hat{\theta}_{mvue} = e^{\bar{y}}
+g_{n-1}(\frac{s^2}{2}) \;\;\;\; (1)\]</span></p>
+<p><span class="math display">\[\hat{\eta}^2_{mvue} = e^{2 \bar{y}}
+\{g_{n-1}(2s^2) - g_{n-1}[\frac{(n-2)s^2}{n-1}]\} \;\;\;\;
+(2)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i
+\;\;\;\; (3)\]</span></p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (y_i -
+\bar{y})^2 \;\;\;\; (4)\]</span></p>
+<p><span class="math display">\[g_m(z) = \sum_{i=0}^\infty \frac{m^i
+(m+2i)}{m(m+2) \cdots (m+2i)} (\frac{m}{m+1})^i (\frac{z^i}{i!})
+\;\;\;\; (5)\]</span></p>
+<p>The series in equation (5) is the confluent hypergeometric limit
+function <span class="math inline">\(g_m(z) = {}_0F_1(;\, m/2;\,
+y)\)</span> with <span class="math inline">\(y = m^2 z /
+[2(m+1)]\)</span>. For <span class="math inline">\(z &lt; 0\)</span> its
+terms alternate in sign, and summing them directly can lose all
+precision. Since Version 4.0.0, EnvStats then uses the equivalent closed
+form <span class="math inline">\(g_m(z) = \Gamma(b)\, u^{(1-b)/2}
+J_{b-1}(2\sqrt{u})\)</span>, where <span class="math inline">\(b =
+m/2\)</span>, <span class="math inline">\(u = -y\)</span> and <span class="math inline">\(J\)</span> is the Bessel function of the first
+kind, whenever the direct sum would lose accuracy.</p>
+<p>The expected value and variance of the mvue of <span class="math inline">\(\theta\)</span> are (Bradu and Mundlak, 1970; Cohn
+et al., 1989):</p>
+<p><span class="math display">\[E[\hat{\theta}_{mvue}] = \theta \;\;\;\;
+(6)\]</span></p>
+<p><span class="math display">\[Var[\hat{\theta}_{mvue}] = e^{2\mu}
+\{e^{[(2+n-1)\sigma^2]/n} g_{n-1}(\frac{\sigma^4}{4n}) - e^{\sigma^2} \}
+\;\;\;\; (7)\]</span></p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+The maximum likelihood estimators (mle’s) of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> are given by:</p>
+<p><span class="math display">\[\hat{\theta}_{mle} = exp(\bar{y} +
+\frac{\hat{\sigma}^2_{mle}}{2})  \;\;\;\; (8)\]</span></p>
+<p><span class="math display">\[\hat{\eta}^2_{mle} =
+\hat{\theta}^2_{mle} \hat{\tau}^2_{mle} \;\;\;\; (9)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\tau}^2_{mle} =
+exp(\hat{\sigma}^2_{mle}) - 1 \;\;\;\; (10)\]</span></p>
+<p><span class="math display">\[\hat{\sigma}^2_{mle} = \frac{n-1}{n} s^2
+\;\;\;\; (11)\]</span></p>
+<p>The expected value and variance of the mle of <span class="math inline">\(\theta\)</span> are (after Cohn et al., 1989):</p>
+<p><span class="math display">\[E[\hat{\theta}_{mle}] = \theta
+exp[\frac{-(n-1)\sigma^2}{2n}] (1 - \frac{\sigma^2}{n})^{-(n-1)/2}
+\;\;\;\; (12)\]</span></p>
+<p><span class="math display">\[Var[\hat{\theta}_{mle}] = exp(2\mu +
+\frac{\sigma^2}{n}) \{exp(\frac{\sigma^2}{n}) [1 -
+\frac{2\sigma^2}{n}]^{-(n-1)/2} - [1 - \frac{\sigma^2}{n}]^{-(n-1)} \}
+\;\;\;\; (13)\]</span></p>
+<p>As can be seen from equation (12), the expected value of the mle of
+<span class="math inline">\(\theta\)</span> does not exist when <span class="math inline">\(\sigma^2 &gt; n\)</span>. In general, the <span class="math inline">\(p\)</span>’th moment of the mle of <span class="math inline">\(\theta\)</span> does not exist when <span class="math inline">\(\sigma^2 &gt; n/p\)</span>.</p>
+<p><em>Quasi Maximum Likelihood Estimation</em>
+(<code>method=&quot;qmle&quot;</code>)<br />
+The quasi maximum likelihood estimators (qmle’s; Cohn et al., 1989;
+Gilbert, 1987, p.167) of <span class="math inline">\(\theta\)</span> and
+<span class="math inline">\(\eta^2\)</span> are the same as the mle’s,
+except the mle of <span class="math inline">\(\sigma^2\)</span> in
+equations (8) and (10) is replaced with the more commonly used mvue of
+<span class="math inline">\(\sigma^2\)</span> shown in equation (4):</p>
+<p><span class="math display">\[\hat{\theta}_{qmle} = exp(\bar{y} +
+\frac{s^2}{2})  \;\;\;\; (14)\]</span></p>
+<p><span class="math display">\[\hat{\eta}^2_{qmle} =
+\hat{\theta}^2_{qmle} \hat{\tau}^2_{qmle} \;\;\;\; (15)\]</span></p>
+<p><span class="math display">\[\hat{\tau}^2_{qmle} = exp(s^2) - 1
+\;\;\;\; (16)\]</span></p>
+<p>The expected value and variance of the qmle of <span class="math inline">\(\theta\)</span> are (Cohn et al., 1989):</p>
+<p><span class="math display">\[E[\hat{\theta}_{mle}] = \theta
+exp[\frac{-(n-1)\sigma^2}{2n}] (1 - \frac{\sigma^2}{n-1})^{-(n-1)/2}
+\;\;\;\; (17)\]</span></p>
+<p><span class="math display">\[Var[\hat{\theta}_{mle}] = exp(2\mu +
+\frac{\sigma^2}{n}) \{exp(\frac{\sigma^2}{n}) [1 -
+\frac{2\sigma^2}{n-1}]^{-(n-1)/2} - [1 - \frac{\sigma^2}{n-1}]^{-(n-1)}
+\} \;\;\;\; (18)\]</span></p>
+<p>As can be seen from equation (17), the expected value of the qmle of
+<span class="math inline">\(\theta\)</span> does not exist when <span class="math inline">\(\sigma^2 &gt; (n - 1)\)</span>. In general, the
+<span class="math inline">\(p\)</span>’th moment of the mle of <span class="math inline">\(\theta\)</span> does not exist when <span class="math inline">\(\sigma^2 &gt; (n - 1)/p\)</span>.</p>
+<p>Note that Gilbert (1987, p. 167) incorrectly presents equation (12)
+rather than equation (17) as the expected value of the qmle of <span class="math inline">\(\theta\)</span>. For large values of <span class="math inline">\(n\)</span> relative to <span class="math inline">\(\sigma^2\)</span>, however, equations (12) and
+(17) are virtually identical.</p>
+<p><em>Method of Moments Estimation</em>
+(<code>method=&quot;mme&quot;</code>)<br />
+The method of moments estimators (mme’s) of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> are found by equating the sample
+mean and variance with their population values:</p>
+<p><span class="math display">\[\hat{\theta}_{mme} = \bar{x} =
+\frac{1}{n} \sum_{i=1}^n x_i \;\;\;\; (19)\]</span></p>
+<p><span class="math display">\[\hat{\eta}_{mme} = \frac{1}{n}
+\sum_{i=1}^n (x_i - \bar{x})^2 \;\;\;\; (20)\]</span></p>
+<p>Note that the estimator of variance in equation (20) is biased.</p>
+<p>The expected value and variance of the mme of <span class="math inline">\(\theta\)</span> are:</p>
+<p><span class="math display">\[E[\hat{\theta}_{mme}] = \theta \;\;\;\;
+(21)\]</span></p>
+<p><span class="math display">\[Var[\hat{\theta}_{mme}] =
+\frac{\eta^2}{n} = \frac{1}{n} exp(2\mu + \sigma^2) [exp(\sigma^2)-1]
+\;\;\;\; (22)\]</span></p>
+<p><em>Method of Moments Estimation Based on the Unbiased Estimate of
+Variance</em> (<code>method=&quot;mmue&quot;</code>)<br />
+These estimators are exactly the same as the method of moments
+estimators described above, except that the usual unbiased estimate of
+variance is used:</p>
+<p><span class="math display">\[\hat{\theta}_{mmue} = \bar{x} =
+\frac{1}{n} \sum_{i=1}^n x_i \;\;\;\; (23)\]</span></p>
+<p><span class="math display">\[\hat{\eta}_{mmue} = \frac{1}{n-1}
+\sum_{i=1}^n (x_i - \bar{x})^2 \;\;\;\; (24)\]</span></p>
+<p>Since the mmue of <span class="math inline">\(\theta\)</span> is
+equivalent to the mme of <span class="math inline">\(\theta\)</span>, so
+are its mean and varaince.</p>
+<p><strong>Confidence Intervals</strong><br />
+This section explains the different methods for constructing confidence
+intervals for <span class="math inline">\(\theta\)</span>, the mean of
+the lognormal distribution.</p>
+<p><em>Land’s Method</em> (<code>ci.method=&quot;land&quot;</code>)<br />
+Land (1971, 1975) derived a method for computing one-sided (lower or
+upper) uniformly most accurate unbiased confidence intervals for <span class="math inline">\(\theta\)</span>. A two-sided confidence interval
+can be constructed by combining an optimal lower confidence limit with
+an optimal upper confidence limit. This procedure for two-sided
+confidence intervals is only asymptotically optimal, but for most
+purposes should be acceptable (Land, 1975, p.387).</p>
+<p>As shown in equation (3) in the help file for <a href="../help/LognormalAlt">LognormalAlt</a>, the mean <span class="math inline">\(\theta\)</span> of a lognormal random variable is
+related to the mean <span class="math inline">\(\mu\)</span> and
+standard deviation <span class="math inline">\(\sigma\)</span> of the
+log-transformed random variable by the following relationship:</p>
+<p><span class="math display">\[\theta = e^{\beta} \;\;\;\;
+(25)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\beta = \mu + \frac{\sigma^2}{2}
+\;\;\;\; (26)\]</span></p>
+<p>Land (1971) developed confidence bounds for the quantity <span class="math inline">\(\beta\)</span>. The mvue of <span class="math inline">\(\beta\)</span> is given by:</p>
+<p><span class="math display">\[\hat{\beta}_{mvue} = \bar{y} +
+\frac{s^2}{2} \;\;\;\; (27)\]</span></p>
+<p>Note that <span class="math inline">\(\hat{\theta}_{qmle} =
+exp(\hat{\beta}_{mvue})\)</span>. The <span class="math inline">\((1-\alpha)100\%\)</span> two-sided confidence
+interval for <span class="math inline">\(\beta\)</span> is given by:</p>
+<p><span class="math display">\[[ \hat{\beta}_{mvue} + s
+\frac{C_{\alpha/2}}{\sqrt{n-1}}, \;  \hat{\beta}_{mvue} + s
+\frac{C_{1-\alpha/2}}{\sqrt{n-1}} ] \;\;\;\; (28)\]</span></p>
+<p>the <span class="math inline">\((1-\alpha)100\%\)</span> one-sided
+upper confidence interval for <span class="math inline">\(\beta\)</span>
+is given by:</p>
+<p><span class="math display">\[[ -\infty, \;  \hat{\beta}_{mvue} + s
+\frac{C_{1-\alpha}}{\sqrt{n-1}} ] \;\;\;\; (29)\]</span></p>
+<p>and the <span class="math inline">\((1-\alpha)100\%\)</span>
+one-sided lower confidence interval for <span class="math inline">\(\beta\)</span> is given by:</p>
+<p><span class="math display">\[[ \hat{\beta}_{mvue} + s
+\frac{C_{\alpha}}{\sqrt{n-1}}, \;  \infty ] \;\;\;\; (30)\]</span></p>
+<p>where <span class="math inline">\(s\)</span> is the estimate of <span class="math inline">\(\sigma\)</span> (see equation (4) above), and
+<span class="math inline">\(C\)</span> is the factor tabulated by Land
+(1975). <code>elnormAlt</code> computes <span class="math inline">\(C\)</span> directly rather than from tables (see
+<em>Computing Land’s C</em> below).</p>
+<p>Thus, by equations (25)-(30), the two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\theta\)</span> is given by:</p>
+<p><span class="math display">\[\{\hat{\theta}_{qmle} exp[s
+\frac{C_{\alpha/2}}{\sqrt{n-1}}], \;  \hat{\theta}_{qmle} exp[s
+\frac{C_{1-\alpha/2}}{\sqrt{n-1}}] \} \;\;\;\; (31)\]</span></p>
+<p>the <span class="math inline">\((1-\alpha)100\%\)</span> one-sided
+upper confidence interval for <span class="math inline">\(\theta\)</span> is given by:</p>
+<p><span class="math display">\[\{ 0, \;  \hat{\theta}_{qmle} exp[s
+\frac{C_{1-\alpha}}{\sqrt{n-1}}] \} \;\;\;\; (32)\]</span></p>
+<p>and the <span class="math inline">\((1-\alpha)100\%\)</span>
+one-sided lower confidence interval for <span class="math inline">\(\theta\)</span> is given by:</p>
+<p><span class="math display">\[\{\hat{\theta}_{qmle} exp[s
+\frac{C_{\alpha}}{\sqrt{n-1}} ], \;  \infty \} \;\;\;\;
+(33)\]</span></p>
+<p>Note that Gilbert (1987, pp. 169-171, 264-265) denotes the quantity
+<span class="math inline">\(C\)</span> above as <span class="math inline">\(H\)</span> and reproduces a subset of Land’s
+(1975) tables. Some guidance documents (e.g., USEPA, 1992d) refer to
+this quantity as the <span class="math inline">\(H\)</span>-statistic.</p>
+<p><em>Computing Land’s C</em>. Land (1971, Section 5) defines <span class="math inline">\(C\)</span> through the quantiles of a
+one-dimensional conditional density, so it can be computed for any
+sample size, standard deviation and confidence level without tables or
+interpolation. Since Version 4.0.0, <code>elnormAlt</code> computes
+<span class="math inline">\(C\)</span> this way, in compiled code. The
+density is evaluated relative to its own maximum over the range where it
+is numerically non-zero and integrated by adaptive quadrature, and <span class="math inline">\(C\)</span> is found by root-finding. This keeps
+the computation stable for large <span class="math inline">\(n\)</span>
+and large <span class="math inline">\(s\)</span>, where the density is
+extremely concentrated.</p>
+<p>Versions of EnvStats before 4.0.0 used a different numerical
+approach, which was accurate for small and moderate samples but not
+beyond them. For upper confidence limits at the 90%–99% levels, it
+agreed with the correct values to within 0.005% for <span class="math inline">\(n = 6\)</span> to 20 and to within about 0.1% for
+<span class="math inline">\(n = 21\)</span> to 50. Beyond that it
+degraded: errors in the confidence limit of up to about 2% for <span class="math inline">\(n = 51\)</span> to 100, up to about 14% for <span class="math inline">\(n = 101\)</span> to 300, and up to 85% above that,
+where most calls also stopped with an error. For <span class="math inline">\(n = 3\)</span> to 5 at confidence levels of 95%
+and above, it could return an upper confidence limit below the estimate
+of the mean. Results from Version 4.0.0 therefore differ from those of
+earlier versions for <span class="math inline">\(n\)</span> above about
+50 and for <span class="math inline">\(n = 3\)</span> to 5. See Carson
+(2026) for details.</p>
+<p><em>Zou et al.’s Method</em> (<code>ci.method=&quot;zou&quot;</code>)<br />
+Zou et al. (2009) proposed the following approximation for the two-sided
+<span class="math inline">\((1-\alpha)100\%\)</span> confidence
+intervals for <span class="math inline">\(\theta\)</span>. The lower
+limit <span class="math inline">\(LL\)</span> is given by:</p>
+<p><span class="math display">\[LL = \hat{\theta}_{qmle} exp\{
+-[\frac{z^2_{1-\alpha/2}s^2}{n} + (\frac{s^2}{2} -
+\frac{(n-1)s^2}{2\chi^2_{1-\alpha/2, n-1}})^2]^{1/2}\} \;\;\;\;
+(34)\]</span></p>
+<p>and the upper limit <span class="math inline">\(UL\)</span> is given
+by:</p>
+<p><span class="math display">\[UL = \hat{\theta}_{qmle} exp\{
+[\frac{z^2_{1-\alpha/2}s^2}{n} + (\frac{(n-1)s^2}{2\chi^2_{\alpha/2,
+n-1}} - \frac{s^2}{2})^2]^{1/2}\} \;\;\;\; (35)\]</span></p>
+<p>where <span class="math inline">\(z_p\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of the standard <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribuiton</a>, and <span class="math inline">\(\chi_{p, \nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-square
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. The <span class="math inline">\((1-\alpha)100\%\)</span>
+one-sided lower confidence limit and one-sided upper confidence limit
+are given by equations (34) and (35), respectively, with <span class="math inline">\(\alpha/2\)</span> replaced by <span class="math inline">\(\alpha\)</span>.</p>
+<p><em>Parkin et al.’s Method</em>
+(<code>ci.method=&quot;parkin&quot;</code>)<br />
+This method was developed by Parkin et al. (1990). It can be shown that
+the mean of a lognormal distribution corresponds to the <span class="math inline">\(p\)</span>’th quantile, where</p>
+<p><span class="math display">\[p = \Phi(\frac{\sigma}{2}) \;\;\;\;
+(36)\]</span></p>
+<p>and <span class="math inline">\(\Phi\)</span> denotes the cumulative
+distribution function of the standard <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a>. Parkin et al. (1990) suggested estimating <span class="math inline">\(p\)</span> by replacing <span class="math inline">\(\sigma\)</span> in equation (36) with the estimate
+<span class="math inline">\(s\)</span> as computed in equation (4). Once
+an estimate of <span class="math inline">\(p\)</span> is obtained, a
+nonparametric confidence interval can be constructed for <span class="math inline">\(p\)</span>, assuming <span class="math inline">\(p\)</span> is equal to its estimated value (see <a href="../help/eqnpar"><code>eqnpar</code></a>).</p>
+<p><em>Cox’s Method</em> (<code>ci.method=&quot;cox&quot;</code>)<br />
+This method was suggested by Professor D.R. Cox and is illustrated in
+Land (1972). El-Shaarawi (1989) adapts this method to the case of
+censored water quality data. Cox’s idea is to construct an approximate
+<span class="math inline">\((1-\alpha)100\%\)</span> confidence interval
+for the quantity <span class="math inline">\(\beta\)</span> defined in
+equation (26) above assuming the estimate of <span class="math inline">\(\beta\)</span> is approximately normally
+distributed, and then exponentiate the confidence limits. That is, a
+two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for <span class="math inline">\(\theta\)</span> is
+constructed as:</p>
+<p><span class="math display">\[[exp(\hat{\beta} - t_{1-\alpha/2,
+n-1}\hat{\sigma}_{\hat{\beta}}), \; exp(\hat{\beta} + t_{1-\alpha/2,
+n-1}\hat{\sigma}_{\hat{\beta}})] \;\;\;\; (37)\]</span></p>
+<p>where <span class="math inline">\(t(p, \nu)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. Note that this method, unlike the normal approximation
+method discussed below, guarantees a positive value for the lower
+confidence limit. One-sided confidence intervals are computed in a
+similar fashion.</p>
+<p>Define an estimator of <span class="math inline">\(\beta\)</span>
+by:</p>
+<p><span class="math display">\[\hat{\beta} = \hat{\mu} +
+\frac{\hat{\sigma}^2}{2} \;\;\;\; (38)\]</span></p>
+<p>Then the variance of this estimator is given by:</p>
+<p><span class="math display">\[Var(\hat{\beta}) = Var(\hat{\mu}) +
+Cov(\hat{\mu}, \hat{\sigma}^2) + \frac{1}{4}Var(\hat{\sigma}^2) \;\;\;\;
+(39)\]</span></p>
+<p>The function <code>elnormAlt</code> follows Land (1972) and uses the
+minimum variance unbiased estimator for <span class="math inline">\(\beta\)</span> shown in equation (27) above, so
+the variance and estimated variance of this estimator are:</p>
+<p><span class="math display">\[Var(\hat{\beta}_{mvue}) =
+\frac{\sigma^2}{n} + \frac{\sigma^4}{2(n-1)} \;\;\;\; (40)\]</span></p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\beta}} =
+\frac{s^2}{n} + \frac{s^4}{2(n+1)} \;\;\;\; (41)\]</span></p>
+<p>Note that El-Shaarawi (1989, equation 5) simply replaces the value of
+<span class="math inline">\(s^2\)</span> in equation (41) with some
+estimator of <span class="math inline">\(\sigma^2\)</span> (the mle or
+mvue of <span class="math inline">\(\sigma^2\)</span>), rather than
+using the mvue of the variance of <span class="math inline">\(\beta\)</span> as shown in equation (41).</p>
+<p><em>Normal Approximation</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>) This method constructs
+approximate <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence intervals for <span class="math inline">\(\theta\)</span>
+based on the assumption that the estimator of <span class="math inline">\(\theta\)</span> is approximately normally
+distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\theta\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\theta} - t_{1-\alpha/2,
+n-1}\hat{\sigma}_{\hat{\theta}}, \; \hat{\theta} + t_{1-\alpha/2,
+n-1}\hat{\sigma}_{\hat{\theta}}] \;\;\;\; (42)\]</span></p>
+<p>One-sided confidence intervals are computed in a similar fashion.</p>
+<p>When <code>method=&quot;mvue&quot;</code> is used to estimate <span class="math inline">\(\theta\)</span>, an unbiased estimate of the
+variance of the estimator of <span class="math inline">\(\theta\)</span>
+is used in equation (42) (Bradu and Mundlak, 1970, equation 4.3;
+Gilbert, 1987, equation 13.5):</p>
+<p><span class="math display">\[\hat{\sigma^2}_{\hat{\theta}} =
+e^{2\bar{y}} \{[g_{n-1}(\frac{s^2}{2})]^2 -
+g_{n-1}[\frac{s^2(n-2)}{n-1}] \} \;\;\;\; (43)\]</span></p>
+<p>When <code>method=&quot;mle&quot;</code> is used to estimate <span class="math inline">\(\theta\)</span>, the estimate of the variance of
+the estimator of <span class="math inline">\(\theta\)</span> is computed
+by replacing <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> in equation (13) with their
+mle’s:</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\theta}} =
+exp(2\bar{y} + \frac{\hat{\sigma}^2_{mle}}{n})
+\{exp(\frac{\hat{\sigma}^2_{mle}}{n}) [1 -
+\frac{2\hat{\sigma}^2_{mle}}{n}]^{-(n-1)/2} - [1 -
+\frac{\hat{\sigma}^2_{mle}}{n}]^{-(n-1)} \} \;\;\;\; (44)\]</span></p>
+<p>When <code>method=&quot;qmle&quot;</code> is used to estimate <span class="math inline">\(\theta\)</span>, the estimate of the variance of
+the estimator of <span class="math inline">\(\theta\)</span> is computed
+by replacing <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> in equation (18) with their
+mvue’s:</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\theta}} =
+exp(2\bar{y} + \frac{s^2}{n}) \{exp(\frac{s^2}{n}) [1 - \frac{2
+s^2}{n-1}]^{-(n-1)/2} - [1 - \frac{s^2}{n-1}]^{-(n-1)} \} \;\;\;\;
+(45)\]</span></p>
+<p>Note that equation (45) is exactly the same as Gilbert’s (1987,
+p. 167) equation 13.8a, except that Gilbert (1987) erroneously uses
+<span class="math inline">\(n\)</span> where he should use <span class="math inline">\(n-1\)</span> instead. For large values of <span class="math inline">\(n\)</span> relative to <span class="math inline">\(s^2\)</span>, however, this makes little
+difference.</p>
+<p>When <code>method=&quot;mme&quot;</code>, the estimate of the variance of the
+estimator of <span class="math inline">\(\theta\)</span> is computed by
+replacing <span class="math inline">\(eta^2\)</span> in equation (22)
+with the mme of <span class="math inline">\(\eta^2\)</span> defined in
+equation (20):</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\theta}} =
+\frac{\hat{\eta}_{mme}^2}{n} = \frac{1}{n^2} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\; (46)\]</span></p>
+<p>When <code>method=&quot;mmue&quot;</code>, the estimate of the variance of the
+estimator of <span class="math inline">\(\theta\)</span> is computed by
+replacing <span class="math inline">\(eta^2\)</span> in equation (22)
+with the mmue of <span class="math inline">\(\eta^2\)</span> defined in
+equation (24):</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\theta}} =
+\frac{\hat{\eta}_{mmue}^2}{n} = \frac{1}{n(n-1)} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\; (47)\]</span></p>
+</div>
+<div id="elnorm3" class="section level2">
+<h2>elnorm3</h2>
+<p>Help topic: <a href="../help/elnorm3"><code>elnorm3</code></a>.</p>
+<p>If <code>x</code> contains any missing (<code>NA</code>), undefined
+(<code>NaN</code>) or infinite (<code>Inf</code>, <code>-Inf</code>)
+values, they will be removed prior to performing the estimation.</p>
+<p>Let <span class="math inline">\(X\)</span> denote a random variable
+from a <a href="../help/Lognormal3">three-parameter lognormal
+distribution</a> with parameters <code>meanlog=</code><span class="math inline">\(\mu\)</span>, <code>sdlog=</code><span class="math inline">\(\sigma\)</span>, and <code>threshold=</code><span class="math inline">\(\gamma\)</span>. Let <span class="math inline">\(\underline{x}\)</span> denote a vector of <span class="math inline">\(n\)</span> observations from this distribution.
+Furthermore, let <span class="math inline">\(x_{(i)}\)</span> denote the
+<span class="math inline">\(i\)</span>’th order statistic in the sample,
+so that <span class="math inline">\(x_{(1)}\)</span> denotes the
+smallest value and <span class="math inline">\(x_{(n)}\)</span> denote
+the largest value in <span class="math inline">\(\underline{x}\)</span>.
+Finally, denote the sample mean and variance by:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\; (1)\]</span></p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\; (2)\]</span></p>
+<p>Note that the sample variance is the unbiased version. Denote the
+method of moments estimator of variance by:</p>
+<p><span class="math display">\[s^2_m = \frac{1}{n} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\; (3)\]</span></p>
+<p><strong>Estimation</strong></p>
+<p><em>Local Maximum Likelihood Estimation</em>
+(<code>method=&quot;lmle&quot;</code>)<br />
+Hill (1963) showed that the likelihood function approaches infinity as
+<span class="math inline">\(\gamma\)</span> approaches <span class="math inline">\(x_{(1)}\)</span>, so that the global maximum
+likelihood estimators of <span class="math inline">\((\mu, \sigma,
+\gamma)\)</span> are <span class="math inline">\((-\infty, \infty,
+x_{(1)})\)</span>, which are inadmissible, since <span class="math inline">\(\gamma\)</span> must be smaller than <span class="math inline">\(x_{(1)}\)</span>. Cohen (1951) suggested using
+local maximum likelihood estimators (lmle’s), derived by equating
+partial derivatives of the log-likelihood function to zero. These
+estimators were studied by Harter and Moore (1966), Calitz (1973), Cohen
+and Whitten (1980), and Griffiths (1980), and appear to possess most of
+the desirable properties ordinarily associated with maximum likelihood
+estimators.</p>
+<p>Cohen (1951) showed that the lmle of <span class="math inline">\(\gamma\)</span> is given by the solution to the
+following equation:</p>
+<p><span class="math display">\[[\sum_{i=1}^n \frac{1}{w_i}] \,
+\{\sum_{i=1}^n y_i - \sum_{i=1}^n y_i^2 + \frac{1}{n}[\sum_{i=1}^n
+y_i]^2 \} - n \sum_{i=1}^n \frac{y_i}{w_i} = 0 \;\;\;\; (4)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[w_i = x_i - \hat{\gamma} \;\;\;\;
+(5)\]</span></p>
+<p><span class="math display">\[y_i = log(x_i - \hat{\gamma}) = log(w_i)
+\;\;\;\; (6)\]</span></p>
+<p>and that the lmle’s of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> then follow as:</p>
+<p><span class="math display">\[\hat{\mu} = \frac{1}{n} \sum_{i=1}^n y_i
+= \bar{y} \;\;\;\; (7)\]</span></p>
+<p><span class="math display">\[\hat{\sigma}^2 = \frac{1}{n}
+\sum_{i=1}^n (y_i - \bar{y})^2 \;\;\;\; (8)\]</span></p>
+<p>Unfortunately, while equation (4) simplifies the task of computing
+the lmle’s, for certain data sets there still may be convergence
+problems (Calitz, 1973), and occasionally multiple roots of equation (4)
+may exist. When multiple roots to equation (4) exisit, Cohen and Whitten
+(1980) recommend using the one that results in closest agreement between
+the mle of <span class="math inline">\(\mu\)</span> (equation (7)) and
+the sample mean (equation (1)).</p>
+<p>On the other hand, Griffiths (1980) showed that for a given value of
+the threshold parameter <span class="math inline">\(\gamma\)</span>, the
+maximized value of the log-likelihood (the “profile likelihood” for
+<span class="math inline">\(\gamma\)</span>) is given by:</p>
+<p><span class="math display">\[log[L(\gamma)] = \frac{-n}{2} [1 +
+log(2\pi) + 2\hat{\mu} + log(\hat{\sigma}^2) ] \;\;\;\; (9)\]</span></p>
+<p>where the estimates of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> are defined in equations (7)
+and (8), so the lmle of <span class="math inline">\(\gamma\)</span>
+reduces to an iterative search over the values of <span class="math inline">\(\gamma\)</span>. Griffiths (1980) noted that the
+distribution of the lmle of <span class="math inline">\(\gamma\)</span>
+is far from normal and that <span class="math inline">\(log[L(\gamma)]\)</span> is not quadratic near the
+lmle of <span class="math inline">\(\gamma\)</span>. He suggested a
+better parameterization based on</p>
+<p><span class="math display">\[\eta = -log(x_{(1)} - \gamma) \;\;\;\;
+(10)\]</span></p>
+<p>Thus, once the lmle of <span class="math inline">\(\eta\)</span> is
+found using equations (9) and (10), the lmle of <span class="math inline">\(\gamma\)</span> is given by:</p>
+<p><span class="math display">\[\hat{\gamma} = x_{(1)} -
+exp(-\hat{\eta}) \;\;\;\; (11)\]</span></p>
+<p>When <code>method=&quot;lmle&quot;</code>, the function <code>elnorm3</code>
+uses the function <code>nlminb</code> to search for the minimum of <span class="math inline">\(-2log[L(\eta)]\)</span>, using the modified method
+of moments estimator (<code>method=&quot;mmme&quot;</code>; see below) as the
+starting value for <span class="math inline">\(\gamma\)</span>. Equation
+(11) is then used to solve for the lmle of <span class="math inline">\(\gamma\)</span>, and equation (4) is used to “fine
+tune” the estimated value of <span class="math inline">\(\gamma\)</span>. The lmle’s of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are then computed using equations
+(6)-(8).</p>
+<p><em>Method of Moments Estimation</em>
+(<code>method=&quot;mme&quot;</code>)<br />
+Denote the <span class="math inline">\(r\)</span>’th sample central
+moment by:</p>
+<p><span class="math display">\[m_r = \frac{1}{n} \sum_{i=1}^n (x_i -
+\bar{x})^r \;\;\;\; (12)\]</span></p>
+<p>and note that</p>
+<p><span class="math display">\[s^2_m = m_2 \;\;\;\; (13)\]</span></p>
+<p>Equating the sample first moment (the sample mean) with its
+population value (the population mean), and equating the second and
+third sample central moments with their population values yields
+(Johnson et al., 1994, p.228):</p>
+<p><span class="math display">\[\bar{x} = \gamma + \beta \sqrt{\omega}
+\;\;\;\; (14)\]</span></p>
+<p><span class="math display">\[m_2 = s^2_m = \beta^2 \omega (\omega -
+1) \;\;\;\; (15)\]</span></p>
+<p><span class="math display">\[m_3 = \beta^3 \omega^{3/2} (\omega -
+1)^2 (\omega + 2) \;\;\;\; (16)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\beta = exp(\mu) \;\;\;\;
+(17)\]</span></p>
+<p><span class="math display">\[\omega = exp(\sigma^2) \;\;\;\;
+(18)\]</span></p>
+<p>Combining equations (15) and (16) yields:</p>
+<p><span class="math display">\[b_1 = \frac{m_3}{m_2^{3/2}} = (\omega +
+2) \sqrt{\omega - 1} \;\;\;\; (19)\]</span></p>
+<p>The quantity on the left-hand side of equation (19) is the usual
+estimator of skewness. Solving equation (19) for <span class="math inline">\(\omega\)</span> yields:</p>
+<p><span class="math display">\[\hat{\omega} = (d + h)^{1/3} + (d -
+h)^{1/3} - 1 \;\;\;\; (20)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[d = 1 + \frac{b_1}{2} \;\;\;\;
+(21)\]</span></p>
+<p><span class="math display">\[h = sqrt{d^2 - 1} \;\;\;\;
+(22)\]</span></p>
+<p>Using equation (18), the method of moments estimator of <span class="math inline">\(\sigma\)</span> is then computed as:</p>
+<p><span class="math display">\[\hat{\sigma}^2 = log(\hat{\omega})
+\;\;\;\; (23)\]</span></p>
+<p>Combining equations (15) and (17), the method of moments estimator of
+<span class="math inline">\(\mu\)</span> is computed as:</p>
+<p><span class="math display">\[\hat{\mu} = \frac{1}{2}
+log[\frac{s^2_m}{\hat{omega}(\hat{\omega} - 1)}] \;\;\;\;
+(24)\]</span></p>
+<p>Finally, using equations (14), (17), and (18), the method of moments
+estimator of <span class="math inline">\(\gamma\)</span> is computed
+as:</p>
+<p><span class="math display">\[\bar{x} - exp(\hat{mu} +
+\frac{\hat{\sigma}^2}{2}) \;\;\;\; (25)\]</span></p>
+<p>There are two major problems with using method of moments estimators
+for the three-parameter lognormal distribution. First, they are subject
+to very large sampling error due to the use of second and third sample
+moments (Cohen, 1988, p.121; Johnson et al., 1994, p.228). Second, Heyde
+(1963) showed that the lognormal distribution is not uniquely determined
+by its moments.</p>
+<p><em>Method of Moments Estimators Using an Unbiased Estimate of
+Variance</em> (<code>method=&quot;mmue&quot;</code>)<br />
+This method of estimation is exactly the same as the method of moments
+(<code>method=&quot;mme&quot;</code>), except that the unbiased estimator of
+variance (equation (3)) is used in place of the method of moments one
+(equation (4)). This modification is given in Cohen (1988,
+pp.119-120).</p>
+<p><em>Modified Method of Moments Estimation</em>
+(<code>method=&quot;mmme&quot;</code>)<br />
+This method of estimation is described by Cohen (1988, pp.125-132). It
+was introduced by Cohen and Whitten (1980; their MME-II with r=1) and
+was further investigated by Cohen et al. (1985). It is motivated by the
+fact that the first order statistic in the sample, <span class="math inline">\(x_{(1)}\)</span>, contains more information about
+the threshold parameter <span class="math inline">\(\gamma\)</span> than
+any other observation and often more information than all of the other
+observations combined (Cohen, 1988, p.125).</p>
+<p>The first two sets of equations are the same as for the modified
+method of moments estimators (<code>method=&quot;mmme&quot;</code>), i.e.,
+equations (14) and (15) with the unbiased estimator of variance
+(equation (3)) used in place of the method of moments one (equation
+(4)). The third equation replaces equation (16) by equating a function
+of the first order statistic with its expected value:</p>
+<p><span class="math display">\[log(x_{(1)} - \gamma) = \mu + \sigma
+E[Z_{(1,n)}] \;\;\;\; (26)\]</span></p>
+<p>where <span class="math inline">\(E[Z_{(i,n)}]\)</span> denotes the
+expected value of the <span class="math inline">\(i\)</span>’th order
+statistic in a random sample of <span class="math inline">\(n\)</span>
+observations from a standard normal distribution. (See the help file for
+<a href="../help/evNormOrdStats"><code>evNormOrdStats</code></a> for
+information on how <span class="math inline">\(E[Z_{(i,n)}]\)</span> is
+computed.) Using equations (17) and (18), equation (26) can be rewritten
+as:</p>
+<p><span class="math display">\[x_{(1)} = \gamma + \beta
+exp\{\sqrt{log(\omega)} \, E[Z_{(i,n)}] \} \;\;\;\; (27)\]</span></p>
+<p>Combining equations (14), (15), (17), (18), and (27) yields the
+following equation for the estimate of <span class="math inline">\(\omega\)</span>:</p>
+<p><span class="math display">\[\frac{s^2}{[\bar{x} - x_{(1)}]^2} =
+\frac{\hat{\omega}(\hat{\omega} - 1)}{[\sqrt{\hat{\omega}} -
+exp\{\sqrt{log(\omega)} \, E[Z_{(i,n)}] \} ]^2} \;\;\;\;
+(28)\]</span></p>
+<p>After equation (28) is solved for <span class="math inline">\(\hat{\omega}\)</span>, the estimate of <span class="math inline">\(\sigma\)</span> is again computed using equation
+(23), and the estimate of <span class="math inline">\(\mu\)</span> is
+computed using equation (24), where the unbiased estimate of variaince
+is used in place of the biased one (just as for
+<code>method=&quot;mmue&quot;</code>).</p>
+<p><em>Zero-Skewness Estimation</em>
+(<code>method=&quot;zero.skew&quot;</code>)<br />
+This method of estimation was introduced by Griffiths (1980), and
+elaborated upon by Royston (1992b). The idea is that if the threshold
+parameter <span class="math inline">\(\gamma\)</span> were known, then
+the distribution of:</p>
+<p><span class="math display">\[Y = log(X - \gamma) \;\;\;\;
+(29)\]</span></p>
+<p>is normal, so the skew of <span class="math inline">\(Y\)</span> is
+0. Thus, the threshold parameter <span class="math inline">\(\gamma\)</span> is estimated as that value that
+forces the sample skew (defined in equation (19)) of the observations
+defined in equation (6) to be 0. That is, the zero-skewness estimator of
+<span class="math inline">\(\gamma\)</span> is the value that satisfies
+the following equation:</p>
+<p><span class="math display">\[0 = \frac{\frac{1}{n} \sum_{i=1}^n (y_i
+- \bar{y})^3}{[\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y})^2]^{3/2}}
+\;\;\;\; (30)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[y_i = log(x_i - \hat{\gamma}) \;\;\;\;
+(31)\]</span></p>
+<p>Note that since the denominator in equation (30) is always positive
+(assuming there are at least two unique values in <span class="math inline">\(\underline{x}\)</span>), only the numerator needs
+to be used to determine the value of <span class="math inline">\(\hat{\gamma}\)</span>.</p>
+<p>Once the value of <span class="math inline">\(\hat{\gamma}\)</span>
+has been determined, <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are estimated using equations (7)
+and (8), except the unbiased estimator of variance is used in equation
+(8).</p>
+<p>Royston (1992b) developed a modification of the Shaprio-Wilk
+goodness-of-fit test for normality based on tranforming the data using
+equation (6) and the zero-skewness estimator of <span class="math inline">\(\gamma\)</span> (see <a href="../help/gofTest"><code>gofTest</code></a>).</p>
+<p><em>Estimators Based on Royston’s Index of Skewness</em>
+(<code>method=&quot;royston.skew&quot;</code>)<br />
+This method of estimation is discussed by Royston (1992b), and is
+similar to the zero-skewness method discussed above, except a different
+measure of skewness is used. Royston’s (1992b) index of skewness is
+given by:</p>
+<p><span class="math display">\[q = \frac{y_{(n)} - \tilde{y}}{\tilde{y}
+- y_{(1)}} \;\;\;\; (32)\]</span></p>
+<p>where <span class="math inline">\(y_{(i)}\)</span> denotes the <span class="math inline">\(i\)</span>’th order statistic of <span class="math inline">\(y\)</span> and <span class="math inline">\(y\)</span> is defined in equation (31) above, and
+<span class="math inline">\(\tilde{y}\)</span> denotes the median of
+<span class="math inline">\(y\)</span>. Royston (1992b) shows that the
+value of <span class="math inline">\(\gamma\)</span> that yields a value
+of <span class="math inline">\(q=0\)</span> is given by:</p>
+<p><span class="math display">\[\hat{\gamma} = \frac{y_{(1)}y_{(n)} -
+\tilde{y}^2}{y_{(1)} + y_{(n)} - 2\tilde{y}} \;\;\;\; (33)\]</span></p>
+<p>Again, as for the zero-skewness method, once the value of <span class="math inline">\(\hat{\gamma}\)</span> has been determined, <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are estimated using equations (7)
+and (8), except the unbiased estimator of variance is used in equation
+(8).</p>
+<p>Royston (1992b) developed this estimator as a quick way to estimate
+<span class="math inline">\(\gamma\)</span>.</p>
+<p><strong>Confidence Intervals</strong><br />
+This section explains three different methods for constructing
+confidence intervals for the threshold parameter <span class="math inline">\(\gamma\)</span>, or the median of the
+three-parameter lognormal distribution, which is given by:</p>
+<p><span class="math display">\[Med[X] = \gamma + exp(\mu) = \gamma +
+\beta \;\;\;\; (34)\]</span></p>
+<p><em>Normal Approximation Based on Asymptotic Variances and
+Covariances</em> (<code>ci.method=&quot;avar&quot;</code>)<br />
+Formulas for asymptotic variances and covariances for the
+three-parameter lognormal distribution, based on the information matrix,
+are given in Cohen (1951), Cohen and Whitten (1980), Cohen et al.,
+(1985), and Cohen (1988). The relevant quantities for <span class="math inline">\(\gamma\)</span> and the median are:</p>
+<p><span class="math display">\[Var(\hat{\gamma}) =
+\sigma^2_{\hat{\gamma}} = \frac{\sigma^2}{n} \, (\frac{\beta^2}{\omega})
+H \;\;\;\; (35)\]</span></p>
+<p><span class="math display">\[Var(\hat{\beta}) =
+\sigma^2_{\hat{\beta}} = \frac{\sigma^2}{n} \, \beta^2 (1 + H) \;\;\;\;
+(36)\]</span></p>
+<p><span class="math display">\[Cov(\hat{\gamma}, \hat{\beta}) =
+\sigma_{\hat{\gamma}, \hat{\beta}} = \frac{-\sigma^3}{n} \,
+(\frac{\beta^2}{\sqrt{\omega}}) H \;\;\;\; (37)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[H = [\omega (1 + \sigma^2) - 2\sigma^2 -
+1]^{-1} \;\;\;\; (38)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for <span class="math inline">\(\gamma\)</span> is
+computed as:</p>
+<p><span class="math display">\[\hat{\gamma} - t_{n-2, 1-\alpha/2}
+\hat{\sigma}_{\hat{\gamma}}, \, \hat{\gamma} + t_{n-2, 1-\alpha/2}
+\hat{\sigma}_{\hat{\gamma}} \;\;\;\; (39)\]</span></p>
+<p>where <span class="math inline">\(t_{\nu, p}\)</span> denotes the
+<span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n\)</span> degrees
+of freedom, and the quantity <span class="math inline">\(\hat{\sigma}_{\hat{\gamma}}\)</span> is computed
+using equations (35) and (38) and substituting estimated values of <span class="math inline">\(\beta\)</span>, <span class="math inline">\(\omega\)</span>, and <span class="math inline">\(\sigma\)</span>. One-sided confidence intervals
+are computed in a similar manner.</p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the median (see equation (34) above) is computed
+as:</p>
+<p><span class="math display">\[\hat{\gamma} + \hat{\beta} - t_{n-2,
+1-\alpha/2} \hat{\sigma}_{\hat{\gamma} + \hat{\beta}}, \, \hat{\gamma} +
+\hat{\beta} + t_{n-2, 1-\alpha/2} \hat{\sigma}_{\hat{\gamma} +
+\hat{\beta}} \;\;\;\; (40)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\gamma} +
+\hat{\beta}} = \hat{\sigma}^2_{\hat{\gamma}} +
+\hat{\sigma}^2_{\hat{\beta}} + \hat{\sigma}_{\hat{\gamma}, \hat{\beta}}
+\;\;\;\; (41)\]</span></p>
+<p>is computed using equations (35)-(38) and substituting estimated
+values of <span class="math inline">\(\beta\)</span>, <span class="math inline">\(\omega\)</span>, and <span class="math inline">\(\sigma\)</span>. One-sided confidence intervals
+are computed in a similar manner.</p>
+<p>This method of constructing confidence intervals is analogous to
+using the Wald test (e.g., Silvey, 1975, pp.115-118) to test hypotheses
+on the parameters.</p>
+<p>Because of the regularity problems associated with the global maximum
+likelihood estimators, it is questionble whether the asymptotic
+variances and covariances shown above apply to local maximum likelihood
+estimators. Simulation studies, however, have shown that these estimates
+of variance and covariance perform reasonably well (Harter and Moore,
+1966; Cohen and Whitten, 1980).</p>
+<p>Note that this method of constructing confidence intervals can be
+used with estimators other than the lmle’s. Cohen and Whitten (1980) and
+Cohen et al. (1985) found that the asymptotic variances and covariances
+are reasonably close to corresponding simulated variances and
+covariances for the modified method of moments estimators
+(<code>method=&quot;mmme&quot;</code>).</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;likelihood.profile&quot;</code>)<br />
+Griffiths (1980) suggested constructing confidence intervals for the
+threshold parameter <span class="math inline">\(\gamma\)</span> based on
+the profile likelihood function given in equations (9) and (10). Royston
+(1992b) further elaborated upon this procedure. A two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\eta\)</span> is constructed as:</p>
+<p><span class="math display">\[[\eta_{LCL}, \eta_{UCL}] \;\;\;\;
+(42)\]</span></p>
+<p>by finding the two values of <span class="math inline">\(\eta\)</span> (one larger than the lmle of <span class="math inline">\(\eta\)</span> and one smaller than the lmle of
+<span class="math inline">\(\eta\)</span>) that satisfy:</p>
+<p><span class="math display">\[log[L(\eta)] = log[L(\hat{\eta}_{lmle})]
+- \frac{1}{2} \chi^2_{1, \alpha/2} \;\;\;\; (43)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-square
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. Once these values are found, the two-sided confidence for
+<span class="math inline">\(\gamma\)</span> is computed as:</p>
+<p><span class="math display">\[[\gamma_{LCL}, \gamma_{UCL}] \;\;\;\;
+(44)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\gamma_{LCL} = x_{(1)} -
+exp(-\eta_{LCL}) \;\;\;\; (45)\]</span></p>
+<p><span class="math display">\[\gamma_{UCL} = x_{(1)} -
+exp(-\eta_{UCL}) \;\;\;\; (46)\]</span></p>
+<p>One-sided intervals are construced in a similar manner.</p>
+<p>This method of constructing confidence intervals is analogous to
+using the likelihood-ratio test (e.g., Silvey, 1975, pp.108-115) to test
+hypotheses on the parameters.</p>
+<p>To construct a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the median (see equation (34)), Royston (1992b) suggested the following
+procedure:</p>
+<ol style="list-style-type: decimal">
+<li><p>Construct a confidence interval for <span class="math inline">\(\gamma\)</span> using the likelihood profile
+procedure.</p></li>
+<li><p>Construct a confidence interval for <span class="math inline">\(\beta\)</span> as:</p>
+<p><span class="math display">\[[\beta_{LCL}, \beta_{UCL}] =
+[exp(\hat{\mu} - t_{n-2, 1-\alpha/2} \frac{\hat{\sigma}}{n}), \,
+exp(\hat{\mu} + t_{n-2, 1-\alpha/2} \frac{\hat{\sigma}}{n})] \;\;\;\;
+(47)\]</span></p></li>
+<li><p>Construct the confidence interval for the median as:</p>
+<p><span class="math display">\[[\gamma_{LCL} + \beta_{LCL},
+\gamma_{UCL} + \beta_{UCL}] \;\;\;\; (48)\]</span></p></li>
+</ol>
+<p>Royston (1992b) actually suggested using the quantile from the
+standard normal distribution instead of Student’s t-distribution in step
+2 above. The function <code>elnorm3</code>, however, uses the Student’s
+t quantile.</p>
+<p>Note that this method of constructing confidence intervals can be
+used with estimators other than the lmle’s.</p>
+<p><em>Royston’s Confidence Interval Based on Significant Skewness</em>
+(<code>ci.method=&quot;skewness&quot;</code>)<br />
+Royston (1992b) suggested constructing confidence intervals for the
+threshold parameter <span class="math inline">\(\gamma\)</span> based on
+the idea behind the zero-skewness estimator
+(<code>method=&quot;zero.skew&quot;</code>). A two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\gamma\)</span> is constructed by finding
+the two values of <span class="math inline">\(\gamma\)</span> that yield
+a p-value of <span class="math inline">\(\alpha/2\)</span> for the test
+of zero-skewness on the observations <span class="math inline">\(\underline{y}\)</span> defined in equation (6)
+(see <a href="../help/gofTest"><code>gofTest</code></a>). One-sided
+confidence intervals are constructed in a similar manner.</p>
+<p>To construct <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence intervals for the median (see equation (34)), the exact same
+procedure is used as for <code>ci.method=&quot;likelihood.profile&quot;</code>,
+except that the confidence interval for <span class="math inline">\(\gamma\)</span> is based on the zero-skewness
+method just described instead of the likelihood profile method.</p>
+</div>
+<div id="hoskingetal1985" class="section level2">
+<h2>HoskingEtAl1985</h2>
+<p>Help topic: <a href="../help/HoskingEtAl1985"><code>HoskingEtAl1985</code></a>.</p>
+<p><strong>Abstract</strong><br />
+Hosking et al. (1985) use the method of probability-weighted moments,
+introduced by Greenwood et al. (1979), to estimate the parameters of the
+<a href="../help/GEVD">generalized extreme value distribution</a> (GEVD)
+with parameters <code>location=</code><span class="math inline">\(\eta\)</span>, <code>scale=</code><span class="math inline">\(\theta\)</span>, and <code>shape=</code><span class="math inline">\(\kappa\)</span>. Hosking et al. (1985) derive the
+asymptotic distributions of the probability-weighted moment estimators
+(PWME), and compare the asymptotic and small-sample statistical
+properties (via computer simulation) of the PWME with maximum likelihood
+estimators (MLE) and Jenkinson’s (1969) method of sextiles estimators
+(JSE). They also compare the statistical properties of quantile
+estimators (which are based on the distribution parameter estimators).
+Finally, they derive a test of the null hypothesis that the shape
+parameter is zero, and assess its performance via computer
+simulation.</p>
+<p>Hosking et al. (1985) note that when <span class="math inline">\(\kappa \le -1\)</span>, the moments and
+probability-weighted moments of the GEVD do not exist. They also note
+that in practice the shape parameter usually lies between -1/2 and
+1/2.</p>
+<p>Hosking et al. (1985) found that the asymptotic efficiency of the
+PWME (the limit as the sample size approaches infinity of the ratio of
+the variance of the MLE divided by the variance of the PWME) tends to 0
+as the shape parameter approaches 1/2 or -1/2. For values of <span class="math inline">\(\kappa\)</span> within the range <span class="math inline">\([-0.2, 0.2]\)</span>, however, the efficiency of
+the estimator of location is close to 100%, and the efficiency of the
+estimators of scale and shape are greater than 70%. With respect to
+estimating large quantiles, Hosking et al. (1985) found that the
+asymptotic efficiency of the PWME is poor for <span class="math inline">\(\kappa\)</span> outside the range <span class="math inline">\([-0.2, 0.2]\)</span>.</p>
+<p>For the small sample results, Hosking et al. (1985) considered
+several possible forms of the PWME (see equations (8)-(10) below). The
+best overall results were given by the plotting-position PWME defined by
+equations (9) and (10) with <span class="math inline">\(a=0.35\)</span>
+and <span class="math inline">\(b=0\)</span>.</p>
+<p>Small sample results for estimating the parameters show that for
+<span class="math inline">\(n \ge 50\)</span> all three methods give
+almost identical results. For <span class="math inline">\(n &lt;
+50\)</span> the results for the different estimators are a bit
+different, but not dramatically so. The MLE tends to be slightly less
+biased than the other two methods. For estimating the shape parameter,
+the MLE has a slightly larger standard deviation, and the PWME has
+consistently the smallest standard deviation.</p>
+<p>Small sample results for estimating large quantiles show that for
+<span class="math inline">\(n \ge 100\)</span> all three methods are
+comparable. For <span class="math inline">\(n &lt; 100\)</span> the PWME
+and JSE are comparable and in general have much smaller standard
+deviations than the MLE. All three methods are very inaccurate for
+estimating large quantiles in small samples, especially when <span class="math inline">\(\kappa &lt; 0\)</span>.</p>
+<p>Hosking et al. (1985) derive a test of the null hypothesis <span class="math inline">\(H_0: \kappa=0\)</span> based on the PWME of <span class="math inline">\(\kappa\)</span>. The test is performed by
+computing the statistic:</p>
+<p><span class="math display">\[z =
+\frac{\hat{\kappa_{pwme}}}{\sqrt{0.5663/n}} \;\;\;\; (1)\]</span></p>
+<p>and comparing <span class="math inline">\(z\)</span> to a standard
+normal distribution (see <a href="../help/zTestGevdShape"><code>zTestGevdShape</code></a>). Based on
+computer simulations using the plotting-position PWME, they found that a
+sample size of <span class="math inline">\(n \ge 25\)</span> ensures an
+adequate normal approximation. They also found this test has power
+comparable to the modified likelihood-ratio test, which was found by
+Hosking (1984) to be the best overall test of <span class="math inline">\(H_0: \kappa=0\)</span> of the thirteen tests he
+considered.</p>
+<p><strong>More Details</strong></p>
+<p><em>Probability-Weighted Moments and Parameters of the
+GEVD</em><br />
+The definition of a <a href="../help/pwMoment">probability-weighted
+moment</a>, introduced by Greenwood et al. (1979), is as follows. Let
+<span class="math inline">\(X\)</span> denote a random variable with cdf
+<span class="math inline">\(F\)</span>, and let <span class="math inline">\(x(p)\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of the distribution. Then
+the <span class="math inline">\(ijk\)</span>’th probability-weighted
+moment is given by:</p>
+<p><span class="math display">\[M(i, j, k) = E[X^i F^j (1 - F)^k] =
+\int^1_0 [x(F)]^i F^j (1 - F)^k \, dF \;\;\;\; (2)\]</span></p>
+<p>where <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span>, and <span class="math inline">\(k\)</span> are real numbers.</p>
+<p>Hosking et al. (1985) set</p>
+<p><span class="math display">\[\beta_j = M(i, j, 0) \;\;\;\;
+(3)\]</span></p>
+<p>and Greenwood et al. (1979) show that</p>
+<p><span class="math display">\[\beta_j = \frac{1}{j+1} E[X_{j+1:j+1}]
+\;\;\;\; (4)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[E[X_{j+1:j+1}]\]</span></p>
+<p>denotes the expected value of the <span class="math inline">\(j+1\)</span>’th order statistic (i.e., the
+maximum) in a sample of size <span class="math inline">\(j+1\)</span>.
+Hosking et al. (1985) show that if <span class="math inline">\(X\)</span> has a GEVD with parameters
+<code>location=</code><span class="math inline">\(\eta\)</span>,
+<code>scale=</code><span class="math inline">\(\theta\)</span>, and
+<code>shape=</code><span class="math inline">\(\kappa\)</span>, where
+<span class="math inline">\(\kappa \ne 0\)</span>, then</p>
+<p><span class="math display">\[\beta_j = \frac{1}{j+1} \{\eta +
+\frac{\theta [1 - (j+1)^{-\kappa} \Gamma(1+\kappa)]}{\kappa} \} \;\;\;\;
+(5)\]</span></p>
+<p>for <span class="math inline">\(\kappa &gt; -1\)</span>, where <span class="math inline">\(\Gamma()\)</span> denotes the <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html">gamma
+function</a>. Thus,</p>
+<p><span class="math display">\[\beta_0 = \eta + \frac{\theta [1 -
+\Gamma(1+\kappa)]}{\kappa} \;\;\;\; (6)\]</span></p>
+<p><span class="math display">\[2\beta_1 - \beta_0 = \frac{\theta
+[\Gamma(1+\kappa)] (1 - 2^{-\kappa})}{\kappa} \;\;\;\; (7)\]</span></p>
+<p><span class="math display">\[\frac{3\beta_2 - \beta_0}{2\beta_1 -
+\beta_0} = \frac{1 - 3^{-\kappa}}{1 - 2^{-kappa}} \;\;\;\;
+(8)\]</span></p>
+<p><em>Estimating Distribution Parameters</em><br />
+Using the results of Landwehr et al. (1979), Hosking et al. (1985) show
+that given a random sample of <span class="math inline">\(n\)</span>
+values from some arbitrary distribution, an unbiased, distribution-free,
+and parameter-free estimator of the probability-weighted moment <span class="math inline">\(\beta_j = M(i, j, 0)\)</span> defined above is
+given by:</p>
+<p><span class="math display">\[b_j = \frac{1}{n} \sum^n_{i=j+1} x_{i,n}
+\frac{{i-1 \choose j}}{{n-1 \choose j}} \;\;\;\; (9)\]</span></p>
+<p>where the quantity <span class="math inline">\(x_{i,n}\)</span>
+denotes the <span class="math inline">\(i\)</span>’th order statistic in
+the random sample of size <span class="math inline">\(n\)</span>.
+Hosking et al. (1985) note that this estimator is closely related to
+U-statistics (Hoeffding, 1948; Lehmann, 1975, pp. 362-371).</p>
+<p>An alternative “plotting position” estimator is given by:</p>
+<p><span class="math display">\[\hat{\beta}_j[p_{i,n}] = \frac{1}{n}
+\sum^n_{i=1} p^j_{i,n} x_{i,n} \;\;\;\; (10)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[p_{i,n} = \hat{F}(x_{i,n}) \;\;\;\;
+(11)\]</span></p>
+<p>denotes the plotting position of the <span class="math inline">\(i\)</span>’th order statistic in the random sample
+of size <span class="math inline">\(n\)</span>, that is, a
+distribution-free estimate of the cdf of <span class="math inline">\(X\)</span> evaluated at the <span class="math inline">\(i\)</span>’th order statistic. Typically, plotting
+positions have the form:</p>
+<p><span class="math display">\[p_{i,n} = \frac{i-a}{n+b} \;\;\;\;
+(12)\]</span></p>
+<p>where <span class="math inline">\(b &gt; -a &gt; -1\)</span>. For
+this form of plotting position, the plotting-position estimators in (10)
+are asymptotically equivalent to the U-statistic estimators in (9).</p>
+<p>Although the unbiased and plotting position estimators are
+asymptotically equivalent (Hosking, 1990), Hosking and Wallis (1995)
+recommend using the unbiased estimator for almost all applications
+because of its superior performance in small and moderate samples.</p>
+<p>Using equations (6)-(8) above, i.e., the three equations involving
+<span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span>, and <span class="math inline">\(\beta_2\)</span>, Hosking et al. (1985) define the
+probability-weighted moment estimators of <span class="math inline">\(\eta\)</span>, <span class="math inline">\(\theta\)</span>, and <span class="math inline">\(\kappa\)</span> as the solutions to these three
+simultaneous equations, with the values of the probability-weighted
+moments replaced by their estimated values (using either the unbiased or
+plotting posistion estiamtors in (9) and (10) above). Hosking et
+al. (1985) note that the third equation (equation (8)) must be solved
+iteratively for the PWME of <span class="math inline">\(\kappa\)</span>.
+Using the unbiased estimators of the PWMEs to solve for <span class="math inline">\(\kappa\)</span>, the PWMEs of <span class="math inline">\(\eta\)</span> and <span class="math inline">\(\theta\)</span> are given by:</p>
+<p><span class="math display">\[\hat{\eta}_{pwme} = b_0 +
+\frac{\hat{\theta}_{pwme} [\Gamma(1 + \hat{\kappa}_{pwme}) -
+1]}{\hat{\kappa}_{pwme}} \;\;\;\; (13)\]</span></p>
+<p><span class="math display">\[\hat{\theta}_{pwme} = \frac{(2b_1 -
+b_0)\hat{\kappa}_{pwme}}{\Gamma(1 + \hat{\kappa}_{pwme}) (1 -
+2^{-\hat{\kappa}_{pwme}})} \;\;\;\; (14)\]</span></p>
+<p>Hosking et al. (1985) show that when the unbiased estimates of the
+PWMEs are used to estimate the probability-weighted moments, the
+estimates of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\kappa\)</span> satisfy the feasibility
+criteria</p>
+<p><span class="math display">\[\hat{\theta}_{pwme} &gt; 0; \,
+\hat{\kappa}_{pwme} &gt; -1\]</span></p>
+<p>almost surely.</p>
+<p>Hosking et al. (1985) show that the asymptotic distribution of the
+PWME is multivariate normal with mean equal to <span class="math inline">\((\eta, \theta, \kappa)\)</span>, and they derive
+the formula for the asymptotic variance-covariance matrix as:</p>
+<p><span class="math display">\[V_{\hat{\eta}, \hat{\theta},
+\hat{\kappa}} = \frac{1}{n} G V_{\hat{\beta}_0, \hat{\beta}_1,
+\hat{\beta}_2} G^T \;\;\;\; (15)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[V_{\hat{\beta}_0, \hat{\beta}_1,
+\hat{\beta}_2}\]</span></p>
+<p>denotes the variance-covariance matrix of the estimators of the
+probability-weighted moments defined in either equation (9) or (10)
+above (recall that these two estimators are asymptotically equivalent),
+and the matrix <span class="math inline">\(G\)</span> is defined by:</p>
+<p><span class="math display">\[G_{i1} = \frac{\partial \eta}{\partial
+\beta_{i-1}}, \, G_{i2} = \frac{\partial \theta}{\partial \beta_{i-1}},
+\, G_{i3} = \frac{\partial \kappa}{\partial \beta_{i-1}} \;\;\;\;
+(16)\]</span></p>
+<p>for <span class="math inline">\(i = 1, 2, 3\)</span>. Hosking et
+al. (1985) provide formulas for the matrix</p>
+<p><span class="math display">\[V_{\hat{\beta}_0, \hat{\beta}_1,
+\hat{\beta}_2}\]</span></p>
+<p>in Appendix C of their manuscript. Note that there is a typographical
+error in equation (C.11) (Jon Hosking, personal communication, 1996). In
+the second line of this equation, the quantity <span class="math inline">\(-(r+s)^{-k}\)</span> should be replaced with <span class="math inline">\(-(r+s)^{-2k}\)</span>.</p>
+<p>The matrix <span class="math inline">\(G\)</span> in equation (16) is
+not easily computed. Its inverse, however, is easy to compute and then
+can be inverted numerically (Jon Hosking, 1996, personal communication).
+The inverse of <span class="math inline">\(G\)</span> is given by:</p>
+<p><span class="math display">\[G^{-1}_{i1} = \frac{\partial
+\beta_{i-1}{\partial \eta}}, \, G^{-1}_{i2} = \frac{\partial
+\beta_{i-1}{\partial \theta}}, \, G^{-1}_{i3} = \frac{\partial
+\beta_{i-1}{\partial \kappa}} \;\;\;\; (17)\]</span></p>
+<p>and by equation (5) above it can be shown that:</p>
+<p><span class="math display">\[\frac{\partial \beta_j}{\partial \eta} =
+\frac{1}{j+1} \;\;\;\; (18)\]</span></p>
+<p><span class="math display">\[\frac{\partial \beta_j}{\partial \theta}
+=\frac{1 - (j+1)^{-\kappa}\Gamma(1+\kappa)}{(j+1)\kappa} \;\;\;\;
+(19)\]</span></p>
+<p><span class="math display">\[\frac{\partial \beta_j}{\partial \kappa}
+= \frac{\theta}{j+1} \{
+\frac{(j+1)^{-\kappa}[log(j+1)\Gamma(1+\kappa)-\Gamma^{&#39;}(1+\kappa)]}{\kappa}
+- \frac{1 - (j+1)^{-\kappa}\Gamma(1+\kappa)}{\kappa^2} \} \;\;\;\;
+(20)\]</span></p>
+<p>for <span class="math inline">\(i = 1, 2, 3\)</span>.</p>
+<p><em>Estimating Distribution Quantiles</em><br />
+If <span class="math inline">\(X\)</span> has a GEVD with parameters
+<code>location=</code><span class="math inline">\(\eta\)</span>,
+<code>scale=</code><span class="math inline">\(\theta\)</span>, and
+<code>shape=</code><span class="math inline">\(\kappa\)</span>, where
+<span class="math inline">\(\kappa \ne 0\)</span>, then the <span class="math inline">\(p\)</span>’th quantile of the distribution is
+given by:</p>
+<p><span class="math display">\[x(p) = \eta + \frac{\theta \{1 -
+[-log(p)]^{\kappa} \}}{\kappa} \;\;\;\; (21)\]</span></p>
+<p><span class="math inline">\((0 \le p \le 1)\)</span>. Given estimated
+values of the location, scale, and shape parameters, the <span class="math inline">\(p\)</span>’th quantile of the distribution is
+estimated as:</p>
+<p><span class="math display">\[\hat{x}(p) = \hat{\eta} +
+\frac{\hat{\theta} \{1 - [-log(p)]^{\hat{\kappa}} \}}{\hat{\kappa}}
+\;\;\;\; (22)\]</span></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

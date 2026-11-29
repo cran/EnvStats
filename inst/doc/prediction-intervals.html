@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Prediction intervals for environmental monitoring</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Prediction intervals for environmental
+monitoring</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#predintnormk" id="toc-predintnormk">predIntNormK</a></li>
+<li><a href="#predintnormsimultaneousk" id="toc-predintnormsimultaneousk">predIntNormSimultaneousK</a></li>
+<li><a href="#predintnormsimultaneoustestpower" id="toc-predintnormsimultaneoustestpower">predIntNormSimultaneousTestPower</a></li>
+<li><a href="#predintnparsimultaneous" id="toc-predintnparsimultaneous">predIntNparSimultaneous</a></li>
+<li><a href="#predintnparsimultaneoustestpower" id="toc-predintnparsimultaneoustestpower">predIntNparSimultaneousTestPower</a></li>
+<li><a href="#predintpois" id="toc-predintpois">predIntPois</a></li>
+</ul>
+</div>
+
+<p>This vignette describes normal, nonparametric, and Poisson prediction
+intervals for future environmental observations. Derivations of
+prediction factors and simultaneous coverage are followed by the
+associated power calculations for normal and nonparametric monitoring
+procedures.</p>
+<p>Related vignettes:</p>
+<ul>
+<li><a href="power-and-study-design.html">Statistical power and study
+design</a></li>
+<li><a href="censored-estimation.html">Estimation with censored
+data</a></li>
+<li><a href="distributions-and-estimation.html">Probability
+distributions and parameter estimation</a></li>
+</ul>
+<div id="predintnormk" class="section level2">
+<h2>predIntNormK</h2>
+<p>Help topic: <a href="../help/predIntNormK"><code>predIntNormK</code></a>.</p>
+<p>A prediction interval for some population is an interval on the real
+line constructed so that it will contain <span class="math inline">\(k\)</span> future observations or averages from
+that population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span> and <span class="math inline">\(k\)</span> is some pre-specified positive integer.
+The quantity <span class="math inline">\((1-\alpha)100\%\)</span> is
+called the confidence coefficient or confidence level associated with
+the prediction interval.</p>
+<p>Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. Also, let <span class="math inline">\(m\)</span> denote the sample size associated with
+the <span class="math inline">\(k\)</span> future averages (i.e.,
+<code>n.mean=</code><span class="math inline">\(m\)</span>). When <span class="math inline">\(m=1\)</span>, each average is really just a single
+observation, so in the rest of this section the term “averages” will
+replace the phrase “observations or averages”.</p>
+<p>For a normal distribution, the form of a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> prediction interval
+is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \bar{x} + Ks]
+\;\;\;\;\;\; (1)\]</span></p>
+<p>where <span class="math inline">\(\bar{x}\)</span> denotes the sample
+mean:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\;\;\; (2)\]</span></p>
+<p><span class="math inline">\(s\)</span> denotes the sample standard
+deviation:</p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (3)\]</span></p>
+<p>and <span class="math inline">\(K\)</span> denotes a constant that
+depends on the sample size <span class="math inline">\(n\)</span>, the
+confidence level, the number of future averages <span class="math inline">\(k\)</span>, and the sample size associated with
+the future averages, <span class="math inline">\(m\)</span>. Do not
+confuse the constant <span class="math inline">\(K\)</span> (uppercase
+K) with the number of future averages <span class="math inline">\(k\)</span> (lowercase k). The symbol <span class="math inline">\(K\)</span> is used here to be consistent with the
+notation used for tolerance intervals (see <a href="../help/tolIntNorm"><code>tolIntNorm</code></a>).</p>
+<p>Similarly, the form of a one-sided lower prediction interval is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \infty] \;\;\;\;\;\;
+(4)\]</span></p>
+<p>and the form of a one-sided upper prediction interval is:</p>
+<p><span class="math display">\[[-\infty, \bar{x} + Ks] \;\;\;\;\;\;
+(5)\]</span></p>
+<p>but <span class="math inline">\(K\)</span> differs for one-sided
+versus two-sided prediction intervals. The derivation of the constant
+<span class="math inline">\(K\)</span> is explained below. The function
+<code>predIntNormK</code> computes the value of <span class="math inline">\(K\)</span> and is called by <a href="../help/predIntNorm"><code>predIntNorm</code></a>.</p>
+<p><strong>The Derivation of K for One Future Observation or Average (k
+= 1)</strong><br />
+Let <span class="math inline">\(X\)</span> denote a random variable from
+a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>, and let <span class="math inline">\(x_p\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of <span class="math inline">\(X\)</span>.</p>
+<p>A true two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+prediction interval for the next <span class="math inline">\(k=1\)</span> observation of <span class="math inline">\(X\)</span> is given by:</p>
+<p><span class="math display">\[[x_{\alpha/2}, x_{1-\alpha/2}] = [\mu -
+z_{1-\alpha/2}\sigma,  \mu + z_{1-\alpha/2}\sigma] \;\;\;\;\;\;
+(6)\]</span></p>
+<p>where <span class="math inline">\(z_p\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of a standard normal
+distribution.</p>
+<p>More generally, a true two-sided <span class="math inline">\((1-\alpha)100\%\)</span> prediction interval for
+the next <span class="math inline">\(k=1\)</span> average based on a
+sample of size <span class="math inline">\(m\)</span> is given by:</p>
+<p><span class="math display">\[[\mu -
+z_{1-\alpha/2}\frac{\sigma}{\sqrt{m}},  \mu +
+z_{1-\alpha/2}\frac{\sigma}{\sqrt{m}}] \;\;\;\;\;\; (7)\]</span></p>
+<p>Because the values of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> are unknown, they must be
+estimated, and a prediction interval then constructed based on the
+estimated values of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>.</p>
+<p>For a two-sided prediction interval
+(<code>pi.type=&quot;two-sided&quot;</code>), the constant <span class="math inline">\(K\)</span> for a <span class="math inline">\((1-\alpha)100\%\)</span> prediction interval for
+the next <span class="math inline">\(k=1\)</span> average based on a
+sample size of <span class="math inline">\(m\)</span> is computed
+as:</p>
+<p><span class="math display">\[K = t_{n-1, 1-\alpha/2}
+\sqrt{\frac{1}{m} + \frac{1}{n}} \;\;\;\;\;\; (8)\]</span></p>
+<p>where <span class="math inline">\(t_{\nu, p}\)</span> denotes the
+<span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. For a one-sided prediction interval
+(<code>pi.type=&quot;lower&quot;</code> or <code>pi.type=&quot;lower&quot;</code>), the
+prediction interval is given by:</p>
+<p><span class="math display">\[K = t_{n-1, 1-\alpha} \sqrt{\frac{1}{m}
++ \frac{1}{n}} \;\;\;\;\;\; (9)\]</span></p>
+<p>.</p>
+<p>The formulas for these prediction intervals are derived as follows.
+Let <span class="math inline">\(\bar{y}\)</span> denote the future
+average based on <span class="math inline">\(m\)</span> observations.
+Then the quantity <span class="math inline">\(\bar{y} - \bar{x}\)</span>
+has a normal distribution with expectation and variance given by:</p>
+<p><span class="math display">\[E(\bar{y} - \bar{x}) = 0 \;\;\;\;\;\;
+(10)\]</span></p>
+<p><span class="math display">\[Var(\bar{y} - \bar{x}) = Var(\bar{y}) +
+Var(\bar{x}) = \frac{\sigma^2}{m} + \frac{\sigma^2}{n} =
+\sigma^2(\frac{1}{m} + \frac{1}{n}) \;\;\;\;\;\; (11)\]</span></p>
+<p>so the quantity</p>
+<p><span class="math display">\[t = \frac{\bar{y} -
+\bar{x}}{s\sqrt{\frac{1}{m} + \frac{1}{n}}} \;\;\;\;\;\;
+(12)\]</span></p>
+<p>has a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n-1\)</span> degrees
+of freedom.</p>
+<p><strong>The Derivation of K for More than One Future Observation or
+Average (k &gt;1)</strong><br />
+When <span class="math inline">\(k &gt; 1\)</span>, the function
+<code>predIntNormK</code> allows for two ways to compute <span class="math inline">\(K\)</span>: an exact method due to Dunnett (1955)
+(<code>method=&quot;exact&quot;</code>), and an approximate (conservative) method
+based on the Bonferroni inequality (<code>method=&quot;Bonferroni&quot;</code>;
+see Miller, 1981a, pp.8, 67-70; Gibbons et al., 2009, p.4). Each of
+these methods is explained below.</p>
+<p><em>Exact Method Due to Dunnett (1955)</em>
+(<code>method=&quot;exact&quot;</code>)<br />
+Dunnett (1955) derived the value of <span class="math inline">\(K\)</span> in the context of the multiple
+comparisons problem of comparing several treatment means to one control
+mean. The value of <span class="math inline">\(K\)</span> is computed
+as:</p>
+<p><span class="math display">\[K = c \sqrt{\frac{1}{m} + \frac{1}{n}}
+\;\;\;\;\;\; (13)\]</span></p>
+<p>where <span class="math inline">\(c\)</span> is a constant that
+depends on the sample size <span class="math inline">\(n\)</span>, the
+number of future observations (averages) <span class="math inline">\(k\)</span>, the sample size associated with the
+<span class="math inline">\(k\)</span> future averages <span class="math inline">\(m\)</span>, and the confidence level <span class="math inline">\((1-\alpha)100\%\)</span>.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code> or <code>pi.type=&quot;upper&quot;</code>,
+the value of <span class="math inline">\(c\)</span> is the number that
+satisfies the following equation (Gupta and Sobel, 1957; Hahn,
+1970a):</p>
+<p><span class="math display">\[1 - \alpha = \int_{0}^{\infty} F_1(cs,
+k, \rho) h(s\sqrt{n-1}, n-1) \sqrt{n-1} ds \;\;\;\;\;\;
+(14)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[F_1(x, k, \rho) = \int_{\infty}^{\infty}
+[\Phi(\frac{x + \rho^{1/2}y}{\sqrt{1 - \rho}})]^k \phi(y) dy
+\;\;\;\;\;\; (15)\]</span></p>
+<p><span class="math display">\[\rho = 1 / (\frac{n}{m} + 1)
+\;\;\;\;\;\; (16)\]</span></p>
+<p><span class="math display">\[h(x, \nu) =
+\frac{x^{\nu-1}e^{-x^2/2}}{2^{(\nu/2) - 1} \Gamma(\frac{\nu}{2})}
+\;\;\;\;\;\; (17)\]</span></p>
+<p>and <span class="math inline">\(\Phi()\)</span> and <span class="math inline">\(\phi()\)</span> denote the cumulative distribution
+function and probability density function, respectively, of the standard
+normal distribution. Note that the function <span class="math inline">\(h(x, \nu)\)</span> is the probability density
+function of a <a href="../help/Chi">chi random variable</a> with <span class="math inline">\(\nu\)</span> degrees of freedom.</p>
+<p>When <code>pi.type=&quot;two-sided&quot;</code>, the value of <span class="math inline">\(c\)</span> is the number that satisfies the
+following equation:</p>
+<p><span class="math display">\[1 - \alpha = \int_{0}^{\infty} F_2(cs,
+k, \rho) h(s\sqrt{n-1}, n-1) \sqrt{n-1} ds \;\;\;\;\;\;
+(18)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[F_2(x, k, \rho) = \int_{\infty}^{\infty}
+[\Phi(\frac{x + \rho^{1/2}y}{\sqrt{1 - \rho}}) - \Phi(\frac{-x +
+\rho^{1/2}y}{\sqrt{1 - \rho}})]^k \phi(y) dy \;\;\;\;\;\;
+(19)\]</span></p>
+<p><em>Approximate Method Based on the Bonferroni Inequality</em>
+(<code>method=&quot;Bonferroni&quot;</code>)<br />
+As shown above, when <span class="math inline">\(k=1\)</span>, the value
+of <span class="math inline">\(K\)</span> is given by Equation (8) or
+Equation (9) for two-sided or one-sided prediction intervals,
+respectively. When <span class="math inline">\(k &gt; 1\)</span>, a
+conservative way to construct a <span class="math inline">\((1-\alpha^*)100\%\)</span> prediction interval for
+the next <span class="math inline">\(k\)</span> observations or averages
+is to use a Bonferroni correction (Miller, 1981a, p.8) and set <span class="math inline">\(\alpha = \alpha^*/k\)</span> in Equation (8) or
+(9) (Chew, 1968). This value of <span class="math inline">\(K\)</span>
+will be conservative in that the computed prediction intervals will be
+wider than the exact predictions intervals. Hahn (1969, 1970a) compared
+the exact values of <span class="math inline">\(K\)</span> with those
+based on the Bonferroni inequality for the case of <span class="math inline">\(m=1\)</span> and found the approximation to be
+quite satisfactory except when <span class="math inline">\(n\)</span> is
+small, <span class="math inline">\(k\)</span> is large, and <span class="math inline">\(\alpha\)</span> is large. For example, Gibbons
+(1987a) notes that for a 99% prediction interval (i.e., <span class="math inline">\(\alpha = 0.01\)</span>) for the next <span class="math inline">\(k\)</span> observations, if <span class="math inline">\(n &gt; 4\)</span>, the bias of <span class="math inline">\(K\)</span> is never greater than 1% no matter what
+the value of <span class="math inline">\(k\)</span>.</p>
+</div>
+<div id="predintnormsimultaneousk" class="section level2">
+<h2>predIntNormSimultaneousK</h2>
+<p>Help topic: <a href="../help/predIntNormSimultaneousK"><code>predIntNormSimultaneousK</code></a>.</p>
+<p><strong>What is a Simultaneous Prediction Interval?</strong><br />
+A prediction interval for some population is an interval on the real
+line constructed so that it will contain <span class="math inline">\(k\)</span> future observations from that
+population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span> and <span class="math inline">\(k\)</span> is some pre-specified positive integer.
+The quantity <span class="math inline">\((1-\alpha)100\%\)</span> is
+called the confidence coefficient or confidence level associated with
+the prediction interval. The function <a href="../help/predIntNorm"><code>predIntNorm</code></a> computes a
+standard prediction interval based on a sample from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a>.</p>
+<p>The function <code>predIntNormSimultaneous</code> computes a
+simultaneous prediction interval that will contain a certain number of
+future observations with probability <span class="math inline">\((1-\alpha)100\%\)</span> for each of <span class="math inline">\(r\)</span> future sampling “occasions”, where
+<span class="math inline">\(r\)</span> is some pre-specified positive
+integer. The quantity <span class="math inline">\(r\)</span> may refer
+to <span class="math inline">\(r\)</span> distinct future sampling
+occasions in time, or it may for example refer to sampling at <span class="math inline">\(r\)</span> distinct locations on one future
+sampling occasion, assuming that the population standard deviation is
+the same at all of the <span class="math inline">\(r\)</span> distinct
+locations.</p>
+<p>The function <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>
+computes a simultaneous prediction interval based on one of three
+possible rules:</p>
+<ul>
+<li>For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>), at
+least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+obserations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: When <span class="math inline">\(k=m\)</span> and <span class="math inline">\(r=1\)</span>, the results of
+<code>predIntNormSimultaneous</code> are equivalent to the results of <a href="../help/predIntNorm"><code>predIntNorm</code></a>.</li>
+<li>For the California rule (<code>rule=&quot;CA&quot;</code>), with probability
+<span class="math inline">\((1-\alpha)100\%\)</span>, for each of the
+<span class="math inline">\(r\)</span> future sampling occasions, either
+the first observation will fall in the prediction interval, or else all
+of the next <span class="math inline">\(m-1\)</span> observations will
+fall in the prediction interval. That is, if the first observation falls
+in the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</li>
+<li>For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>),
+with probability <span class="math inline">\((1-\alpha)100\%\)</span>,
+for each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</li>
+</ul>
+<p>Simultaneous prediction intervals can be extended to using averages
+(means) in place of single observations (USEPA, 2009, Chapter 19). That
+is, you can create a simultaneous prediction interval that will contain
+a specified number of averages (based on which rule you choose) on each
+of <span class="math inline">\(r\)</span> future sampling occassions,
+where each each average is based on <span class="math inline">\(w\)</span> individual observations. For the
+functions <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>
+and <code>predIntNormSimultaneousK</code>, the argument
+<code>n.mean</code> corresponds to <span class="math inline">\(w\)</span>.</p>
+<p><em>The Form of a Prediction Interval for 1 Future
+Observation</em><br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. Also, let <span class="math inline">\(w\)</span> denote the sample size associated with
+the future averages (i.e., <code>n.mean=</code><span class="math inline">\(w\)</span>). When <span class="math inline">\(w=1\)</span>, each average is really just a single
+observation, so in the rest of this section the term “averages” will
+sometimes replace the phrase “observations or averages”.</p>
+<p>For a normal distribution, the form of a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> simultaneous prediction
+interval is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \bar{x} + Ks]
+\;\;\;\;\;\; (1)\]</span></p>
+<p>where <span class="math inline">\(\bar{x}\)</span> denotes the sample
+mean:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\;\;\; (2)\]</span></p>
+<p><span class="math inline">\(s\)</span> denotes the sample standard
+deviation:</p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (3)\]</span></p>
+<p>and <span class="math inline">\(K\)</span> denotes a constant that
+depends on the sample size <span class="math inline">\(n\)</span>, the
+confidence level, the number of future sampling occassions <span class="math inline">\(r\)</span>, and the sample size associated with
+the future averages, <span class="math inline">\(w\)</span>. Do not
+confuse the constant <span class="math inline">\(K\)</span> (uppercase
+K) with the number of future averages <span class="math inline">\(k\)</span> (lowercase k) in the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule. The symbol <span class="math inline">\(K\)</span> is used here to be consistent with the
+notation used for tolerance intervals (see <a href="../help/tolIntNorm"><code>tolIntNorm</code></a>).</p>
+<p>Similarly, the form of a one-sided lower prediction interval is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \infty] \;\;\;\;\;\;
+(4)\]</span></p>
+<p>and the form of a one-sided upper prediction interval is:</p>
+<p><span class="math display">\[[-\infty, \bar{x} + Ks] \;\;\;\;\;\;
+(5)\]</span></p>
+<p>The derivation of the constant <span class="math inline">\(K\)</span>
+for 1 future observation is explained in the section on <a href="prediction-intervals.html#predintnormk"><code>predIntNormK</code></a>.</p>
+<p><em>The Form of a Simultaneous Prediction Interval</em><br />
+For <strong>simultaneous</strong> prediction intervals, only lower
+(<code>pi.type=&quot;lower&quot;</code>) and upper (<code>pi.type=&quot;upper&quot;</code>)
+prediction intervals are available. Two-sided simultaneous prediction
+intervals were available in Versions 2.4.0 - 2.8.1 of <em>EnvStats</em>,
+but these prediction intervals were based on an incorrect algorithm for
+<span class="math inline">\(K\)</span>.</p>
+<p>Equations (4) and (5) above hold for simultaneous prediction
+intervals, but the derivation of the constant <span class="math inline">\(K\)</span> is more difficult, and is explained
+below.</p>
+<p><strong>The Derivation of K for Future Observations</strong><br />
+First we will show the derivation based on future observations (i.e.,
+<span class="math inline">\(w=1\)</span>, <code>n.mean=1</code>), and
+then extend the formulas to future averages.</p>
+<p><em>The Derivation of K for the k-of-m Rule</em>
+(<code>rule=&quot;k.of.m&quot;</code>)<br />
+For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>) with
+<span class="math inline">\(w=1\)</span> (i.e., <code>n.mean=1</code>),
+at least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+observations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: When <span class="math inline">\(k=m\)</span> and <span class="math inline">\(r=1\)</span>, this kind of simultaneous prediction
+interval becomes the same as a standard prediction interval for the next
+<span class="math inline">\(k\)</span> observations (see <a href="../help/predIntNorm"><code>predIntNorm</code></a>).</p>
+<p>For the case when <span class="math inline">\(r=1\)</span> future
+sampling occasion, both Hall and Prairie (1973) and Fertig and Mann
+(1977) discuss the derivation of <span class="math inline">\(K\)</span>.
+Davis and McNichols (1987) extend the derivation to the case where <span class="math inline">\(r\)</span> is a positive integer. They show that
+for a one-sided upper prediction interval
+(<code>pi.type=&quot;upper&quot;</code>), the probability <span class="math inline">\(p\)</span> that at least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will be contained
+in the interval given in Equation (5) above, for each of <span class="math inline">\(r\)</span> future sampling occasions, is given
+by:</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}]) r[I(v; k, m+1-k)]^{r-1}
+[\frac{v^{k-1}(1-v)^{m-k}}{B(k, m+1-k)}] dv \;\;\;\;\;\;
+(6)\]</span></p>
+<p>where <span class="math inline">\(T(x; \nu, \delta)\)</span> denotes
+the cdf of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-distribution</a> with parameters <code>df=</code><span class="math inline">\(\nu\)</span> and <code>ncp=</code><span class="math inline">\(\delta\)</span> evaluated at <span class="math inline">\(x\)</span>; <span class="math inline">\(\Phi(x)\)</span> denotes the cdf of the standard
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> evaluated at <span class="math inline">\(x\)</span>;
+<span class="math inline">\(I(x; \nu, \omega)\)</span> denotes the cdf
+of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> with parameters <code>shape1=</code><span class="math inline">\(\nu\)</span> and <code>shape2=</code><span class="math inline">\(\omega\)</span>; and <span class="math inline">\(B(\nu, \omega)\)</span> denotes the value of the
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html">beta
+function</a> with parameters <code>a=</code><span class="math inline">\(\nu\)</span> and <code>b=</code><span class="math inline">\(\omega\)</span>.</p>
+<p>The quantity <span class="math inline">\(\Delta\)</span> (upper case
+delta) denotes the difference between the mean of the population that
+was sampled to construct the prediction interval, and the mean of the
+population that will be sampled to produce the future observations. The
+quantity <span class="math inline">\(\sigma\)</span> (sigma) denotes the
+population standard deviation of both of these populations. Usually you
+assume <span class="math inline">\(\Delta=0\)</span> unless you are
+interested in computing the power of the rule to detect a change in
+means between the populations (see <a href="../help/predIntNormSimultaneousTestPower"><code>predIntNormSimultaneousTestPower</code></a>).</p>
+<p>For given values of the confidence level (<span class="math inline">\(p\)</span>), sample size (<span class="math inline">\(n\)</span>), minimum number of future observations
+to be contained in the interval per sampling occasion (<span class="math inline">\(k\)</span>), number of future observations per
+sampling occasion (<span class="math inline">\(m\)</span>), and number
+of future sampling occasions (<span class="math inline">\(r\)</span>),
+Equation (6) can be solved for <span class="math inline">\(K\)</span>.
+The function <code>predIntNormSimultaneousK</code> uses the R function
+<code>nlminb</code> to solve Equation (6) for <span class="math inline">\(K\)</span>.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code>, the same value of <span class="math inline">\(K\)</span> is used as when
+<code>pi.type=&quot;upper&quot;</code>, but Equation (4) is used to construct the
+prediction interval.</p>
+<p><em>The Derivation of K for the California Rule</em>
+(<code>rule=&quot;CA&quot;</code>)<br />
+For the California rule (<code>rule=&quot;CA&quot;</code>), with probability <span class="math inline">\((1-\alpha)100\%\)</span>, for each of the <span class="math inline">\(r\)</span> future sampling occasions, either the
+first observation will fall in the prediction interval, or else all of
+the next <span class="math inline">\(m-1\)</span> observations will fall
+in the prediction interval. That is, if the first observation falls in
+the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</p>
+<p>The formula for <span class="math inline">\(K\)</span> is the same as
+for the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule, except that Equation (6) becomes
+the following (Davis, 1998b):</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}])
+r\{v[1+v^{m-2}(1-v)]\}^{r-1} [1+v^{m-2}(m-1-mv)] dv \;\;\;\;\;\;
+(7)\]</span></p>
+<p><em>The Derivation of K for the Modified California Rule</em>
+(<code>rule=&quot;Modified.CA&quot;</code>)<br />
+For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>), with
+probability <span class="math inline">\((1-\alpha)100\%\)</span>, for
+each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</p>
+<p>The formula for <span class="math inline">\(K\)</span> is the same as
+for the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule, except that Equation (6) becomes
+the following (Davis, 1998b):</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}])
+r\{v[1+v(3-v[5-2v])]\}^{r-1} \{1+v[6-v(15-8v)]\} dv \;\;\;\;\;\;
+(8)\]</span></p>
+<p><strong>The Derivation of K for Future Means</strong><br />
+For each of the above rules, if we are interested in using averages
+instead of single observations, with <span class="math inline">\(w \ge
+1\)</span> (i.e., <code>n.mean</code><span class="math inline">\(\ge
+1\)</span>), the first term in the integral in Equations (6)-(8) that
+involves the cdf of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-distribution</a> becomes:</p>
+<p><span class="math display">\[T(\sqrt{n}K; n-1,
+\frac{\sqrt{n}}{\sqrt{w}}[\Phi^{-1}(v) + \frac{\sqrt{w}\Delta}{\sigma}])
+\;\;\;\;\;\; (9)\]</span></p>
+</div>
+<div id="predintnormsimultaneoustestpower" class="section level2">
+<h2>predIntNormSimultaneousTestPower</h2>
+<p>Help topic: <a href="../help/predIntNormSimultaneousTestPower"><code>predIntNormSimultaneousTestPower</code></a>.</p>
+<p><strong>What is a Simultaneous Prediction Interval?</strong><br />
+A prediction interval for some population is an interval on the real
+line constructed so that it will contain <span class="math inline">\(k\)</span> future observations from that
+population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span> and <span class="math inline">\(k\)</span> is some pre-specified positive integer.
+The quantity <span class="math inline">\((1-\alpha)100\%\)</span> is
+called the confidence coefficient or confidence level associated with
+the prediction interval. The function <a href="../help/predIntNorm"><code>predIntNorm</code></a> computes a
+standard prediction interval based on a sample from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a>.</p>
+<p>The function <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>
+computes a simultaneous prediction interval that will contain a certain
+number of future observations with probability <span class="math inline">\((1-\alpha)100\%\)</span> for each of <span class="math inline">\(r\)</span> future sampling “occasions”, where
+<span class="math inline">\(r\)</span> is some pre-specified positive
+integer. The quantity <span class="math inline">\(r\)</span> may refer
+to <span class="math inline">\(r\)</span> distinct future sampling
+occasions in time, or it may for example refer to sampling at <span class="math inline">\(r\)</span> distinct locations on one future
+sampling occasion, assuming that the population standard deviation is
+the same at all of the <span class="math inline">\(r\)</span> distinct
+locations.</p>
+<p>The function <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>
+computes a simultaneous prediction interval based on one of three
+possible rules:</p>
+<ul>
+<li>For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>), at
+least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+obserations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: When <span class="math inline">\(k=m\)</span> and <span class="math inline">\(r=1\)</span>, the results of <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>
+are equivalent to the results of <a href="../help/predIntNorm"><code>predIntNorm</code></a>.</li>
+<li>For the California rule (<code>rule=&quot;CA&quot;</code>), with probability
+<span class="math inline">\((1-\alpha)100\%\)</span>, for each of the
+<span class="math inline">\(r\)</span> future sampling occasions, either
+the first observation will fall in the prediction interval, or else all
+of the next <span class="math inline">\(m-1\)</span> observations will
+fall in the prediction interval. That is, if the first observation falls
+in the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</li>
+<li>For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>),
+with probability <span class="math inline">\((1-\alpha)100\%\)</span>,
+for each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</li>
+</ul>
+<p>Simultaneous prediction intervals can be extended to using averages
+(means) in place of single observations (USEPA, 2009, Chapter 19). That
+is, you can create a simultaneous prediction interval that will contain
+a specified number of averages (based on which rule you choose) on each
+of <span class="math inline">\(r\)</span> future sampling occassions,
+where each each average is based on <span class="math inline">\(w\)</span> individual observations. For the
+function <a href="../help/predIntNormSimultaneous"><code>predIntNormSimultaneous</code></a>,
+the argument <code>n.mean</code> corresponds to <span class="math inline">\(w\)</span>.</p>
+<p><strong>The Form of a Prediction Interval</strong><br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. Also, let <span class="math inline">\(w\)</span> denote the sample size associated with
+the future averages (i.e., <code>n.mean=</code><span class="math inline">\(w\)</span>). When <span class="math inline">\(w=1\)</span>, each average is really just a single
+observation, so in the rest of this section the term “averages” will
+replace the phrase “observations or averages”.</p>
+<p>For a normal distribution, the form of a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> prediction interval
+is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \bar{x} + Ks]
+\;\;\;\;\;\; (1)\]</span></p>
+<p>where <span class="math inline">\(\bar{x}\)</span> denotes the sample
+mean:</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\;\;\; (2)\]</span></p>
+<p><span class="math inline">\(s\)</span> denotes the sample standard
+deviation:</p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (3)\]</span></p>
+<p>and <span class="math inline">\(K\)</span> denotes a constant that
+depends on the sample size <span class="math inline">\(n\)</span>, the
+confidence level, the number of future sampling occassions <span class="math inline">\(r\)</span>, and the sample size associated with
+the future averages, <span class="math inline">\(w\)</span>. Do not
+confuse the constant <span class="math inline">\(K\)</span> (uppercase
+K) with the number of future averages <span class="math inline">\(k\)</span> (lowercase k) in the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule. The symbol <span class="math inline">\(K\)</span> is used here to be consistent with the
+notation used for tolerance intervals (see <a href="../help/tolIntNorm"><code>tolIntNorm</code></a>).</p>
+<p>Similarly, the form of a one-sided lower prediction interval is:</p>
+<p><span class="math display">\[[\bar{x} - Ks, \infty] \;\;\;\;\;\;
+(4)\]</span></p>
+<p>and the form of a one-sided upper prediction interval is:</p>
+<p><span class="math display">\[[-\infty, \bar{x} + Ks] \;\;\;\;\;\;
+(5)\]</span></p>
+<p><strong>Note:</strong> For simultaneous prediction intervals, only
+lower (<code>pi.type=&quot;lower&quot;</code>) and upper<br />
+(<code>pi.type=&quot;upper&quot;</code>) prediction intervals are available.</p>
+<p>The derivation of the constant <span class="math inline">\(K\)</span>
+is explained in the section on <a href="prediction-intervals.html#predintnormsimultaneousk"><code>predIntNormSimultaneousK</code></a>.</p>
+<p><strong>Computing Power</strong><br />
+The “power” of the prediction interval is defined as the probability
+that at least one set of future observations violates the given rule
+based on a simultaneous prediction interval for the next <span class="math inline">\(r\)</span> future sampling occasions, where the
+population mean for the future observations is allowed to differ from
+the population mean for the observations used to construct the
+prediction interval.</p>
+<p>The quantity <span class="math inline">\(\Delta\)</span> (upper case
+delta) denotes the difference between the mean of the population that
+was sampled to construct the prediction interval, and the mean of the
+population that will be sampled to produce the future observations. The
+quantity <span class="math inline">\(\sigma\)</span> (sigma) denotes the
+population standard deviation of both of these populations. The argument
+<code>delta.over.sigma</code> corresponds to the quantity <span class="math inline">\(\Delta/\sigma\)</span>.</p>
+<p><em>Power Based on the k-of-m Rule</em>
+(<code>rule=&quot;k.of.m&quot;</code>)<br />
+For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>) with
+<span class="math inline">\(w=1\)</span> (i.e., <code>n.mean=1</code>),
+at least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+observations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: When <span class="math inline">\(k=m\)</span> and <span class="math inline">\(r=1\)</span>, this kind of simultaneous prediction
+interval becomes the same as a standard prediction interval for the next
+<span class="math inline">\(k\)</span> observations (see <a href="../help/predIntNorm"><code>predIntNorm</code></a>).</p>
+<p>Davis and McNichols (1987) show that for a one-sided upper prediction
+interval (<code>pi.type=&quot;upper&quot;</code>), the probability <span class="math inline">\(p\)</span> that at least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will be contained
+in the interval given in Equation (5) above, for each of <span class="math inline">\(r\)</span> future sampling occasions, is given
+by:</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}]) r[I(v; k, m+1-k)]^{r-1}
+[\frac{v^{k-1}(1-v)^{m-k}}{B(k, m+1-k)}] dv \;\;\;\;\;\;
+(6)\]</span></p>
+<p>where <span class="math inline">\(T(x; \nu, \delta)\)</span> denotes
+the cdf of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-distribution</a> with parameters <code>df=</code><span class="math inline">\(\nu\)</span> and <code>ncp=</code><span class="math inline">\(\delta\)</span> evaluated at <span class="math inline">\(x\)</span>; <span class="math inline">\(\Phi(x)\)</span> denotes the cdf of the standard
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> evaluated at <span class="math inline">\(x\)</span>;
+<span class="math inline">\(I(x; \nu, \omega)\)</span> denotes the cdf
+of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> with parameters <code>shape1=</code><span class="math inline">\(\nu\)</span> and <code>shape2=</code><span class="math inline">\(\omega\)</span>; and <span class="math inline">\(B(\nu, \omega)\)</span> denotes the value of the
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html">beta
+function</a> with parameters <code>a=</code><span class="math inline">\(\nu\)</span> and <code>b=</code><span class="math inline">\(\omega\)</span>.</p>
+<p>The quantity <span class="math inline">\(\Delta\)</span> (upper case
+delta) denotes the difference between the mean of the population that
+was sampled to construct the prediction interval, and the mean of the
+population that will be sampled to produce the future observations. The
+quantity <span class="math inline">\(\sigma\)</span> (sigma) denotes the
+population standard deviation of both of these populations. Usually you
+assume <span class="math inline">\(\Delta=0\)</span> unless you are
+interested in computing the power of the rule to detect a change in
+means between the populations, as we are here.</p>
+<p>If we are interested in using averages instead of single
+observations, with <span class="math inline">\(w \ge 1\)</span> (i.e.,
+<code>n.mean</code><span class="math inline">\(\ge 1\)</span>), the
+first term in the integral in Equation (6) that involves the cdf of the
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-distribution</a> becomes:</p>
+<p><span class="math display">\[T(\sqrt{n}K; n-1,
+\frac{\sqrt{n}}{\sqrt{w}}[\Phi^{-1}(v) + \frac{\sqrt{w}\Delta}{\sigma}])
+\;\;\;\;\;\; (7)\]</span></p>
+<p>For a given confidence level <span class="math inline">\((1-\alpha)100\%\)</span>, the power of the rule to
+detect a change in means is simply given by:</p>
+<p><span class="math display">\[Power = 1 - p \;\;\;\;\;\;
+(8)\]</span></p>
+<p>where <span class="math inline">\(p\)</span> is defined in Equation
+(6) above using the value of <span class="math inline">\(K\)</span> that
+corresponds to <span class="math inline">\(\Delta/\sigma = 0\)</span>.
+Thus, when the argument <code>delta.over.sigma=0</code>, the value of
+<span class="math inline">\(p\)</span> is <span class="math inline">\(1-\alpha\)</span> and the power is simply <span class="math inline">\(\alpha 100\%\)</span>. As
+<code>delta.over.sigma</code> increases above 0, the power
+increases.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code>, the same value of <code>K</code>
+is used as when <code>pi.type=&quot;upper&quot;</code>, but Equation (4) is used
+to construct the prediction interval. Thus, the power increases as
+<code>delta.over.sigma</code> decreases below 0.</p>
+<p><em>Power Based on the California Rule</em>
+(<code>rule=&quot;CA&quot;</code>)<br />
+For the California rule (<code>rule=&quot;CA&quot;</code>), with probability <span class="math inline">\((1-\alpha)100\%\)</span>, for each of the <span class="math inline">\(r\)</span> future sampling occasions, either the
+first observation will fall in the prediction interval, or else all of
+the next <span class="math inline">\(m-1\)</span> observations will fall
+in the prediction interval. That is, if the first observation falls in
+the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</p>
+<p>The derivation of the power is the same as for the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule, except that Equation (6) becomes
+the following (Davis, 1998b):</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}])
+r\{v[1+v^{m-2}(1-v)]\}^{r-1} [1+v^{m-2}(m-1-mv)] dv \;\;\;\;\;\;
+(9)\]</span></p>
+<p><em>Power Based on the Modified California Rule</em>
+(<code>rule=&quot;Modified.CA&quot;</code>)<br />
+For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>), with
+probability <span class="math inline">\((1-\alpha)100\%\)</span>, for
+each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</p>
+<p>The derivation of the power is the same as for the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule, except that Equation (6) becomes
+the following (Davis, 1998b):</p>
+<p><span class="math display">\[p = \int_0^1 T(\sqrt{n}K; n-1,
+\sqrt{n}[\Phi^{-1}(v) + \frac{\Delta}{\sigma}])
+r\{v[1+v(3-v[5-2v])]\}^{r-1} \{1+v[6-v(15-8v)]\} dv \;\;\;\;\;\;
+(10)\]</span></p>
+</div>
+<div id="predintnparsimultaneous" class="section level2">
+<h2>predIntNparSimultaneous</h2>
+<p>Help topic: <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>.</p>
+<p><em>What is a Nonparametric Simultaneous Prediction
+Interval?</em><br />
+A nonparametric prediction interval for some population is an interval
+on the real line constructed so that it will contain at least <span class="math inline">\(k\)</span> of <span class="math inline">\(m\)</span> future observations from that
+population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span> and <span class="math inline">\(k\)</span> and <span class="math inline">\(m\)</span> are some pre-specified positive
+integers and <span class="math inline">\(k \le m\)</span>. The quantity
+<span class="math inline">\((1-\alpha)100\%\)</span> is called the
+confidence coefficient or confidence level associated with the
+prediction interval. The function <a href="../help/predIntNpar"><code>predIntNpar</code></a> computes a
+standard nonparametric prediction interval.</p>
+<p>The function <code>predIntNparSimultaneous</code> computes a
+nonparametric simultaneous prediction interval that will contain a
+certain number of future observations with probability <span class="math inline">\((1-\alpha)100\%\)</span> for each of <span class="math inline">\(r\)</span> future sampling “occasions”, where
+<span class="math inline">\(r\)</span> is some pre-specified positive
+integer. The quantity <span class="math inline">\(r\)</span> may refer
+to <span class="math inline">\(r\)</span> distinct future sampling
+occasions in time, or it may for example refer to sampling at <span class="math inline">\(r\)</span> distinct locations on one future
+sampling occasion, assuming that the population standard deviation is
+the same at all of the <span class="math inline">\(r\)</span> distinct
+locations.</p>
+<p>The function <code>predIntNparSimultaneous</code> computes a
+nonparametric simultaneous prediction interval based on one of three
+possible rules:</p>
+<ul>
+<li>For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>), at
+least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+obserations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: For this rule, when <span class="math inline">\(r=1\)</span>, the
+results of <code>predIntNparSimultaneous</code> are equivalent to the
+results of <a href="../help/predIntNpar"><code>predIntNpar</code></a>.</li>
+<li>For the California rule (<code>rule=&quot;CA&quot;</code>), with probability
+<span class="math inline">\((1-\alpha)100\%\)</span>, for each of the
+<span class="math inline">\(r\)</span> future sampling occasions, either
+the first observation will fall in the prediction interval, or else all
+of the next <span class="math inline">\(m-1\)</span> observations will
+fall in the prediction interval. That is, if the first observation falls
+in the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</li>
+<li>For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>),
+with probability <span class="math inline">\((1-\alpha)100\%\)</span>,
+for each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</li>
+</ul>
+<p>Nonparametric simultaneous prediction intervals can be extended to
+using medians in place of single observations (USEPA, 2009, Chapter 19).
+That is, you can create a nonparametric simultaneous prediction interval
+that will contain a specified number of medians (based on which rule you
+choose) on each of <span class="math inline">\(r\)</span> future
+sampling occassions, where each each median is based on <span class="math inline">\(b\)</span> individual observations. For the
+function <code>predIntNparSimultaneous</code>, the argument
+<code>n.median</code> corresponds to <span class="math inline">\(b\)</span>.</p>
+<p><strong>The Form of a Nonparametric Prediction
+Interval</strong><br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+independent observations from some continuous distribution, and let
+<span class="math inline">\(x_{(i)}\)</span> denote the the <span class="math inline">\(i\)</span>’th order statistics in <span class="math inline">\(\underline{x}\)</span>. A two-sided nonparametric
+prediction interval is constructed as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(v)}] \;\;\;\;\;\;
+(1)\]</span></p>
+<p>where <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> are positive integers between 1 and
+<span class="math inline">\(n\)</span>, and <span class="math inline">\(u &lt; v\)</span>. That is, <span class="math inline">\(u\)</span> denotes the rank of the lower
+prediction limit, and <span class="math inline">\(v\)</span> denotes the
+rank of the upper prediction limit. To make it easier to write some
+equations later on, we can also write the prediction interval (1) in a
+slightly different way as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(n + 1 - w)}] \;\;\;\;\;\;
+(2)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[w = n + 1 - v \;\;\;\;\;\;
+(3)\]</span></p>
+<p>so that <span class="math inline">\(w\)</span> is a positive integer
+between 1 and <span class="math inline">\(n-1\)</span>, and <span class="math inline">\(u &lt; n+1-w\)</span>. In terms of the arguments
+to the function <code>predIntNparSimultaneous</code>, the argument
+<code>lpl.rank</code> corresponds to <span class="math inline">\(u\)</span>, and the argument
+<code>n.plus.one.minus.upl.rank</code> corresponds to <span class="math inline">\(w\)</span>.</p>
+<p>If we allow <span class="math inline">\(u=0\)</span> and <span class="math inline">\(w=0\)</span> and define lower and upper bounds
+as:</p>
+<p><span class="math display">\[x_{(0)} = lb \;\;\;\;\;\;
+(4)\]</span></p>
+<p><span class="math display">\[x_{(n+1)} = ub \;\;\;\;\;\;
+(5)\]</span></p>
+<p>then Equation (2) above can also represent a one-sided lower or
+one-sided upper prediction interval as well. That is, a one-sided lower
+nonparametric prediction interval is constructed as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(n + 1)}] =  [x_{(u)}, ub]
+\;\;\;\;\;\; (6)\]</span></p>
+<p>and a one-sided upper nonparametric prediction interval is
+constructed as:</p>
+<p><span class="math display">\[[x_{(0)}, x_{(n + 1 - w)}]  = [lb, x_{(n
++ 1 - w)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>Usually, <span class="math inline">\(lb = -\infty\)</span> or <span class="math inline">\(lb = 0\)</span> and <span class="math inline">\(ub
+= \infty\)</span>.</p>
+<p><strong>Note:</strong> For nonparametric simultaneous prediction
+intervals, only lower (<code>pi.type=&quot;lower&quot;</code>) and upper
+(<code>pi.type=&quot;upper&quot;</code>) prediction intervals are available.</p>
+<p><strong>Constructing Nonparametric Simultaneous Prediction Intervals
+for Future Observations</strong><br />
+First we will show how to construct a nonparametric simultaneous
+prediction interval based on future observations (i.e., <span class="math inline">\(b=1\)</span>, <code>n.median=1</code>), and then
+extend the formulas to future medians.</p>
+<p><em>Simultaneous Prediction Intervals for the k-of-m Rule</em>
+(<code>rule=&quot;k.of.m&quot;</code>)<br />
+For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>) with
+<span class="math inline">\(w=1\)</span> (i.e.,
+<code>n.median=1</code>), at least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+observations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: When <span class="math inline">\(r=1\)</span>, this kind of
+simultaneous prediction interval becomes the same as a standard
+nonparametric prediction interval (see <a href="../help/predIntNpar"><code>predIntNpar</code></a>).</p>
+<p>Chou and Owen (1986) developed the theory for nonparametric
+simultaneous prediction limits for various rules, including the
+1-of-<span class="math inline">\(m\)</span> rule. Their theory, however,
+does not cover the California or Modified California rules, and uses an
+<span class="math inline">\(r\)</span>-fold summation involving a
+minimum of <span class="math inline">\(2^r\)</span> terms. Davis and
+McNichols (1994b; 1999) extended the results of Chou and Owen (1986) to
+include the California and Modified California rule, and developed
+algorithms that involve summing far fewer terms.</p>
+<p>Davis and McNichols (1999) give formulas for the probabilities
+associated with the one-sided upper simultaneous prediction interval
+shown in Equation (7). For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule, the probability that at least
+<span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will be contained
+in the interval given in Equation (7) for each of <span class="math inline">\(r\)</span> future sampling occasions is given
+by:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(1 - \alpha\)</span>
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(E[\sum_{i=0}^{m-k} {{k-1+i} \choose{k-1}}
+Y^k (1-Y)^i]^r\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(\int_0^1 [\sum_{i=0}^{m-k} {{k-1+i}
+\choose{k-1}} y^k (1-y)^i]^r f(y) dy \;\;\;\;\;\; (8)\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>where <span class="math inline">\(Y\)</span> denotes a random
+variable with a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> with parameters <span class="math inline">\(v\)</span>
+and <span class="math inline">\(n+1-v\)</span>, and <span class="math inline">\(f()\)</span> denotes the pdf of this distribution.
+Note that <span class="math inline">\(v\)</span> denotes the rank of the
+order statistic used as the upper prediction limit (i.e.,
+<code>n.plus.one.minus.upl.rank=</code><span class="math inline">\(n+1-v\)</span>), and that <span class="math inline">\(v\)</span> is usually equal to <span class="math inline">\(n\)</span>.</p>
+<p>Also note that the summation term in Equation (8) corresponds to the
+cumulative distribution function of a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/NegBinomial.html">Negative
+Binomial distribution</a> with parameters <code>size=</code><span class="math inline">\(k\)</span> and <code>prob=</code><span class="math inline">\(y\)</span> evaluated at <code>q=</code><span class="math inline">\(m-k\)</span>.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code>, <span class="math inline">\(Y\)</span> denotes a random variable with a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">beta
+distribution</a> with parameters <span class="math inline">\(n+1-u\)</span> and <span class="math inline">\(u\)</span>. Note that <span class="math inline">\(u\)</span> denotes the rank of the order statistic
+used as the lower prediction limit (i.e., <code>lpl.rank=</code><span class="math inline">\(u\)</span>), and that <span class="math inline">\(u\)</span> is usually equal to <span class="math inline">\(1\)</span>.</p>
+<p><em>Simultaneous Prediction Intervals for the California Rule</em>
+(<code>rule=&quot;CA&quot;</code>)<br />
+For the California rule (<code>rule=&quot;CA&quot;</code>), with probability <span class="math inline">\((1-\alpha)100\%\)</span>, for each of the <span class="math inline">\(r\)</span> future sampling occasions, either the
+first observation will fall in the prediction interval, or else all of
+the next <span class="math inline">\(m-1\)</span> observations will fall
+in the prediction interval. That is, if the first observation falls in
+the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</p>
+<p>In this case, the probability is given by:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(1 - \alpha\)</span>
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(E[\sum_{i=0}^r {r \choose i} Y^{r - i +
+(m-1)i} (1-Y)^i]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(\int_0^1 [\sum_{i=0}^r {r \choose i} y^{r -
+i + (m-1)i} (1-y)^i] f(y) dy \;\;\;\;\;\; (9)\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Simultaneous Prediction Intervals for the Modified California
+Rule</em> (<code>rule=&quot;Modified.CA&quot;</code>)<br />
+For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>), with
+probability <span class="math inline">\((1-\alpha)100\%\)</span>, for
+each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</p>
+<p>In this case, the probability is given by:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<span class="math inline">\(1 - \alpha\)</span>
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(E[Y^r (1 + Q + Q^2 - 2Q^3)^r]\)</span>
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<span class="math inline">\(=\)</span>
+</td>
+<td>
+<span class="math inline">\(\int_0^1 [y^r (1 + q + q^2 - 2q^3)^r] f(y)
+dy \;\;\;\;\;\; (10)\)</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p>where <span class="math inline">\(Q = 1 - Y\)</span> and <span class="math inline">\(q = 1 - y\)</span>.</p>
+<p>Davis and McNichols (1999) provide algorithms for computing the
+probabilities based on expanding polynomials and the formula for the
+expected value of a beta random variable. In the discussion section of
+Davis and McNichols (1999), however, Vangel points out that numerical
+integration is adequate, and this is how these probabilities are
+computed in the function <code>predIntNparSimultaneous</code>.</p>
+<p><strong>Constructing Nonparametric Simultaneous Prediction Intervals
+for Future Medians</strong><br />
+USEPA (2009, Chapter 19; Cameron, 2011) extends nonparametric
+simultaneous prediction intervals to testing future medians for the case
+of the 1-of-1 and 1-of-2 plans for medians of order 3. In general, each
+of the rules (<span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span>, California, and Modified California)
+can be easily extended to the case of using medians as long as the
+medians are based on an odd (as opposed to even) sample size.</p>
+<p>For each of the above rules, if we are interested in using medians
+instead of single observations (i.e., <span class="math inline">\(b \ge
+1\)</span>; <code>n.median</code><span class="math inline">\(\ge
+1\)</span>), and we force <span class="math inline">\(b\)</span> to be
+odd, then a median will be less than a prediction limit once <span class="math inline">\((b+1)/2\)</span> observations are less than the
+prediction limit. Thus, Equations (8) - (10) are modified by replacing
+<span class="math inline">\(y\)</span> with the term:</p>
+<p><span class="math display">\[\sum_{i=0}^{b - b&#39;} {{b&#39; - 1 +
+i} \choose{b&#39; - 1}} y^{b&#39;} (1 - y)^i \;\;\;\;\;\;
+(11)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[b&#39; = \frac{b+1}{2} \;\;\;\;\;\;
+(12)\]</span></p>
+</div>
+<div id="predintnparsimultaneoustestpower" class="section level2">
+<h2>predIntNparSimultaneousTestPower</h2>
+<p>Help topic: <a href="../help/predIntNparSimultaneousTestPower"><code>predIntNparSimultaneousTestPower</code></a>.</p>
+<p><em>What is a Nonparametric Simultaneous Prediction
+Interval?</em><br />
+A nonparametric prediction interval for some population is an interval
+on the real line constructed so that it will contain at least <span class="math inline">\(k\)</span> of <span class="math inline">\(m\)</span> future observations from that
+population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span> and <span class="math inline">\(k\)</span> and <span class="math inline">\(m\)</span> are some pre-specified positive
+integers and <span class="math inline">\(k \le m\)</span>. The quantity
+<span class="math inline">\((1-\alpha)100\%\)</span> is called the
+confidence coefficient or confidence level associated with the
+prediction interval. The function <a href="../help/predIntNpar"><code>predIntNpar</code></a> computes a
+standard nonparametric prediction interval.</p>
+<p>The function <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>
+computes a nonparametric simultaneous prediction interval that will
+contain a certain number of future observations with probability <span class="math inline">\((1-\alpha)100\%\)</span> for each of <span class="math inline">\(r\)</span> future sampling “occasions”, where
+<span class="math inline">\(r\)</span> is some pre-specified positive
+integer. The quantity <span class="math inline">\(r\)</span> may refer
+to <span class="math inline">\(r\)</span> distinct future sampling
+occasions in time, or it may for example refer to sampling at <span class="math inline">\(r\)</span> distinct locations on one future
+sampling occasion, assuming that the population standard deviation is
+the same at all of the <span class="math inline">\(r\)</span> distinct
+locations.</p>
+<p>The function <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>
+computes a nonparametric simultaneous prediction interval based on one
+of three possible rules:</p>
+<ul>
+<li>For the <span class="math inline">\(k\)</span>-of-<span class="math inline">\(m\)</span> rule (<code>rule=&quot;k.of.m&quot;</code>), at
+least <span class="math inline">\(k\)</span> of the next <span class="math inline">\(m\)</span> future observations will fall in the
+prediction interval with probability <span class="math inline">\((1-\alpha)100\%\)</span> on each of the <span class="math inline">\(r\)</span> future sampling occasions. If
+obserations are being taken sequentially, for a particular sampling
+occasion, up to <span class="math inline">\(m\)</span> observations may
+be taken, but once <span class="math inline">\(k\)</span> of the
+observations fall within the prediction interval, sampling can stop.
+Note: For this rule, when <span class="math inline">\(r=1\)</span>, the
+results of <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>
+are equivalent to the results of <a href="../help/predIntNpar"><code>predIntNpar</code></a>.</li>
+<li>For the California rule (<code>rule=&quot;CA&quot;</code>), with probability
+<span class="math inline">\((1-\alpha)100\%\)</span>, for each of the
+<span class="math inline">\(r\)</span> future sampling occasions, either
+the first observation will fall in the prediction interval, or else all
+of the next <span class="math inline">\(m-1\)</span> observations will
+fall in the prediction interval. That is, if the first observation falls
+in the prediction interval then sampling can stop. Otherwise, <span class="math inline">\(m-1\)</span> more observations must be taken.</li>
+<li>For the Modified California rule (<code>rule=&quot;Modified.CA&quot;</code>),
+with probability <span class="math inline">\((1-\alpha)100\%\)</span>,
+for each of the <span class="math inline">\(r\)</span> future sampling
+occasions, either the first observation will fall in the prediction
+interval, or else at least 2 out of the next 3 observations will fall in
+the prediction interval. That is, if the first observation falls in the
+prediction interval then sampling can stop. Otherwise, up to 3 more
+observations must be taken.</li>
+</ul>
+<p>Nonparametric simultaneous prediction intervals can be extended to
+using medians in place of single observations (USEPA, 2009, Chapter 19).
+That is, you can create a nonparametric simultaneous prediction interval
+that will contain a specified number of medians (based on which rule you
+choose) on each of <span class="math inline">\(r\)</span> future
+sampling occassions, where each each median is based on <span class="math inline">\(b\)</span> individual observations. For the
+function <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>,
+the argument <code>n.median</code> corresponds to <span class="math inline">\(b\)</span>.</p>
+<p><strong>The Form of a Nonparametric Prediction
+Interval</strong><br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+independent observations from some continuous distribution, and let
+<span class="math inline">\(x_{(i)}\)</span> denote the the <span class="math inline">\(i\)</span>’th order statistics in <span class="math inline">\(\underline{x}\)</span>. A two-sided nonparametric
+prediction interval is constructed as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(v)}] \;\;\;\;\;\;
+(1)\]</span></p>
+<p>where <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> are positive integers between 1 and
+<span class="math inline">\(n\)</span>, and <span class="math inline">\(u &lt; v\)</span>. That is, <span class="math inline">\(u\)</span> denotes the rank of the lower
+prediction limit, and <span class="math inline">\(v\)</span> denotes the
+rank of the upper prediction limit. To make it easier to write some
+equations later on, we can also write the prediction interval (1) in a
+slightly different way as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(n + 1 - w)}] \;\;\;\;\;\;
+(2)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[w = n + 1 - v \;\;\;\;\;\;
+(3)\]</span></p>
+<p>so that <span class="math inline">\(w\)</span> is a positive integer
+between 1 and <span class="math inline">\(n-1\)</span>, and <span class="math inline">\(u &lt; n+1-w\)</span>. In terms of the arguments
+to the function <code>predIntNparSimultaneous</code>, the argument
+<code>lpl.rank</code> corresponds to <span class="math inline">\(u\)</span>, and the argument
+<code>n.plus.one.minus.upl.rank</code> corresponds to <span class="math inline">\(w\)</span>.</p>
+<p>If we allow <span class="math inline">\(u=0\)</span> and <span class="math inline">\(w=0\)</span> and define lower and upper bounds
+as:</p>
+<p><span class="math display">\[x_{(0)} = lb \;\;\;\;\;\;
+(4)\]</span></p>
+<p><span class="math display">\[x_{(n+1)} = ub \;\;\;\;\;\;
+(5)\]</span></p>
+<p>then Equation (2) above can also represent a one-sided lower or
+one-sided upper prediction interval as well. That is, a one-sided lower
+nonparametric prediction interval is constructed as:</p>
+<p><span class="math display">\[[x_{(u)}, x_{(n + 1)}] =  [x_{(u)}, ub]
+\;\;\;\;\;\; (6)\]</span></p>
+<p>and a one-sided upper nonparametric prediction interval is
+constructed as:</p>
+<p><span class="math display">\[[x_{(0)}, x_{(n + 1 - w)}]  = [lb, x_{(n
++ 1 - w)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>Usually, <span class="math inline">\(lb = -\infty\)</span> or <span class="math inline">\(lb = 0\)</span> and <span class="math inline">\(ub
+= \infty\)</span>.</p>
+<p><strong>Note:</strong> For nonparametric simultaneous prediction
+intervals, only lower (<code>pi.type=&quot;lower&quot;</code>) and upper
+(<code>pi.type=&quot;upper&quot;</code>) prediction intervals are available.</p>
+<p><strong>Computing Power</strong><br />
+The “power” of the prediction interval is defined as the probability
+that at least one set of future observations violates the given rule
+based on a simultaneous prediction interval for the next <span class="math inline">\(r\)</span> future sampling occasions, where the
+population for the future observations is allowed to differ from the
+population for the observations used to construct the prediction
+interval.</p>
+<p>For the function <code>predIntNparSimultaneousTestPower</code>, power
+is computed assuming both the background and future the observations
+come from normal distributions with the same standard deviation, but the
+means of the distributions are allowed to differ. The quantity <span class="math inline">\(\Delta\)</span> (upper case delta) denotes the
+difference between the mean of the population that was sampled to
+construct the prediction interval, and the mean of the population that
+will be sampled to produce the future observations. The quantity <span class="math inline">\(\sigma\)</span> (sigma) denotes the population
+standard deviation of both of these populations. The argument
+<code>delta.over.sigma</code> corresponds to the quantity <span class="math inline">\(\Delta/\sigma\)</span>.</p>
+<p><em>Approximate Power</em> (<code>method=&quot;approx&quot;</code>)<br />
+Based on Gansecki (2009), the power of a nonparametric simultaneous
+prediction interval when the underlying observations come from a nomral
+distribution can be approximated by the power of a normal simultaneous
+prediction interval (see <a href="../help/predIntNormSimultaneousTestPower"><code>predIntNormSimultaneousTestPower</code></a>)
+where the multiplier <span class="math inline">\(K\)</span> is replaced
+with the expected value of the normal order statistic that corresponds
+to the rank of the order statistic used for the upper or lower bound of
+the prediction interval. Gansecki (2009) uses the approximation:</p>
+<p><span class="math display">\[K = \Phi^{-1}(\frac{i - 0.5}{n})
+\;\;\;\;\;\; (8)\]</span></p>
+<p>where <span class="math inline">\(\Phi\)</span> denotes the
+cumulative distribution function of the standard normal distribution and
+<span class="math inline">\(i\)</span> denotes the rank of the order
+statistic used as the prediction limit. By default, the value of the
+argument<br />
+<code>evNormOrdStats.method=&quot;royston&quot;</code>, so the function
+<code>predIntNparSimultaneousTestPower</code> uses the exact value of
+the expected value of the normal order statistic in the call to <a href="../help/evNormOrdStats"><code>evNormOrdStatsScalar</code></a>. You
+can change the method of computing the expected value of the normal
+order statistic by changing the value of the argument
+<code>evNormOrdStats.method</code>.</p>
+<p><em>Power Based on Monte Carlo Simulation</em>
+(<code>method=&quot;simulate&quot;</code>)<br />
+When <code>method=&quot;simulate&quot;</code>, the power of the nonparametric
+simultaneous prediction interval is estimated based on a Monte Carlo
+simulation. The argument <code>NMC</code> determines the number of Monte
+Carlo trials. If <code>ci=TRUE</code>, a confidence interval for the
+power is created based on the <code>NMC</code> Monte Carlo estimates of
+power.</p>
+</div>
+<div id="predintpois" class="section level2">
+<h2>predIntPois</h2>
+<p>Help topic: <a href="../help/predIntPois"><code>predIntPois</code></a>.</p>
+<p>A prediction interval for some population is an interval on the real
+line constructed so that it will contain <span class="math inline">\(k\)</span> future observations or averages from
+that population with some specified probability <span class="math inline">\((1-\alpha)100\%\)</span>, where 0 &lt; <span class="math inline">\(\alpha\)</span> &lt; 1 and <span class="math inline">\(k\)</span> is some pre-specified positive integer.
+The quantity <span class="math inline">\((1-\alpha)100\%\)</span> is
+call the confidence coefficient or confidence level associated with the
+prediction interval.</p>
+<p>In the case of a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html">Poisson
+distribution</a>, we have modified the usual meaning of a prediction
+interval and instead construct an interval that will contain <span class="math inline">\(k\)</span> future observations or <span class="math inline">\(k\)</span> future <em>sums</em> with a certain
+confidence level.</p>
+<p>A prediction interval is a <em>random</em> interval; that is, the
+lower and/or upper bounds are random variables computed based on sample
+statistics in the baseline sample. Prior to taking one specific baseline
+sample, the probability that the prediction interval will contain the
+next <span class="math inline">\(k\)</span> averages is <span class="math inline">\((1-\alpha)100\%\)</span>. Once a specific baseline
+sample is taken and the prediction interval based on that sample is
+computed, the probability that that prediction interval will contain the
+next <span class="math inline">\(k\)</span> averages is not necessarily
+<span class="math inline">\((1-a)100\%\)</span>, but it should be
+close.</p>
+<p>If an experiment is repeated <span class="math inline">\(N\)</span>
+times, and for each experiment:</p>
+<ol style="list-style-type: decimal">
+<li>A sample is taken and a <span class="math inline">\((1-a)100\%\)</span> prediction interval for <span class="math inline">\(k=1\)</span> future observation is computed,
+and</li>
+<li>One future observation is generated and compared to the prediction
+interval,</li>
+</ol>
+<p>then the number of prediction intervals that actually contain the
+future observation generated in step 2 above is a binomial random
+variable with parameters <code>size=</code><span class="math inline">\(N\)</span> and <code>prob=</code><span class="math inline">\((1-\alpha)100\%\)</span> (see
+<code>Binomial</code>).</p>
+<p>If, on the other hand, only one baseline sample is taken and only one
+prediction interval for <span class="math inline">\(k=1\)</span> future
+observation is computed, then the number of future observations out of a
+total of <span class="math inline">\(N\)</span> future observations that
+will be contained in that one prediction interval is a binomial random
+variable with parameters <code>size=</code><span class="math inline">\(N\)</span> and <code>prob=</code><span class="math inline">\((1-\alpha^*)100\%\)</span>, where <span class="math inline">\(\alpha^*\)</span> depends on the true population
+parameters and the computed bounds of the prediction interval.</p>
+<p>Because of the discrete nature of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html">Poisson
+distribution</a>, even if the true mean of the distribution <span class="math inline">\(\lambda\)</span> were known exactly, the actual
+confidence level associated with a prediction limit will usually not be
+exactly equal to <span class="math inline">\((1-\alpha)100\%\)</span>.
+For example, for the Poisson distribution with parameter
+<code>lambda=2</code>, the interval <span class="math display">\[0,
+4\]</span> contains 94.7% of this distribution and the interval <span class="math display">\[0,5\]</span> contains 98.3% of this distribution.
+Thus, no interval can contain exactly 95% of this distribution, so it is
+impossible to construct an exact 95% prediction interval for the next
+<span class="math inline">\(k=1\)</span> observation for a Poisson
+distribution with parameter <code>lambda=2</code>.</p>
+<p><strong>The Form of a Poisson Prediction Interval</strong><br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html">Poisson
+distribution</a> with parameter <code>lambda=</code><span class="math inline">\(\lambda\)</span>. Also, let <span class="math inline">\(X\)</span> denote the sum of these <span class="math inline">\(n\)</span> random variables, i.e.,</p>
+<p><span class="math display">\[X = \sum_{i=1}^n x_i \;\;\;\;\;\;
+(1)\]</span></p>
+<p>Finally, let <span class="math inline">\(m\)</span> denote the sample
+size associated with the <span class="math inline">\(k\)</span> future
+sums (i.e., <code>n.sum=</code><span class="math inline">\(m\)</span>).
+When <span class="math inline">\(m=1\)</span>, each sum is really just a
+single observation, so in the rest of this section the term “sums”
+replaces the phrase “observations or sums”.</p>
+<p>Let <span class="math inline">\(\underline{y} = y_1, y_2, \ldots,
+y_m\)</span> denote a vector of <span class="math inline">\(m\)</span>
+future observations from a Poisson distribution with parameter
+<code>lambda=</code><span class="math inline">\(\lambda^{*}\)</span>,
+and set <span class="math inline">\(Y\)</span> equal to the sum of these
+<span class="math inline">\(m\)</span> random variables, i.e.,</p>
+<p><span class="math display">\[Y = \sum_{i=1}^m y_i \;\;\;\;\;\;
+(2)\]</span></p>
+<p>Then <span class="math inline">\(Y\)</span> has a Poisson
+distribution with parameter <code>lambda=</code><span class="math inline">\(m\lambda^{*}\)</span> (Johnson et al., 1992,
+p.160). We are interested in constructing a prediction limit for the
+next value of <span class="math inline">\(Y\)</span>, or else the next
+<span class="math inline">\(k\)</span> sums of <span class="math inline">\(m\)</span> Poisson random variables, based on the
+observed value of <span class="math inline">\(X\)</span> and assuming
+<span class="math inline">\(\lambda^{*} = \lambda\)</span>.</p>
+<p>For a Poisson distribution, the form of a two-sided prediction
+interval is:</p>
+<p><span class="math display">\[[m\bar{x} - K, m\bar{x} + K] = [cX - K,
+cX + K] \;\;\;\;\;\; (3)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{x} = \frac{X}{n} = \sum_{i=1}^n x_i
+\;\;\;\;\;\; (4)\]</span></p>
+<p><span class="math display">\[c = \frac{m}{n} \;\;\;\;\;\;
+(5)\]</span></p>
+<p>and <span class="math inline">\(K\)</span> is a constant that depends
+on the sample size <span class="math inline">\(n\)</span>, the
+confidence level <span class="math inline">\((1-\alpha)100\%\)</span>,
+the number of future sums <span class="math inline">\(k\)</span>, and
+the sample size associated with the future sums <span class="math inline">\(m\)</span>. Do not confuse the constant <span class="math inline">\(K\)</span> (uppercase <span class="math inline">\(K\)</span>) with the number of future sums <span class="math inline">\(k\)</span> (lowercase <span class="math inline">\(k\)</span>). The symbol <span class="math inline">\(K\)</span> is used here to be consistent with the
+notation used for prediction intervals for the normal distribution (see
+<a href="../help/predIntNorm"><code>predIntNorm</code></a>).</p>
+<p>Similarly, the form of a one-sided lower prediction interval is:</p>
+<p><span class="math display">\[[m\bar{x} - K, \infty] = [cX - K,
+\infty] \;\;\;\;\;\; (6)\]</span></p>
+<p>and the form of a one-sided upper prediction interval is:</p>
+<p><span class="math display">\[[0, m\bar{x} + K] = [0, cX + K]
+\;\;\;\;\;\; (7)\]</span></p>
+<p>The derivation of the constant <span class="math inline">\(K\)</span>
+is explained below.</p>
+<p><strong>Conditional Distribution</strong>
+(<code>method=&quot;conditional&quot;</code>)<br />
+Nelson (1970) derives a prediction interval for the case <span class="math inline">\(k=1\)</span> based on the conditional distribution
+of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X+Y\)</span>. He notes that the conditional
+distribution of <span class="math inline">\(Y\)</span> given the
+quantity <span class="math inline">\(X+Y=w\)</span> is <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html">binomial</a>
+with parameters <code>size=</code><span class="math inline">\(w\)</span>
+and <code>prob=</code><span class="math inline">\([m\lambda^{*} /
+(m\lambda^{*} + n\lambda)]\)</span> (Johnson et al., 1992, p.161). When
+<span class="math inline">\(k=1\)</span>, the prediction limits are
+computed as those most extreme values of <span class="math inline">\(Y\)</span> that still yield a non-significant test
+of the hypothesis <span class="math inline">\(H_0: \lambda^{*} =
+\lambda\)</span>, which for the conditional distribution of <span class="math inline">\(Y\)</span> is equivalent to the hypothesis <span class="math inline">\(H_0\)</span>: <code>prob=[m /(m + n)]</code>.</p>
+<p>Using the relationship between the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html">binomial</a>
+and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">F-distribution</a>
+(see the explanation of exact confidence intervals in the help file for
+<a href="../help/ebinom"><code>ebinom</code></a>), Nelson (1982, p. 203)
+states that exact two-sided <span class="math inline">\((1-\alpha)100\%\)</span> prediction limits <span class="math display">\[LPL, UPL\]</span> are the closest integer
+solutions to the following equations:</p>
+<p><span class="math display">\[\frac{m}{LPL + 1} = \frac{n}{X} F(2 LPL
++ 2, 2X, 1 - \alpha/2) \;\;\;\;\;\; (8)\]</span></p>
+<p><span class="math display">\[\frac{UPL}{n} = \frac{X+1}{n} F(2X + 2,
+2 UPL, 1 - \alpha/2) \;\;\;\;\;\; (9)\]</span></p>
+<p>where <span class="math inline">\(F(\nu_1, \nu_2, p)\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">F-distribution</a>
+with <span class="math inline">\(\nu_1\)</span> and <span class="math inline">\(\nu_2\)</span> degrees of freedom.</p>
+<p>If <code>ci.type=&quot;lower&quot;</code>, <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equation (8) above for <span class="math inline">\(LPL\)</span>, and <span class="math inline">\(UPL\)</span> is set to <span class="math inline">\(\infty\)</span>.</p>
+<p>If <code>ci.type=&quot;upper&quot;</code>, <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equation (9) above for <span class="math inline">\(UPL\)</span>, and <span class="math inline">\(LPL\)</span> is set to 0.</p>
+<p><strong>NOTE:</strong> This method is not extended to the case <span class="math inline">\(k &gt; 1\)</span>.</p>
+<p><strong>Conditional Distribution Approximation Based on Normal
+Distribution</strong><br />
+(<code>method=&quot;conditional.approx.normal&quot;</code>)<br />
+Cox and Hinkley (1974, p.245) derive an approximate prediction interval
+for the case <span class="math inline">\(k=1\)</span>. Like Nelson
+(1970), they note that the conditional distribution of <span class="math inline">\(Y\)</span> given the quantity <span class="math inline">\(X+Y=w\)</span> is <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html">binomial</a>
+with parameters <code>size=</code><span class="math inline">\(w\)</span>
+and <code>prob=</code><span class="math inline">\([m\lambda^{*} /
+(m\lambda^{*} + n\lambda)]\)</span>, and that the hypothesis <span class="math inline">\(H_0: \lambda^{*} = \lambda\)</span> is equivalent
+to the hypothesis <span class="math inline">\(H_0\)</span>:
+<code>prob=[m /(m + n)]</code>.</p>
+<p>Cox and Hinkley (1974, p.245) suggest using the normal approximation
+to the binomial distribution (in this case, without the continuity
+correction; see Zar, 2010, pp.534-536 for information on the continuity
+correction associated with the normal approximation to the binomial
+distribution). Under the null hypothesis <span class="math inline">\(H_0: \lambda^{*} = \lambda\)</span>, the
+quantity</p>
+<p><span class="math display">\[z = [Y - \frac{c(X+Y)}{1+c}] / \{
+[\frac{c(X+Y)}{(1+c)^2}]^{1/2} \} \;\;\;\;\;\; (10)\]</span></p>
+<p>is approximately distributed as a standard normal random
+variable.</p>
+<p><em>The Case When k = 1</em><br />
+When <span class="math inline">\(k = 1\)</span> and
+<code>pi.type=&quot;two-sided&quot;</code>, the prediction limits are computed by
+solving the equation</p>
+<p><span class="math display">\[z^2 \le z_{1 - \alpha/2}^2 \;\;\;\;\;\;
+(11)\]</span></p>
+<p>where <span class="math inline">\(z_p\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of the standard normal
+distribution. In this case, Gibbons (1987b) notes that the quantity
+<span class="math inline">\(K\)</span> in Equation (3) above is given
+by:</p>
+<p><span class="math display">\[K = \frac{t^2c}{2} tc[X (1 +
+\frac{1}{c}) + \frac{t^2}{4}]^{1/2} \;\;\;\;\;\; (12)\]</span></p>
+<p>where <span class="math inline">\(t = z_{1-\alpha/2}\)</span>.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code> or <code>pi.type=&quot;upper&quot;</code>,
+<span class="math inline">\(K\)</span> is computed exactly as above,
+except <span class="math inline">\(t\)</span> is set to <span class="math inline">\(t = z_{1-\alpha}\)</span>.</p>
+<p><em>The Case When k &gt; 1</em><br />
+When <span class="math inline">\(k &gt; 1\)</span>, Gibbons (1987b)
+suggests using the Bonferroni inequality. That is, the value of <span class="math inline">\(K\)</span> is computed exactly as for the case
+<span class="math inline">\(k=1\)</span> described above, except that
+the Bonferroni value of <span class="math inline">\(t\)</span> is used
+in place of the usual value of <span class="math inline">\(t\)</span>:</p>
+<p>When <code>pi.type=&quot;two-side&quot;</code>, <span class="math inline">\(t =
+z_{1 - (\alpha/k)/2}\)</span>.</p>
+<p>When <code>pi.type=&quot;lower&quot;</code> or <code>pi.type=&quot;upper&quot;</code>,
+<span class="math inline">\(t = z_{1 - \alpha/k}\)</span>.</p>
+<p><strong>Conditional Distribution Approximation Based on Student’s
+t-Distribution</strong><br />
+(<code>method=&quot;conditional.approx.t&quot;</code>)<br />
+When <code>method=&quot;conditional.approx.t&quot;</code>, the exact same
+procedure is used as when<br />
+<code>method=&quot;conditional.approx.normal&quot;</code>, except that the
+quantity in Equation (10) is assumed to follow a Student’s
+t-distribution with <span class="math inline">\(n-1\)</span> degrees of
+freedom. Thus, all occurrences of <span class="math inline">\(z_p\)</span> are replaced with <span class="math inline">\(t_{n-1, p}\)</span>, where <span class="math inline">\(t_{\nu, p}\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom.</p>
+<p><strong>Normal Approximation</strong>
+(<code>method=&quot;normal.approx&quot;</code>)<br />
+The normal approximation for Poisson prediction limits was given by
+Nelson (1970; 1982, p.203) and is based on the fact that the mean and
+variance of a Poisson distribution are the same (Johnson et al, 1992,
+p.157), and for “large” values of <span class="math inline">\(n\)</span>
+and <span class="math inline">\(m\)</span>, both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are approximately normally
+distributed.</p>
+<p><em>The Case When k = 1</em><br />
+The quantity <span class="math inline">\(Y - cX\)</span> is
+approximately normally distributed with expectation and variance given
+by:</p>
+<p><span class="math display">\[E(Y - cX) = E(Y) - cE(X) = m\lambda -
+cn\lambda = 0 \;\;\;\;\;\; (13)\]</span></p>
+<p><span class="math display">\[Var(Y - cX) = Var(Y) + c^2 Var(X) =
+m\lambda + c^2 n\lambda = m\lambda (1 + \frac{m}{n}) \;\;\;\;\;\;
+(14)\]</span></p>
+<p>so the quantity</p>
+<p><span class="math display">\[z = \frac{Y-cX}{\sqrt{m\hat{\lambda}(1 +
+\frac{m}{n})}} = \frac{Y-cX}{\sqrt{m\bar{x}(1 + \frac{m}{n})}}
+\;\;\;\;\;\; (15)\]</span></p>
+<p>is approximately distributed as a standard normal random variable.
+The function <code>predIntPois</code>, however, assumes this quantity is
+distributed as approximately a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n-1\)</span> degrees
+of freedom.</p>
+<p>Thus, following the idea of prediction intervals for a normal
+distribution (see <a href="../help/predIntNorm"><code>predIntNorm</code></a>), when
+<code>pi.type=&quot;two-sided&quot;</code>, the constant <span class="math inline">\(K\)</span> for a <span class="math inline">\((1-\alpha)100\%\)</span> prediction interval for
+the next <span class="math inline">\(k=1\)</span> sum of <span class="math inline">\(m\)</span> observations is computed as:</p>
+<p><span class="math display">\[K = t_{n-1, 1-\alpha/2} \sqrt{m\bar{x}
+(1 + \frac{m}{n})} \;\;\;\;\;\; (16)\]</span></p>
+<p>where <span class="math inline">\(t_{\nu, p}\)</span> denotes the
+<span class="math inline">\(p\)</span>’th quantile of a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom.</p>
+<p>Similarly, when <code>pi.type=&quot;lower&quot;</code> or
+<code>pi.type=&quot;upper&quot;</code>, the constant <span class="math inline">\(K\)</span> is computed as:</p>
+<p><span class="math display">\[K = t_{n-1, 1-\alpha} \sqrt{m\bar{x} (1
++ \frac{m}{n})} \;\;\;\;\;\; (17)\]</span></p>
+<p><em>The Case When k &gt; 1</em><br />
+When <span class="math inline">\(k &gt; 1\)</span>, the value of <span class="math inline">\(K\)</span> is computed exactly as for the case
+<span class="math inline">\(k = 1\)</span> described above, except that
+the Bonferroni value of <span class="math inline">\(t\)</span> is used
+in place of the usual value of <span class="math inline">\(t\)</span>:</p>
+<p>When <code>pi.type=&quot;two-sided&quot;</code>,</p>
+<p><span class="math display">\[K = t_{n-1, 1-(\alpha/k)/2}
+\sqrt{m\bar{x} (1 + \frac{m}{n})} \;\;\;\;\;\; (18)\]</span></p>
+<p>When <code>pi.type=&quot;lower&quot;</code> or
+<code>pi.type=&quot;upper&quot;</code>,</p>
+<p><span class="math display">\[K = t_{n-1, 1-(\alpha/k)} \sqrt{m\bar{x}
+(1 + \frac{m}{n})} \;\;\;\;\;\; (19)\]</span></p>
+<p>Hahn and Nelson (1973, p.182) discuss another method of computing
+<span class="math inline">\(K\)</span> when <span class="math inline">\(k &gt; 1\)</span>, but this method is not
+implemented here.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

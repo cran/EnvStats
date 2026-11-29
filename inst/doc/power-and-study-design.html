@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Statistical power and study design</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Statistical power and study design</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#fcnsbycatpower" id="toc-fcnsbycatpower">FcnsByCatPower</a></li>
+<li><a href="#ttestpower" id="toc-ttestpower">tTestPower</a></li>
+<li><a href="#lineartrendtestpower" id="toc-lineartrendtestpower">linearTrendTestPower</a></li>
+</ul>
+</div>
+
+<p>This vignette surveys the functions available for planning studies,
+then derives power calculations for t-tests and tests of a linear trend.
+The overview includes sample-size and precision tools for confidence,
+prediction, and tolerance intervals.</p>
+<p>Related vignettes:</p>
+<ul>
+<li><a href="prediction-intervals.html">Prediction intervals for
+environmental monitoring</a></li>
+<li><a href="trend-and-correlation.html">Trend tests and serial
+correlation</a></li>
+<li><a href="nonparametric-methods.html">Nonparametric estimation and
+two-sample tests</a></li>
+</ul>
+<p>For monitoring-specific power calculations, see <a href="prediction-intervals.html#predintnormsimultaneoustestpower">normal
+prediction interval power</a> and <a href="prediction-intervals.html#predintnparsimultaneoustestpower">nonparametric
+prediction interval power</a>.</p>
+<div id="fcnsbycatpower" class="section level2">
+<h2>FcnsByCatPower</h2>
+<p>Help topic: <a href="../help/FcnsByCatPower"><code>FcnsByCatPower</code></a>.</p>
+<p><strong>Confidence Intervals</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciTableProp"><code>ciTableProp</code></a>
+</td>
+<td>
+Confidence intervals for binomial proportion, or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+difference between two proportions, following Bacchetti (2010)
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciBinomHalfWidth"><code>ciBinomHalfWidth</code></a>
+</td>
+<td>
+Compute the half-width of a confidence interval for a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+Binomial proportion or the difference between two proportions.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciBinomN"><code>ciBinomN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+half-width of a confidence interval for a Binomial proportion or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+the difference between two proportions.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotCiBinomDesign"><code>plotCiBinomDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a confidence interval
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for a Binomial proportion or the difference between two proportions.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciTableMean"><code>ciTableMean</code></a>
+</td>
+<td>
+Confidence intervals for mean of normal distribution, or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+difference between two means, following Bacchetti (2010)
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciNormHalfWidth"><code>ciNormHalfWidth</code></a>
+</td>
+<td>
+Compute the half-width of a confidence interval for the mean of a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+Normal distribution or the difference between two means.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciNormN"><code>ciNormN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified half-width
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+of a confidence interval for the mean of a Normal distribution or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+the difference between two means.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotCiNormDesign"><code>plotCiNormDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a confidence interval
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for the mean of a Normal distribution or the difference between
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+two means.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciNparConfLevel"><code>ciNparConfLevel</code></a>
+</td>
+<td>
+Compute the confidence level associated with a nonparametric
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence interval for a percentile.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ciNparN"><code>ciNparN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence level for a nonparametric confidence interval for
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a percentile.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotCiNparDesign"><code>plotCiNparDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a nonparametric
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence interval for a percentile.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hypothesis Tests</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/aovN"><code>aovN</code></a>
+</td>
+<td>
+Compute the sample sizes necessary to achieve a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+specified power for a one-way fixed-effects analysis
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+of variance test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/aovPower"><code>aovPower</code></a>
+</td>
+<td>
+Compute the power of a one-way fixed-effects analysis of
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+variance test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotAovDesign"><code>plotAovDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a one-way
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+analysis of variance.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/propTestN"><code>propTestN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+power for a one- or two-sample proportion test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/propTestPower"><code>propTestPower</code></a>
+</td>
+<td>
+Compute the power of a one- or two-sample proportion test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/propTestMdd"><code>propTestMdd</code></a>
+</td>
+<td>
+Compute the minimal detectable difference associated with
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a one- or two-sample proportion test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPropTestDesign"><code>plotPropTestDesign</code></a>
+</td>
+<td>
+Create plots involving sample size, power, difference, and
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+significance level for a one- or two-sample proportion test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestAlpha"><code>tTestAlpha</code></a>
+</td>
+<td>
+Compute the Type I Error associated with specified values for
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for power, sample size(s), and scaled MDD for a one- or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+two-sample t-test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestN"><code>tTestN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+power for a one- or two-sample t-test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestPower"><code>tTestPower</code></a>
+</td>
+<td>
+Compute the power of a one- or two-sample t-test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestScaledMdd"><code>tTestScaledMdd</code></a>
+</td>
+<td>
+Compute the scaled minimal detectable difference
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+associated with a one- or two-sample t-test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotTTestDesign"><code>plotTTestDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a one- or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+two-sample t-test.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestLnormAltN"><code>tTestLnormAltN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+power for a one- or two-sample t-test, assuming lognormal
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestLnormAltPower"><code>tTestLnormAltPower</code></a>
+</td>
+<td>
+Compute the power of a one- or two-sample t-test, assuming
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+lognormal data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tTestLnormAltRatioOfMeans"><code>tTestLnormAltRatioOfMeans</code></a>
+</td>
+<td>
+Compute the minimal or maximal detectable ratio of means
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+associated with a one- or two-sample t-test, assuming
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+lognormal data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotTTestLnormAltDesign"><code>plotTTestLnormAltDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a one- or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+two-sample t-test, assuming lognormal data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/linearTrendTestN"><code>linearTrendTestN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+power for a t-test for linear trend.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/linearTrendTestPower"><code>linearTrendTestPower</code></a>
+</td>
+<td>
+Compute the power of a t-test for linear trend.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/linearTrendTestScaledMds"><code>linearTrendTestScaledMds</code></a>
+</td>
+<td>
+Compute the scaled minimal detectable slope for a t-test
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for linear trend.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotLinearTrendTestDesign"><code>plotLinearTrendTestDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a t-test for
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+linear trend.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prediction Intervals</strong></p>
+<p><em>Normal Distribution Prediction Intervals</em></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNormHalfWidth"><code>predIntNormHalfWidth</code></a>
+</td>
+<td>
+Compute the half-width of a prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNormK"><code>predIntNormK</code></a>
+</td>
+<td>
+Compute the required value of <span class="math inline">\(K\)</span> for
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a prediction interval for a Normal
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNormN"><code>predIntNormN</code></a>
+</td>
+<td>
+Compute the sample size necessary to
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+achieve a specified half-width for a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+prediction interval for a Normal
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNormDesign"><code>plotPredIntNormDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on the width of a prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNormTestPower"><code>predIntNormTestPower</code></a>
+</td>
+<td>
+Compute the probability that at least
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+one future observation (or mean)
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+falls outside a prediction interval
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNormTestPowerCurve"><code>plotPredIntNormTestPowerCurve</code></a>
+</td>
+<td>
+Create plots for a sampling
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+design based on a prediction interval
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNormSimultaneousTestPower"><code>predIntNormSimultaneousTestPower</code></a>
+</td>
+<td>
+Compute the probability that at
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+least one set of future observations
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+(or means) violates the given rule
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on a simultaneous prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNormSimultaneousTestPowerCurve"><code>plotPredIntNormSimultaneousTestPowerCurve</code></a>
+</td>
+<td>
+Create plots for a sampling design
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on a simultaneous prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a Normal distribution.
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lognormal Distribution Prediction Intervals</em></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntLnormAltTestPower"><code>predIntLnormAltTestPower</code></a>
+</td>
+<td>
+Compute the probability that at least
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+one future observation (or geometric
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+mean) falls outside a prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a lognormal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntLnormAltTestPowerCurve"><code>plotPredIntLnormAltTestPowerCurve</code></a>
+</td>
+<td>
+Create plots for a sampling design
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on a prediction interval for a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+lognormal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntLnormAltSimultaneousTestPower"><code>predIntLnormAltSimultaneousTestPower</code></a>
+</td>
+<td>
+Compute the probability that at least
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+one set of future observations (or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+geometric means) violates the given
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+rule based on a simultaneous
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+prediction interval for a lognormal
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntLnormAltSimultaneousTestPowerCurve"><code>plotPredIntLnormAltSimultaneousTestPowerCurve</code></a>
+</td>
+<td>
+Create plots for a sampling design
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on a simultaneous prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a lognormal distribution.
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nonparametric Prediction Intervals</em></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNparConfLevel"><code>predIntNparConfLevel</code></a>
+</td>
+<td>
+Compute the confidence level associated with
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a nonparametric prediction interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNparN"><code>predIntNparN</code></a>
+</td>
+<td>
+Compute the required sample size to achieve
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a specified confidence level for a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+nonparametric prediction interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNparDesign"><code>plotPredIntNparDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+the confidence level and sample size of a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+nonparametric prediction interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNparSimultaneousConfLevel"><code>predIntNparSimultaneousConfLevel</code></a>
+</td>
+<td>
+Compute the confidence level associated with
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a simultaneous nonparametric prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNparSimultaneousN"><code>predIntNparSimultaneousN</code></a>
+</td>
+<td>
+Compute the required sample size for a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+simultaneous nonparametric prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNparSimultaneousDesign"><code>plotPredIntNparSimultaneousDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a simultaneous nonparametric prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/predIntNparSimultaneousTestPower"><code>predIntNparSimultaneousTestPower</code></a>
+</td>
+<td>
+Compute the probability that at least one
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+set of future observations violates the
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+given rule based on a nonparametric
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+simultaneous prediction interval.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotPredIntNparSimultaneousTestPowerCurve"><code>plotPredIntNparSimultaneousTestPowerCurve</code></a>
+</td>
+<td>
+Create plots for a sampling design based on
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a simultaneous nonparametric prediction
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tolerance Intervals</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNormHalfWidth"><code>tolIntNormHalfWidth</code></a>
+</td>
+<td>
+Compute the half-width of a tolerance
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+interval for a normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNormK"><code>tolIntNormK</code></a>
+</td>
+<td>
+Compute the required value of <span class="math inline">\(K\)</span> for
+a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+tolerance interval for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNormN"><code>tolIntNormN</code></a>
+</td>
+<td>
+Compute the sample size necessary to achieve a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+specified half-width for a tolerance interval
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotTolIntNormDesign"><code>plotTolIntNormDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+tolerance interval for a Normal distribution.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNparConfLevel"><code>tolIntNparConfLevel</code></a>
+</td>
+<td>
+Compute the confidence level associated with a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+nonparametric tolerance interval for a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+sample size and coverage.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNparCoverage"><code>tolIntNparCoverage</code></a>
+</td>
+<td>
+Compute the coverage associated with a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+nonparametric tolerance interval for a specified
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+sample size and confidence level.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNparN"><code>tolIntNparN</code></a>
+</td>
+<td>
+Compute the sample size required for a nonparametric
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+tolerance interval with a specified coverage and
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence level.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plotTolIntNparDesign"><code>plotTolIntNparDesign</code></a>
+</td>
+<td>
+Create plots for a sampling design based on a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+nonparametric tolerance interval.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="ttestpower" class="section level2">
+<h2>tTestPower</h2>
+<p>Help topic: <a href="../help/tTestPower"><code>tTestPower</code></a>.</p>
+<p>If the arguments <code>n.or.n1</code>, <code>n2</code>,
+<code>delta.over.sigma</code>, and <code>alpha</code> are not all the
+same length, they are replicated to be the same length as the length of
+the longest argument.</p>
+<p><strong>One-Sample Case</strong>
+(<code>sample.type=&quot;one.sample&quot;</code>)<br />
+Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
+x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with mean <span class="math inline">\(\mu\)</span> and
+standard deviation <span class="math inline">\(\sigma\)</span>, and
+consider the null hypothesis:</p>
+<p><span class="math display">\[H_0: \mu = \mu_0 \;\;\;\;\;\;
+(1)\]</span></p>
+<p>The three possible alternative hypotheses are the upper one-sided
+alternative (<code>alternative=&quot;greater&quot;</code>):</p>
+<p><span class="math display">\[H_a: \mu &gt; \mu_0 \;\;\;\;\;\;
+(2)\]</span></p>
+<p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
+<p><span class="math display">\[H_a: \mu &lt; \mu_0 \;\;\;\;\;\;
+(3)\]</span></p>
+<p>and the two-sided alternative
+(<code>alternative=&quot;two.sided&quot;</code>)</p>
+<p><span class="math display">\[H_a: \mu \ne \mu_0 \;\;\;\;\;\;
+(4)\]</span></p>
+<p>The test of the null hypothesis (1) versus any of the three
+alternatives (2)-(4) is based on the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">Student
+t-statistic</a>:</p>
+<p><span class="math display">\[t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}
+\;\;\;\;\;\; (5)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\;\;\; (6)\]</span></p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
+\bar{x})^2 \;\;\;\;\;\; (7)\]</span></p>
+<p>Under the null hypothesis (1), the t-statistic in (5) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n-1\)</span> degrees
+of freedom (Zar, 2010, Chapter 7; Johnson et al., 1995, pp.362-363).</p>
+<p>The formula for the power of the test depends on which alternative is
+being tested. The two subsections below describe exact and approximate
+formulas for the power of the one-sample t-test. Note that none of the
+equations for the power of the t-test requires knowledge of the values
+<span class="math inline">\(\delta\)</span> (Equation (12) below) or
+<span class="math inline">\(\sigma\)</span> (the population standard
+deviation), only the ratio <span class="math inline">\(\delta/\sigma\)</span>. The argument
+<code>delta.over.sigma</code> is this ratio, and it is referred to as
+the “scaled difference”.</p>
+<p><strong><em>Exact Power Calculations</em></strong>
+(<code>approx=FALSE</code>)<br />
+This subsection describes the exact formulas for the power of the
+one-sample t-test.</p>
+<p><em>Upper one-sided alternative</em>
+(<code>alternative=&quot;greater&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (1) in favor
+of the upper alternative hypothesis (2) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\;
+(8)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\nu = n - 1 \;\;\;\;\;\;
+(9)\]</span></p>
+<p>and <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of Student’s t-distribution
+with <span class="math inline">\(\nu\)</span> degrees of freedom (Zar,
+2010; Berthouex and Brown, 2002). The power of this test, denoted by
+<span class="math inline">\(1-\beta\)</span>, where <span class="math inline">\(\beta\)</span> denotes the probability of a Type
+II error, is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \ge
+t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta]
+\;\;\;\;\;\; (10)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\Delta = \sqrt{n}
+(\frac{\delta}{\sigma}) \;\;\;\;\;\; (11)\]</span></p>
+<p><span class="math display">\[\delta = \mu - \mu_0 \;\;\;\;\;\
+(12)\]</span></p>
+<p>and <span class="math inline">\(t_{\nu, \Delta}\)</span> denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-random variable</a> with <span class="math inline">\(\nu\)</span> degrees of freedom and non-centrality
+parameter <span class="math inline">\(\Delta\)</span>, and <span class="math inline">\(G(x, \nu, \Delta)\)</span> denotes the cumulative
+distribution function of this random variable evaluated at <span class="math inline">\(x\)</span> (Johnson et al., 1995, pp.508-510).</p>
+<p><em>Lower one-sided alternative</em>
+(<code>alternative=&quot;less&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (1) in favor
+of the lower alternative hypothesis (3) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[t \le t_{\nu}(\alpha) \;\;\;\;\;\;
+(13)\]</span></p>
+<p>and the power of this test is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
+t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\;
+(14)\]</span></p>
+<p><em>Two-sided alternative</em>
+(<code>alternative=&quot;two.sided&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (1) in favor
+of the two-sided alternative hypothesis (4) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[|t| \ge t_{\nu}(1 - \alpha/2)
+\;\;\;\;\;\; (15)\]</span></p>
+<p>and the power of this test is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
+t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 -
+\alpha/2)]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1
+- G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (16)\]</span></p>
+<p>The power of the t-test given in Equation (16) can also be expressed
+in terms of the cumulative distribution function of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F-distribution</a> as follows. Let <span class="math inline">\(F_{\nu_1,
+\nu_2, \Delta}\)</span> denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F random variable</a> with <span class="math inline">\(\nu_1\)</span>
+and <span class="math inline">\(\nu_2\)</span> degrees of freedom and
+non-centrality parameter <span class="math inline">\(\Delta\)</span>,
+and let <span class="math inline">\(H(x, \nu_1, \nu_2, \Delta)\)</span>
+denote the cumulative distribution function of this random variable
+evaluated at <span class="math inline">\(x\)</span>. Also, let <span class="math inline">\(F_{\nu_1, \nu_2}(p)\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of the central
+F-distribution with <span class="math inline">\(\nu_1\)</span> and <span class="math inline">\(\nu_2\)</span> degrees of freedom. It can be shown
+that</p>
+<p><span class="math display">\[(t_{\nu, \Delta})^2 \cong F_{1, \nu,
+\Delta^2} \;\;\;\;\;\; (17)\]</span></p>
+<p>where <span class="math inline">\(\cong\)</span> denotes “equal in
+distribution”. Thus, it follows that</p>
+<p><span class="math display">\[[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1
+- \alpha) \;\;\;\;\;\; (18)\]</span></p>
+<p>so the formula for the power of the t-test given in Equation (16) can
+also be written as:</p>
+<p><span class="math display">\[1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge
+[t_{\nu}(1 - \alpha/2)]^2\}\]</span></p>
+<p><span class="math display">\[= Pr[F_{1, \nu, \Delta^2} \ge F_{1,
+\nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2]
+\;\;\;\;\;\; (19)\]</span></p>
+<p><strong><em>Approximate Power Calculations</em></strong>
+(<code>approx=TRUE</code>)<br />
+Zar (2010, pp.115–118) presents an approximation to the power for the
+t-test given in Equations (10), (14), and (16) above. His approximation
+to the power can be derived by using the approximation</p>
+<p><span class="math display">\[\sqrt{n} (\frac{\delta}{s}) \approx
+\sqrt{n} (\frac{\delta}{\sigma}) = \Delta \;\;\;\;\;\; (20)\]</span></p>
+<p>where <span class="math inline">\(\approx\)</span> denotes
+“approximately equal to”. Zar’s approximation can be summarized in terms
+of the cumulative distribution function of the non-central
+t-distribution as follows:</p>
+<p><span class="math display">\[G(x, \nu, \Delta) \approx G(x - \Delta,
+\nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (21)\]</span></p>
+<p>where <span class="math inline">\(G(x, \nu)\)</span> denotes the
+cumulative distribution function of the central Student’s t-distribution
+with <span class="math inline">\(\nu\)</span> degrees of freedom
+evaluated at <span class="math inline">\(x\)</span>.</p>
+<p>The following three subsections explicitly derive the approximation
+to the power of the t-test for each of the three alternative
+hypotheses.</p>
+<p><em>Upper one-sided alternative</em>
+(<code>alternative=&quot;greater&quot;</code>)<br />
+The power for the upper one-sided alternative (2) given in Equation (10)
+can be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \ge t_{\nu}(1 -
+\alpha)]\]</span></p>
+<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
+\ge t_{\nu}(1 - \alpha) - \sqrt{n}\frac{\delta}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \ge t_{\nu}(1 -
+\alpha) - \Delta]\]</span></p>
+<p><span class="math display">\[= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha)
+- \Delta]\]</span></p>
+<p><span class="math display">\[= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu]
+\;\;\;\;\;\; (22)\]</span></p>
+<p>where <span class="math inline">\(t_{\nu}\)</span> denotes a central
+Student’s t-random variable with <span class="math inline">\(\nu\)</span> degrees of freedom.</p>
+<p><em>Lower one-sided alternative</em>
+(<code>alternative=&quot;less&quot;</code>)<br />
+The power for the lower one-sided alternative (3) given in Equation (14)
+can be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \le
+t_{\nu}(\alpha)]\]</span></p>
+<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
+\le t_{\nu}(\alpha) - \sqrt{n}\frac{\delta}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha) -
+\Delta]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha) - \Delta, \nu]
+\;\;\;\;\;\; (23)\]</span></p>
+<p><em>Two-sided alternative</em>
+(<code>alternative=&quot;two.sided&quot;</code>)<br />
+The power for the two-sided alternative (4) given in Equation (16) can
+be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \le t_{\nu}(\alpha/2)]
++ Pr[t \ge t_{\nu}(1 - \alpha/2)]\]</span></p>
+<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
+\le t_{\nu}(\alpha/2) - \sqrt{n}\frac{\delta}{s}] + Pr[\frac{\bar{x} -
+\mu}{s/\sqrt{n}} \ge t_{\nu}(1 - \alpha) -
+\sqrt{n}\frac{\delta}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2)
+- \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1
+- G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (24)\]</span></p>
+<p><strong>Two-Sample Case</strong>
+(<code>sample.type=&quot;two.sample&quot;</code>)<br />
+Let <span class="math inline">\(\underline{x}_1 = x_{11}, x_{12},
+\ldots, x_{1n_1}\)</span> denote a vector of <span class="math inline">\(n_1\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with mean <span class="math inline">\(\mu_1\)</span>
+and standard deviation <span class="math inline">\(\sigma\)</span>, and
+let <span class="math inline">\(\underline{x}_2 = x_{21}, x_{22},
+\ldots, x_{2n_2}\)</span> denote a vector of <span class="math inline">\(n_2\)</span> observations from a normal
+distribution with mean <span class="math inline">\(\mu_2\)</span> and
+standard deviation <span class="math inline">\(\sigma\)</span>, and
+consider the null hypothesis:</p>
+<p><span class="math display">\[H_0: \mu_1 = \mu_2 \;\;\;\;\;\;
+(25)\]</span></p>
+<p>The three possible alternative hypotheses are the upper one-sided
+alternative (<code>alternative=&quot;greater&quot;</code>):</p>
+<p><span class="math display">\[H_a: \mu_1 &gt; \mu_2 \;\;\;\;\;\;
+(26)\]</span></p>
+<p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
+<p><span class="math display">\[H_a: \mu_1 &lt; \mu_2 \;\;\;\;\;\;
+(27)\]</span></p>
+<p>and the two-sided alternative
+(<code>alternative=&quot;two.sided&quot;</code>)</p>
+<p><span class="math display">\[H_a: \mu_1 \ne \mu_2 \;\;\;\;\;\;
+(28)\]</span></p>
+<p>The test of the null hypothesis (25) versus any of the three
+alternatives (26)-(28) is based on the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">Student
+t-statistic</a>:</p>
+<p><span class="math display">\[t = \frac{\bar{x}_1 -
+\bar{x}_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \;\;\;\;\;\;
+(29)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{x}_1 = \frac{1}{n_1}
+\sum_{i=1}^{n_1} x_{1i} \;\;\;\;\;\; (30)\]</span></p>
+<p><span class="math display">\[\bar{x}_2 = \frac{1}{n_2}
+\sum_{i=1}^{n_2} x_{2i} \;\;\;\;\;\; (31)\]</span></p>
+<p><span class="math display">\[s_p^2 = \frac{(n_1 - 1) s_1^2 + (n_2 -
+1) s_2^2}{n_1 + n_2 - 2} \;\;\;\;\;\; (32)\]</span></p>
+<p><span class="math display">\[s_1^2 = \frac{1}{n_1 - 1}
+\sum_{i=1}^{n_1} (x_{1i} - \bar{x}_1)^2 \;\;\;\;\;\; (33)\]</span></p>
+<p><span class="math display">\[s_2^2 = \frac{1}{n_2 - 1}
+\sum_{i=1}^{n_2} (x_{2i} - \bar{x}_2)^2 \;\;\;\;\;\; (34)\]</span></p>
+<p>Under the null hypothesis (25), the t-statistic in (29) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n_1 + n_2 -
+2\)</span> degrees of freedom (Zar, 2010, Chapter 8; Johnson et al.,
+1995, pp.508–510, Helsel and Hirsch, 1992, pp.124–128).</p>
+<p>The formulas for the power of the two-sample t-test are precisely the
+same as those for the one-sample case, with the following
+modifications:</p>
+<p><span class="math display">\[\nu = n_1 + n_2 - 2 \;\;\;\;\;\;
+(35)\]</span></p>
+<p><span class="math display">\[\Delta = \sqrt{\frac{n_1 n_2}{n_1 +
+n_2}} (\frac{\delta}{\sigma}) \;\;\;\;\;\; (36)\]</span></p>
+<p><span class="math display">\[\delta = \mu_1 - \mu_2 \;\;\;\;\;\;
+(37)\]</span></p>
+<p>Note that none of the equations for the power of the t-test requires
+knowledge of the values <span class="math inline">\(\delta\)</span> or
+<span class="math inline">\(\sigma\)</span> (the population standard
+deviation for both populations), only the ratio <span class="math inline">\(\delta/\sigma\)</span>. The argument
+<code>delta.over.sigma</code> is this ratio, and it is referred to as
+the “scaled difference”.</p>
+</div>
+<div id="lineartrendtestpower" class="section level2">
+<h2>linearTrendTestPower</h2>
+<p>Help topic: <a href="../help/linearTrendTestPower"><code>linearTrendTestPower</code></a>.</p>
+<p>If the argument <code>x</code> is a vector, it is converted into a
+list with one component. If the arguments <code>n</code>,
+<code>x</code>, <code>slope.over.sigma</code>, and <code>alpha</code>
+are not all the same length, they are replicated to be the same length
+as the length of the longest argument.</p>
+<p><strong>Basic Model</strong><br />
+Consider the simple linear regression model</p>
+<p><span class="math display">\[Y = \beta_0 + \beta_1 X + \epsilon
+\;\;\;\;\;\; (1)\]</span></p>
+<p>where <span class="math inline">\(X\)</span> denotes the predictor
+variable (observed without error), <span class="math inline">\(\beta_0\)</span> denotes the intercept, <span class="math inline">\(\beta_1\)</span> denotes the slope, and the error
+term <span class="math inline">\(\epsilon\)</span> is assumed to be a
+random variable from a normal distribution with mean 0 and standard
+deviation <span class="math inline">\(\sigma\)</span>. Let</p>
+<p><span class="math display">\[(\underline{x}, \underline{y}) = (x_1,
+y_1), (x_2, y_2), \ldots, (x_n, y_n) \;\;\;\;\;\; (2)\]</span></p>
+<p>denote <span class="math inline">\(n\)</span> independent observed
+<span class="math inline">\((X,Y)\)</span> pairs from the model (1).</p>
+<p>Often in environmental data analysis, we are interested in
+determining whether there is a trend in some indicator variable over
+time. In this case, the predictor variable <span class="math inline">\(X\)</span> is time (e.g., day, month, quarter,
+year, etc.), and the <span class="math inline">\(n\)</span> values of
+the response variable <span class="math inline">\(Y\)</span> represent
+measurements taken over time. The slope then represents the change in
+the average of the response variable per one unit of time.</p>
+<p>When the argument <code>x</code> is a numeric vector, it represents
+the <span class="math inline">\(n\)</span> values of the predictor
+variable. When the argument <code>x</code> is a list, each component of
+<code>x</code> is a numeric vector that represents a set values of the
+predictor variable (and the number of elements may vary by component).
+By default, the argument <code>x</code> is a list for which the i’th
+component is simply the integers from 1 to the value of the i’th element
+of the argument <code>n</code>, representing, for example, Day 1, Day2,
+…, Day <code>n[i]</code>.</p>
+<p>In the discussion that follows, be sure not to confuse the intercept
+and slope coefficients <span class="math inline">\(\beta_0\)</span> and
+<span class="math inline">\(\beta_1\)</span> with the Type II error of
+the hypothesis test, which is denoted by <span class="math inline">\(\beta\)</span>.</p>
+<p><strong>Estimation of Coefficients and Confidence Interval for
+Slope</strong><br />
+The standard least-squares estimators of the slope and intercept are
+given by:</p>
+<p><span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}
+\;\;\;\;\;\; (3)\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1
+\bar{x} \;\;\;\;\;\; (4)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[S_{xy} = \sum_{i=1}^n (x_i -
+\bar{x})(y_i - \bar{y}) \;\;\;\;\;\; (5)\]</span></p>
+<p><span class="math display">\[S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2
+\;\;\;\;\;\; (6)\]</span></p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+\;\;\;\;\;\; (7)\]</span></p>
+<p><span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i
+\;\;\;\;\;\; (8)\]</span></p>
+<p>(Draper and Smith, 1998, p.25; Zar, 2010, p.332-334; Berthoux and
+Brown, 2002, p.297; Helsel and Hirsch, p.226). The estimator of slope in
+Equation (3) has a normal distribution with mean equal to the true
+slope, and variance given by:</p>
+<p><span class="math display">\[Var(\hat{\beta}_1) =
+\sigma_{\hat{\beta}_1}^2 = \frac{\sigma^2}{S_{xx}} \;\;\;\;\;\;
+(9)\]</span></p>
+<p>(Draper and Smith, 1998, p.35; Zar, 2010, p.341; Berthoux and Brown,
+2002, p.299; Helsel and Hirsch, 1992, p.227). Thus, a <span class="math inline">\((1-\alpha)100\%\)</span> two-sided confidence
+interval for the slope is given by:</p>
+<p><span class="math display">\[[ \hat{\beta}_1 - t_{n-2}(1-\alpha/2)
+\hat{\sigma}_{\hat{\beta}_1}, \;\; \hat{\beta}_1 + t_{n-2}(1-\alpha/2)
+\hat{\sigma}_{\hat{\beta}_1} ] \;\;\;\;\;\; (10)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{\sigma}_{\hat{\beta}_1} =
+\frac{\hat{\sigma}}{\sqrt{S_{xx}}} \;\;\;\;\;\; (11)\]</span></p>
+<p><span class="math display">\[\hat{\sigma}^2 = s^2 = \frac{1}{n-2}
+\sum_{i=1}^n (y_i - \hat{y}_i)^2 \;\;\;\;\;\; (12)\]</span></p>
+<p><span class="math display">\[\hat{y}_i = \hat{\beta}_0 +
+\hat{\beta}_1 x_i \;\;\;\;\;\; (13)\]</span></p>
+<p>and <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.343; Berthoux and
+Brown, 2002, p.300; Helsel and Hirsch, 1992, p.240).</p>
+<p><strong>Testing for a Non-Zero Slope</strong><br />
+Consider the null hypothesis of a zero slope coefficient:</p>
+<p><span class="math display">\[H_0: \beta_1 = 0 \;\;\;\;\;\;
+(14)\]</span></p>
+<p>The three possible alternative hypotheses are the upper one-sided
+alternative (<code>alternative=&quot;greater&quot;</code>):</p>
+<p><span class="math display">\[H_a: \beta_1 &gt; 0 \;\;\;\;\;\;
+(15)\]</span></p>
+<p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
+<p><span class="math display">\[H_a: \beta_1 &lt; 0 \;\;\;\;\;\;
+(16)\]</span></p>
+<p>and the two-sided alternative
+(<code>alternative=&quot;two.sided&quot;</code>)</p>
+<p><span class="math display">\[H_a: \beta_1 \ne 0 \;\;\;\;\;\;
+(17)\]</span></p>
+<p>The test of the null hypothesis (14) versus any of the three
+alternatives (15)-(17) is based on the Student t-statistic:</p>
+<p><span class="math display">\[t =
+\frac{\hat{\beta}_1}{\hat{\sigma}_{\hat{\beta}_1}}
+=  \frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \;\;\;\;\;\; (18)\]</span></p>
+<p>Under the null hypothesis (14), the t-statistic in (18) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(n-2\)</span> degrees
+of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.341; Helsel and
+Hirsch, 1992, pp.238-239).</p>
+<p>The formula for the power of the test of a zero slope depends on
+which alternative is being tested. The two subsections below describe
+exact and approximate formulas for the power of the test. Note that none
+of the equations for the power of the t-test requires knowledge of the
+values <span class="math inline">\(\beta_1\)</span> or <span class="math inline">\(\sigma\)</span> (the population standard deviation
+of the error terms), only the ratio <span class="math inline">\(\beta_1/\sigma\)</span>. The argument
+<code>slope.over.sigma</code> is this ratio, and it is referred to as
+the “scaled slope”.</p>
+<p><strong><em>Exact Power Calculations</em></strong>
+(<code>approx=FALSE</code>)<br />
+This subsection describes the exact formulas for the power of the t-test
+for a zero slope.</p>
+<p><em>Upper one-sided alternative</em>
+(<code>alternative=&quot;greater&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (1) in favor
+of the upper alternative hypothesis (2) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\;
+(19)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\nu = n - 2 \;\;\;\;\;\;
+(20)\]</span></p>
+<p>and, as noted previously, <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of Student’s t-distribution
+with <span class="math inline">\(\nu\)</span> degrees of freedom. The
+power of this test, denoted by <span class="math inline">\(1-\beta\)</span>, where <span class="math inline">\(\beta\)</span> denotes the probability of a Type
+II error, is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \ge
+t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta]
+\;\;\;\;\;\; (21)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\Delta = \sqrt{S_{xx}}
+\frac{\beta_1}{\sigma} \;\;\;\;\;\; (22)\]</span></p>
+<p>and <span class="math inline">\(t_{\nu, \Delta}\)</span> denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-random variable</a> with <span class="math inline">\(\nu\)</span> degrees of freedom and non-centrality
+parameter <span class="math inline">\(\Delta\)</span>, and <span class="math inline">\(G(x, \nu, \Delta)\)</span> denotes the cumulative
+distribution function of this random variable evaluated at <span class="math inline">\(x\)</span> (Johnson et al., 1995, pp.508-510).
+Note that when the predictor variable <span class="math inline">\(X\)</span> represents equally-spaced measures of
+time (e.g., days, months, quarters, etc.) and</p>
+<p><span class="math display">\[x_i = i, \;\; i = 1, 2, \ldots, n
+\;\;\;\;\;\; (23)\]</span></p>
+<p>then the non-centrality parameter in Equation (22) becomes:</p>
+<p><span class="math display">\[\Delta = \sqrt{\frac{(n-1)n(n+1)}{12}}
+\frac{\beta_1}{\sigma} \;\;\;\;\;\; (24)\]</span></p>
+<p><em>Lower one-sided alternative</em>
+(<code>alternative=&quot;less&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (1) in favor
+of the lower alternative hypothesis (3) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[t \le t_{\nu}(\alpha) \;\;\;\;\;\;
+(25)\]</span></p>
+<p>and the power of this test is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
+t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\;
+(26)\]</span></p>
+<p><em>Two-sided alternative</em>
+(<code>alternative=&quot;two.sided&quot;</code>)<br />
+The standard Student’s t-test rejects the null hypothesis (14) in favor
+of the two-sided alternative hypothesis (17) at level-<span class="math inline">\(\alpha\)</span> if</p>
+<p><span class="math display">\[|t| \ge t_{\nu}(1 - \alpha/2)
+\;\;\;\;\;\; (27)\]</span></p>
+<p>and the power of this test is given by:</p>
+<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
+t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 -
+\alpha/2)]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1
+- G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (28)\]</span></p>
+<p>The power of the t-test given in Equation (28) can also be expressed
+in terms of the cumulative distribution function of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F-distribution</a> as follows. Let <span class="math inline">\(F_{\nu_1,
+\nu_2, \Delta}\)</span> denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F random variable</a> with <span class="math inline">\(\nu_1\)</span>
+and <span class="math inline">\(\nu_2\)</span> degrees of freedom and
+non-centrality parameter <span class="math inline">\(\Delta\)</span>,
+and let <span class="math inline">\(H(x, \nu_1, \nu_2, \Delta)\)</span>
+denote the cumulative distribution function of this random variable
+evaluated at <span class="math inline">\(x\)</span>. Also, let <span class="math inline">\(F_{\nu_1, \nu_2}(p)\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of the central
+F-distribution with <span class="math inline">\(\nu_1\)</span> and <span class="math inline">\(\nu_2\)</span> degrees of freedom. It can be shown
+that</p>
+<p><span class="math display">\[(t_{\nu, \Delta})^2 \cong F_{1, \nu,
+\Delta^2} \;\;\;\;\;\; (29)\]</span></p>
+<p>where <span class="math inline">\(\cong\)</span> denotes “equal in
+distribution”. Thus, it follows that</p>
+<p><span class="math display">\[[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1
+- \alpha) \;\;\;\;\;\; (30)\]</span></p>
+<p>so the formula for the power of the t-test given in Equation (28) can
+also be written as:</p>
+<p><span class="math display">\[1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge
+[t_{\nu}(1 - \alpha/2)]^2\}\]</span></p>
+<p><span class="math display">\[= Pr[F_{1, \nu, \Delta^2} \ge F_{1,
+\nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2]
+\;\;\;\;\;\; (31)\]</span></p>
+<p><strong><em>Approximate Power Calculations</em></strong>
+(<code>approx=TRUE</code>)<br />
+Zar (2010, pp.115–118) presents an approximation to the power for the
+t-test given in Equations (21), (26), and (28) above. His approximation
+to the power can be derived by using the approximation</p>
+<p><span class="math display">\[\sqrt{S_{xx}} \frac{\beta_1}{s} \approx
+\sqrt{SS_{xx}} \frac{\beta_1}{\sigma} = \Delta \;\;\;\;\;\;
+(32)\]</span></p>
+<p>where <span class="math inline">\(\approx\)</span> denotes
+“approximately equal to”. Zar’s approximation can be summarized in terms
+of the cumulative distribution function of the non-central
+t-distribution as follows:</p>
+<p><span class="math display">\[G(x, \nu, \Delta) \approx G(x - \Delta,
+\nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (33)\]</span></p>
+<p>where <span class="math inline">\(G(x, \nu)\)</span> denotes the
+cumulative distribution function of the central Student’s t-distribution
+with <span class="math inline">\(\nu\)</span> degrees of freedom
+evaluated at <span class="math inline">\(x\)</span>.</p>
+<p>The following three subsections explicitly derive the approximation
+to the power of the t-test for each of the three alternative
+hypotheses.</p>
+<p><em>Upper one-sided alternative</em>
+(<code>alternative=&quot;greater&quot;</code>)<br />
+The power for the upper one-sided alternative (15) given in Equation
+(21) can be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \ge t_{\nu}(1 -
+\alpha)]\]</span></p>
+<p><span class="math display">\[=
+Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) -
+\sqrt{S_{xx}}\frac{\beta_1}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \ge t_{\nu}(1 -
+\alpha) - \Delta]\]</span></p>
+<p><span class="math display">\[= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha)
+- \Delta]\]</span></p>
+<p><span class="math display">\[= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu]
+\;\;\;\;\;\; (34)\]</span></p>
+<p>where <span class="math inline">\(t_{\nu}\)</span> denotes a central
+Student’s t-random variable with <span class="math inline">\(\nu\)</span> degrees of freedom.</p>
+<p><em>Lower one-sided alternative</em>
+(<code>alternative=&quot;less&quot;</code>)<br />
+The power for the lower one-sided alternative (16) given in Equation
+(26) can be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \le
+t_{\nu}(\alpha)]\]</span></p>
+<p><span class="math display">\[=
+Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha) -
+\sqrt{S_{xx}}\frac{\beta_1}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha) -
+\Delta]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha) - \Delta, \nu]
+\;\;\;\;\;\; (35)\]</span></p>
+<p><em>Two-sided alternative</em>
+(<code>alternative=&quot;two.sided&quot;</code>)<br />
+The power for the two-sided alternative (17) given in Equation (28) can
+be approximated as:</p>
+<p><span class="math display">\[1 - \beta = Pr[t \le t_{\nu}(\alpha/2)]
++ Pr[t \ge t_{\nu}(1 - \alpha/2)]\]</span></p>
+<p><span class="math display">\[=
+Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha/2) -
+\sqrt{SS_{xx}}\frac{\beta_1}{s}] +
+Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) -
+\sqrt{SS_{xx}}\frac{\beta_1}{s}]\]</span></p>
+<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2)
+- \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]\]</span></p>
+<p><span class="math display">\[= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1
+- G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (36)\]</span></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Estimation with censored data</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Estimation with censored data</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#fcnsbycatcensoreddata" id="toc-fcnsbycatcensoreddata">FcnsByCatCensoredData</a></li>
+<li><a href="#enormcensored" id="toc-enormcensored">enormCensored</a></li>
+<li><a href="#elnormaltcensored" id="toc-elnormaltcensored">elnormAltCensored</a></li>
+<li><a href="#egammacensored" id="toc-egammacensored">egammaCensored</a></li>
+<li><a href="#egammaaltcensored" id="toc-egammaaltcensored">egammaAltCensored</a></li>
+<li><a href="#epoiscensored" id="toc-epoiscensored">epoisCensored</a></li>
+</ul>
+</div>
+
+<p>This vignette introduces the functions available for censored data,
+then describes parametric estimation for censored normal, lognormal,
+gamma, and Poisson samples. The method notes cover parameter estimation
+and confidence intervals when some observations are known only to lie
+above or below a censoring level.</p>
+<p>Related vignettes:</p>
+<ul>
+<li><a href="distribution-diagnostics.html">Distribution diagnostics,
+transformations, and probability plots</a></li>
+<li><a href="nonparametric-methods.html">Nonparametric estimation and
+two-sample tests</a></li>
+<li><a href="prediction-intervals.html">Prediction intervals for
+environmental monitoring</a></li>
+</ul>
+<p>For censored-data diagnostics, see <a href="distribution-diagnostics.html#ppointscensored">plotting
+positions</a> and <a href="distribution-diagnostics.html#goftestcensored">goodness-of-fit
+tests</a>. For nonparametric estimation, see <a href="nonparametric-methods.html#enparcensored">estimation with censored
+samples</a>.</p>
+<div id="fcnsbycatcensoreddata" class="section level2">
+<h2>FcnsByCatCensoredData</h2>
+<p>Help topic: <a href="../help/FcnsByCatCensoredData"><code>FcnsByCatCensoredData</code></a>.</p>
+<p><strong>Data Transformations</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/boxcoxCensored"><code>boxcoxCensored</code></a>
+</td>
+<td>
+Compute values of an objective for Box-Cox Power
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+transformations, or compute optimal transformation,
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+for Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/print.boxcoxCensored"><code>print.boxcoxCensored</code></a>
+</td>
+<td>
+Print an object of class
+<a href="../help/boxcoxCensored.object"><code>“boxcoxCensored”</code></a>.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plot.boxcoxCensored"><code>plot.boxcoxCensored</code></a>
+</td>
+<td>
+Plot an object of class
+<a href="../help/boxcoxCensored.object"><code>“boxcoxCensored”</code></a>.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimating Distribution Parameters</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/egammaCensored"><code>egammaCensored</code></a>
+</td>
+<td>
+Estimate shape and scale parameters for a gamma distribution
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/egammaAltCensored"><code>egammaAltCensored</code></a>
+</td>
+<td>
+Estimate mean and CV for a gamma distribution
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/elnormCensored"><code>elnormCensored</code></a>
+</td>
+<td>
+Estimate parameters for a lognormal distribution (log-scale)
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/elnormAltCensored"><code>elnormAltCensored</code></a>
+</td>
+<td>
+Estimate parameters for a lognormal distribution (original scale)
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/enormCensored"><code>enormCensored</code></a>
+</td>
+<td>
+Estimate parameters for a Normal distribution based on Type I
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/epoisCensored"><code>epoisCensored</code></a>
+</td>
+<td>
+Estimate parameter for a Poisson distribution based on Type I
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/enparCensored"><code>enparCensored</code></a>
+</td>
+<td>
+Estimate the mean and standard deviation nonparametrically.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/gpqCiNormCensored"><code>gpqCiNormSinglyCensored</code></a>
+</td>
+<td>
+Generate the generalized pivotal quantity used to construct a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence interval for the mean of a Normal distribution based
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+on Type I singly censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/gpqCiNormCensored"><code>gpqCiNormMultiplyCensored</code></a>
+</td>
+<td>
+Generate the generalized pivotal quantity used to construct a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+confidence interval for the mean of a Normal distribution based
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+on Type I multiply censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/print.estimateCensored"><code>print.estimateCensored</code></a>
+</td>
+<td>
+Print an object of class
+<a href="../help/estimateCensored.object"><code>“estimateCensored”</code></a>.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimating Distribution Quantiles</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/eqlnormCensored"><code>eqlnormCensored</code></a>
+</td>
+<td>
+Estimate quantiles of a <code>Lognormal</code> distribution (log-scale)
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data, and optionally construct
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a confidence interval for a quantile.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/eqnormCensored"><code>eqnormCensored</code></a>
+</td>
+<td>
+Estimate quantiles of a <code>Normal</code> distribution
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data, and optionally construct
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+a confidence interval for a quantile.
+</td>
+</tr>
+</tbody>
+</table>
+<p>All of the functions for computing quantiles (and associated
+confidence intervals) for complete (uncensored) data are listed in the
+help file <a href="../help/FcnsByCatEstDistQuants">Estimating
+Distribution Quantiles</a>. All of these functions, with the exception
+of <a href="../help/eqnpar"><code>eqnpar</code></a>, will accept an
+object of class <a href="../help/estimateCensored.object"><code>&quot;estimateCensored&quot;</code></a>.
+Thus, you may estimate quantiles (and construct <em>approximate</em>
+confidence intervals) for any distribution for which:</p>
+<ol style="list-style-type: decimal">
+<li>There exists a function to estimate distribution parameters using
+censored data (see the section <strong>Estimating Distribution
+Parameters</strong> above).</li>
+<li>There exists a function to estimate quantiles for that distribution
+based on complete data (see the help file <a href="../help/FcnsByCatEstDistQuants">Estimating Distribution
+Quantiles</a>).</li>
+</ol>
+<p>Nonparametric estimates of quantiles (and associated confidence
+intervals) can be constructed from censored data as long as the order
+statistics used in the results are above all left-censored observations
+or below all right-censored observations. See the help file for <a href="../help/eqnpar"><code>eqnpar</code></a> for more information and
+examples.</p>
+<p><strong>Goodness-of-Fit Tests</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/gofTestCensored"><code>gofTestCensored</code></a>
+</td>
+<td>
+Perform a goodness-of-fit test based on Type I left- or
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+right-censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/print.gofCensored"><code>print.gofCensored</code></a>
+</td>
+<td>
+Print an object of class
+<a href="../help/gofCensored.object"><code>“gofCensored”</code></a>.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/plot.gofCensored"><code>plot.gofCensored</code></a>
+</td>
+<td>
+Plot an object of class
+<a href="../help/gofCensored.object"><code>“gofCensored”</code></a>.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hypothesis Tests</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/twoSampleLinearRankTestCensored"><code>twoSampleLinearRankTestCensored</code></a>
+</td>
+<td>
+Perform two-sample linear rank tests based on
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/print.htestCensored"><code>print.htestCensored</code></a>
+</td>
+<td>
+Printing method for object of class
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+<a href="../help/htestCensored.object"><code>“htestCensored”</code></a>.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plotting Probability Distributions</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/cdfCompareCensored"><code>cdfCompareCensored</code></a>
+</td>
+<td>
+Plot two cumulative distribution functions based on Type I
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ecdfPlotCensored"><code>ecdfPlotCensored</code></a>
+</td>
+<td>
+Plot an empirical cumulative distribution function based on
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/ppointsCensored"><code>ppointsCensored</code></a>
+</td>
+<td>
+Compute plotting positions for Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/qqPlotCensored"><code>qqPlotCensored</code></a>
+</td>
+<td>
+Produce quantile-quantile (Q-Q) plots, also called probability
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+plots, based on Type I censored data.
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prediction and Tolerance Intervals</strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<em>Function Name</em>
+</td>
+<td>
+<em>Description</em>
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/gpqTolIntNormCensored"><code>gpqTolIntNormSinglyCensored</code></a>
+</td>
+<td>
+Generate the generalized pivotal quantity used to construct a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+tolerance interval for a Normal distribution based
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+on Type I singly censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/gpqTolIntNormCensored"><code>gpqTolIntNormMultiplyCensored</code></a>
+</td>
+<td>
+Generate the generalized pivotal quantity used to construct a
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+tolerance interval for a Normal distribution based
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+on Type I multiply censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntLnormCensored"><code>tolIntLnormCensored</code></a>
+</td>
+<td>
+Tolerance interval for a lognormal distribution (log-scale)
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+based on Type I censored data.
+</td>
+</tr>
+<tr>
+<td>
+<a href="../help/tolIntNormCensored"><code>tolIntNormCensored</code></a>
+</td>
+<td>
+Tolerance interval for a Normal distribution based on Type I
+</td>
+</tr>
+<tr>
+<td>
+ 
+</td>
+<td>
+censored data.
+</td>
+</tr>
+</tbody>
+</table>
+<p>All of the functions for computing prediction and tolerance intervals
+for complete (uncensored) data are listed in the help files <a href="../help/FcnsByCatPredInts">Prediction Intervals</a> and <a href="../help/FcnsByCatTolInts">Tolerance Intervals</a>. All of these
+functions, with the exceptions of <a href="../help/predIntNpar"><code>predIntNpar</code></a> and <a href="../help/tolIntNpar"><code>tolIntNpar</code></a>, will accept an
+object of class <a href="../help/estimateCensored.object"><code>&quot;estimateCensored&quot;</code></a>.
+Thus, you may construct <em>approximate</em> prediction or tolerance
+intervals for any distribution for which:</p>
+<ol style="list-style-type: decimal">
+<li>There exists a function to estimate distribution parameters using
+censored data (see the section <strong>Estimating Distribution
+Parameters</strong> above).</li>
+<li>There exists a function to create a prediction or tolerance interval
+for that distribution based on complete data (see the help files <a href="../help/FcnsByCatPredInts">Prediction Intervals</a> and <a href="../help/FcnsByCatTolInts">Tolerance Intervals</a>).</li>
+</ol>
+<p>Nonparametric prediction and tolerance intervals can be constructed
+from censored data as long as the order statistics used in the results
+are above all left-censored observations or below all right-censored
+observations. See the help files for <a href="../help/predIntNpar"><code>predIntNpar</code></a>, <a href="../help/predIntNparSimultaneous"><code>predIntNparSimultaneous</code></a>,
+and <a href="../help/tolIntNpar"><code>tolIntNpar</code></a> for more
+information and examples.</p>
+</div>
+<div id="enormcensored" class="section level2">
+<h2>enormCensored</h2>
+<p>Help topic: <a href="../help/enormCensored"><code>enormCensored</code></a>.</p>
+<p>If <code>x</code> or <code>censored</code> contain any missing
+(<code>NA</code>), undefined (<code>NaN</code>) or infinite
+(<code>Inf</code>, <code>-Inf</code>) values, they will be removed prior
+to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> denote a
+vector of <span class="math inline">\(N\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with mean <span class="math inline">\(\mu\)</span> and
+standard deviation <span class="math inline">\(\sigma\)</span>. Assume
+<span class="math inline">\(n\)</span> (<span class="math inline">\(0
+&lt; n &lt; N\)</span>) of these observations are known and <span class="math inline">\(c\)</span> (<span class="math inline">\(c=N-n\)</span>) of these observations are all
+censored below (left-censored) or all censored above (right-censored) at
+<span class="math inline">\(k\)</span> fixed censoring levels</p>
+<p><span class="math display">\[T_1, T_2, \ldots, T_k; \; k \ge 1
+\;\;\;\;\;\; (1)\]</span></p>
+<p>For the case when <span class="math inline">\(k \ge 2\)</span>, the
+data are said to be Type I <strong><em>multiply censored</em></strong>.
+For the case when <span class="math inline">\(k=1\)</span>, set <span class="math inline">\(T = T_1\)</span>. If the data are left-censored
+and all <span class="math inline">\(n\)</span> known observations are
+greater than or equal to <span class="math inline">\(T\)</span>, or if
+the data are right-censored and all <span class="math inline">\(n\)</span> known observations are less than or
+equal to <span class="math inline">\(T\)</span>, then the data are said
+to be Type I <strong><em>singly censored</em></strong> (Nelson, 1982,
+p.7), otherwise they are considered to be Type I multiply censored.</p>
+<p>Let <span class="math inline">\(c_j\)</span> denote the number of
+observations censored below or above censoring level <span class="math inline">\(T_j\)</span> for <span class="math inline">\(j =
+1, 2, \ldots, k\)</span>, so that</p>
+<p><span class="math display">\[\sum_{i=1}^k c_j = c \;\;\;\;\;\;
+(2)\]</span></p>
+<p>Let <span class="math inline">\(x_{(1)}, x_{(2)}, \ldots,
+x_{(N)}\)</span> denote the “ordered” observations, where now
+“observation” means either the actual observation (for uncensored
+observations) or the censoring level (for censored observations). For
+right-censored data, if a censored observation has the same value as an
+uncensored one, the uncensored observation should be placed first. For
+left-censored data, if a censored observation has the same value as an
+uncensored one, the censored observation should be placed first.</p>
+<p>Note that in this case the quantity <span class="math inline">\(x_{(i)}\)</span> does not necessarily represent
+the <span class="math inline">\(i\)</span>’th “largest” observation from
+the (unknown) complete sample.</p>
+<p>Finally, let <span class="math inline">\(\Omega\)</span> (omega)
+denote the set of <span class="math inline">\(n\)</span> subscripts in
+the “ordered” sample that correspond to uncensored observations.</p>
+<p><strong>ESTIMATION</strong></p>
+<p><strong><em>Estimation Methods for Multiply and Singly Censored
+Data</em></strong><br />
+The following methods are available for multiply and singly censored
+data.</p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+For Type I left censored data, the likelihood function is given by:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [F(T_j)]^{c_j} \prod_{i \in
+\Omega} f[x_{(i)}] \;\;\;\;\;\; (3)\]</span></p>
+<p>where <span class="math inline">\(f\)</span> and <span class="math inline">\(F\)</span> denote the probability density function
+(pdf) and cumulative distribution function (cdf) of the population. That
+is,</p>
+<p><span class="math display">\[f(t) = \phi(\frac{t-\mu}{\sigma})
+\;\;\;\;\;\; (4)\]</span></p>
+<p><span class="math display">\[F(t) = \Phi(\frac{t-\mu}{\sigma})
+\;\;\;\;\;\; (5)\]</span></p>
+<p>where <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\Phi\)</span> denote the pdf and cdf of the
+standard normal distribution, respectively (Cohen, 1963; 1991, pp.6,
+50). For left singly censored data, Equation (3) simplifies to:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c} [F(T)]^{c} \prod_{i = c+1}^n f[x_{(i)}] \;\;\;\;\;\;
+(6)\]</span></p>
+<p>Similarly, for Type I right censored data, the likelihood function is
+given by:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [1 - F(T_j)]^{c_j} \prod_{i
+\in \Omega} f[x_{(i)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>and for right singly censored data this simplifies to:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c} [1 - F(T)]^{c} \prod_{i = 1}^n f[x_{(i)}] \;\;\;\;\;\;
+(8)\]</span></p>
+<p>The maximum likelihood estimators are computed by maximizing the
+likelihood function. For right-censored data, Cohen (1963; 1991,
+pp.50-51) shows that taking partial derivatives of the log-likelihood
+function with respect to <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> and setting these to 0
+produces the following two simultaneous equations:</p>
+<p><span class="math display">\[\bar{x} - \mu = -\sigma \sum_{i=1}^k
+(\frac{c_j}{n}) Q_j \;\;\;\;\;\; (9)\]</span></p>
+<p><span class="math display">\[s^2 + (\bar{x} - \mu)^2 = \sigma^2[1 -
+\sum_{j=1}^k \zeta_j (\frac{c_j}{n}) Q_j] \;\;\;\;\;\; (10)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i \in
+\Omega} x_{(i)} \;\;\;\;\;\; (11)\]</span></p>
+<p><span class="math display">\[s^2 = \frac{1}{n} \sum_{i \in \Omega}
+(x_{(i)} - \bar{x})^2 \;\;\;\;\;\; (12)\]</span></p>
+<p><span class="math display">\[Q_j = Q(\zeta_j) \;\;\;\;\;\;
+(13)\]</span></p>
+<p><span class="math display">\[\zeta_j = \frac{T_j - \mu}{\sigma}
+\;\;\;\;\;\; (14)\]</span></p>
+<p><span class="math display">\[Q(t) = \frac{\phi(t)}{1 - \Phi(t)}
+\;\;\;\;\;\; (15)\]</span></p>
+<p>Note that the quantity defined in Equation (11) is simply the mean of
+the uncensored observations, the quantity defined in Equation (12) is
+simply the method of moments estimator of variance based on the
+uncensored observations, and the function <span class="math inline">\(Q()\)</span> defined in Equation (15) is the
+hazard function for the standard normal distribution.</p>
+<p>For left-censored data, Equations (9) and (10) stay the same, except
+<span class="math inline">\(\zeta\)</span> is replaced with <span class="math inline">\(-\zeta\)</span>.</p>
+<p>The function <code>enormCensored</code> computes the maximum
+likelihood estimators by solving Equations (9) and (10) and uses the
+quantile-quantile regression estimators (see below) as initial
+values.</p>
+<p><em>Regression on Order Statistics</em> (<code>method=&quot;ROS&quot;</code>)
+or<br />
+<em>Quantile-Quantile Regression</em>
+(<code>method=&quot;qq.reg&quot;</code>)<br />
+This method is sometimes called the <em>probability plot method</em>
+(Nelson, 1982, Chapter 3; Gilbert, 1987, pp.134-136; Helsel and Hirsch,
+1992, p. 361), and more recently also called <em>parametric regression
+on order statistics</em> or <em>ROS</em> (USEPA, 2009; Helsel, 2012). In
+the case of no censoring, it is well known (e.g., Nelson, 1982, p.113;
+Cleveland, 1993, p.31) that for the standard normal (Gaussian)
+quantile-quantile plot (i.e., the plot of the sorted observations
+(empirical quantiles) versus standard normal quantiles; see <a href="../help/qqPlot"><code>qqPlot</code></a>), the intercept and slope
+of the fitted least-squares line estimate the mean and standard
+deviation, respectively. Specifically, the estimates of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are found by computing the
+least-squares estimates in the following model:</p>
+<p><span class="math display">\[x_{(i)} = \mu + \sigma \Phi^{-1}(p_i) +
+\epsilon_i, \; i = 1, 2, \ldots, N \;\;\;\;\;\; (16)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[p_i = \frac{i-a}{N - 2a + 1}
+\;\;\;\;\;\; (17)\]</span></p>
+<p>denotes the plotting position associated with the <span class="math inline">\(i\)</span>’th largest value, <span class="math inline">\(a\)</span> is a constant such that <span class="math inline">\(0 \le a \le 1\)</span> (the plotting position
+constant), and <span class="math inline">\(\Phi\)</span> denotes the
+cumulative distribution function (cdf) of the standard normal
+distribution. The default value of <span class="math inline">\(a\)</span> is 0.375 (see below).</p>
+<p>This method can be adapted to the case of left (right) singly
+censored data as follows. Plot the <span class="math inline">\(n\)</span> uncensored observations against the
+<span class="math inline">\(n\)</span> largest (smallest) normal
+quantiles, where the normal quantiles are computed based on a sample
+size of <span class="math inline">\(N\)</span>, fit the least-squares
+line to this plot, and estimate the mean and standard deviation from the
+intercept and slope, respectively. That is, use Equations (16) and (17),
+but for right singly censored data use <span class="math inline">\(i =
+1, 2, \ldots, n\)</span>, and for left singly censored data use <span class="math inline">\(i = (c+1), (c+2), \ldots, N\)</span>.</p>
+<p>The argument <code>plot.pos.con</code> (see the <code>...</code>
+arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help page</a>)
+determines the value of the plotting positions computed in Equation
+(18). The default value is <code>plot.pos.con=0.375</code>. See the
+section on <a href="distribution-diagnostics.html#qqplot"><code>qqPlot</code></a> for
+more information.</p>
+<p>This method is discussed by Haas and Scheff (1990). In the context of
+lognormal data, Travis and Land (1990) suggest exponentiating the
+predicted 50’th percentile from this fit to estimate the geometric mean
+(i.e., the median of the lognormal distribution).</p>
+<p>This method is easily extended to multiply censored data. Equation
+(16) becomes</p>
+<p><span class="math display">\[x_{(i)} = \mu + \sigma \Phi^{-1}(p_i) +
+\epsilon_i, \; i \in \Omega \;\;\;\;\;\; (18)\]</span></p>
+<p>where <span class="math inline">\(\Omega\)</span> denotes the set of
+<span class="math inline">\(n\)</span> subscripts associated with the
+uncensored observations in the ordered sample. The plotting positions
+are computed by calling the EnvStats function <a href="../help/ppointsCensored"><code>ppointsCensored</code></a>. The
+argument <code>prob.method</code> determines the method of computing the
+plotting positions (default is
+<code>prob.method=&quot;hirsch-stedinger&quot;</code>), and the argument
+<code>plot.pos.con</code> determines the plotting position constant
+(default is <code>plot.pos.con=0.375</code>). (See the <code>...</code>
+arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help page</a>.)
+Both Helsel (2012) and USEPA (2009) also use the Hirsch-Stedinger
+probability method but set the plotting position constant to 0.</p>
+<p><em>Robust Regression on Order Statistics</em>
+(<code>method=&quot;rROS&quot;</code>) or<br />
+<em>Imputation Using Quantile-Quantile Regression</em>
+(<code>method=&quot;impute.w.qq.reg&quot;</code>)<br />
+This is the robust Regression on Order Statistics (rROS) method
+discussed in USEPA (2009) and Helsel (2012). It involves using the
+quantile-quantile regression method (<code>method=&quot;qq.reg&quot;</code> or
+<code>method=&quot;ROS&quot;</code>) to fit a regression line (and thus initially
+estimate the mean and standard deviation), and then imputing the values
+of the censored observations by predicting them from the regression
+equation. The final estimates of the mean and standard deviation are
+then computed using the usual formulas (see <a href="../help/enorm"><code>enorm</code></a>) based on the observed and
+imputed values.</p>
+<p>The imputed values are computed as:</p>
+<p><span class="math display">\[\hat{x}_{(i)} = \hat{\mu}_{qqreg} +
+\hat{\sigma}_{qqreg} \Phi^{-1}(p_i), \; i \not \in \Omega \;\;\;\;\;\;
+(19)\]</span></p>
+<p>See the section on <a href="distribution-diagnostics.html#ppointscensored"><code>ppointsCensored</code></a>
+for information on how the plotting positions for the censored
+observations are computed.</p>
+<p>The argument <code>prob.method</code> determines the method of
+computing the plotting positions (default is
+<code>prob.method=&quot;hirsch-stedinger&quot;</code>), and the argument
+<code>plot.pos.con</code> determines the plotting position constant
+(default is <code>plot.pos.con=0.375</code>). (See the <code>...</code>
+arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help page</a>.)
+Both Helsel (2012) and USEPA (2009) also use the Hirsch-Stedinger
+probability method but set the plotting position constant to 0.</p>
+<p>The arguments <code>lb.impute</code> and <code>ub.impute</code>
+determine the lower and upper bounds for the imputed values. Imputed
+values smaller than <code>lb.impute</code> are set to this value.
+Imputed values larger than <code>ub.impute</code> are set to this value.
+The default values are <code>lb.impute=-Inf</code> and
+<code>ub.impute=Inf</code>. See the <code>...</code> arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help
+page</a>.</p>
+<p>For singly censored data, this is the NR method of Gilliom and Helsel
+(1986, p. 137). In the context of lognormal data, this method is
+discussed by Hashimoto and Trussell (1983), Gilliom and Helsel (1986),
+and El-Shaarawi (1989), and is referred to as the LR or Log-Probability
+Method.</p>
+<p>For multiply censored data, this method was developed in the context
+of lognormal data by Helsel and Cohn (1988) using the formulas for
+plotting positions given in Hirsch and Stedinger (1987) and Weibull
+plotting positions (i.e., <code>prob.method=&quot;hirsch-stedinger&quot;</code>
+and <code>plot.pos.con=0</code>).</p>
+<p><em>Setting Censored Observations to Half the Censoring Level</em>
+(<code>method=&quot;half.cen.level&quot;</code>)<br />
+This method is applicable only to left censored data that is bounded
+below by 0. This method involves simply replacing all the censored
+observations with half their detection limit, and then computing the
+mean and standard deviation with the usual formulas (see <a href="../help/enorm"><code>enorm</code></a>).</p>
+<p>This method is included only to allow comparison of this method to
+other methods. <strong><em>Setting left-censored observations to half
+the censoring level is not recommended</em></strong>.</p>
+<p>For singly censored data, this method is discussed by Gleit (1985),
+Haas and Scheff (1990), and El-Shaarawi and Esterby (1992). El-Shaarawi
+and Esterby (1992) show that these estimators are biased and
+inconsistent (i.e., the bias remains even as the sample size
+increases).</p>
+<p>For multiply censored data, this method was studied by Helsel and
+Cohn (1988).</p>
+<p><strong><em>Estimation Methods for Singly Censored
+Data</em></strong><br />
+The following methods are available only for singly censored data.</p>
+<p><em>Bias-Corrected Maximum Likelihood Estimation</em>
+(<code>method=&quot;bcmle&quot;</code>)<br />
+The maximum likelihood estimates of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are biased. The bias tends to 0 as
+the sample size increases, but it can be considerable for small sample
+sizes, especially in the case of a large percentage of censored
+observations (Saw, 1961b). Schmee et al. (1985) note that bias and
+variances of the mle’s are of the order <span class="math inline">\(1/N\)</span> (see for example, Bain and
+Engelhardt, 1991), and that for 90% censoring the bias is negligible if
+<span class="math inline">\(N\)</span> is at least 100. (For less
+intense censoring, even fewer observations are needed.)</p>
+<p>The exact bias of each estimator is extremely difficult to compute.
+Saw (1961b), however, derived the first-order term (i.e., the term of
+order <span class="math inline">\(1/N\)</span>) in the bias of the mle’s
+of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> and proposed bias-corrected mle’s.
+His bias-corrected estimators were derived for the case of Type II
+singly censored data. Schneider (1986, p.110) and Haas and Scheff
+(1990), however, state that this bias correction should reduce the bias
+of the estimators in the case of Type I censoring as well.</p>
+<p>Based on the tables of bias-correction terms given in Saw (1961b),
+Schneider (1986, pp.107-110) performed a least-squares fit to produce
+the following computational formulas for right-censored data:</p>
+<p><span class="math display">\[B_{\mu} = -exp[2.692 - 5.493
+\frac{n}{N+1}] \;\;\;\;\;\; (20)\]</span></p>
+<p><span class="math display">\[B_{\sigma} = -[0.312 + 0.859
+\frac{n}{N+1}]^{-2} \;\;\;\;\;\; (21)\]</span></p>
+<p><span class="math display">\[\hat{\mu}_{bcmle} = \hat{\mu}_{mle} -
+\frac{\hat{\sigma}_{mle}}{N+1} B_{\mu} \;\;\;\;\;\; (22)\]</span></p>
+<p><span class="math display">\[\hat{\sigma}_{bcmle} =
+\hat{\sigma}_{mle} - \frac{\hat{\sigma}_{mle}}{N+1} B_{\sigma}
+\;\;\;\;\;\; (23)\]</span></p>
+<p>For left-censored data, Equation (22) becomes:</p>
+<p><span class="math display">\[\hat{\mu}_{bcmle} = \hat{\mu}_{mle} +
+\frac{\hat{\sigma}_{mle}}{N+1} B_{\mu} \;\;\;\;\;\; (22)\]</span></p>
+<p><em>Quantile-Quantile Regression Including the Censoring Level</em>
+(<code>method=&quot;qq.reg.w.cen.level&quot;</code>)<br />
+This is a modification of the quantile-quantile regression method and
+was proposed by El-Shaarawi (1989) in the context of lognormal data.
+El-Shaarawi’s idea is to include the censoring level and an associated
+plotting position, along with the uncensored observations and their
+associated plotting positions, in order to include information about the
+value of the censoring level <span class="math inline">\(T\)</span>.</p>
+<p>For left singly censored data, the modification involves adding the
+point <span class="math inline">\([\Phi^{-1}(p_c), T]\)</span> to the
+plot before fitting the least-squares line. For right singly censored
+data, the point <span class="math inline">\([\Phi^{-1}(p_{n+1}),
+T]\)</span> is added to the plot before fitting the least-squares
+line.</p>
+<p>El-Shaarawi (1989) also proposed replacing the estimated normal
+quantiles with the exact expected values of normal order statistics, and
+using the values in their variance-covariance matrix to perform a
+weighted least least-squared regression. These last two modifications
+are not incorporated here.</p>
+<p><em>Imputation Using Quantile-Quantile Regression Including the
+Censoring Level</em><br />
+(<code>method =&quot;impute.w.qq.reg.w.cen.level&quot;</code>)<br />
+This is exactly the same method as imputation using quantile-quantile
+regression<br />
+(<code>method=&quot;impute.w.qq.reg&quot;</code>), except that the
+quantile-quantile regression including the censoring level method
+(<code>method=&quot;qq.reg.w.cen.level&quot;</code>) is used to fit the regression
+line. In the context of lognormal data, this method is discussed by
+El-Shaarawi (1989), which he denotes as the Modified LR Method.</p>
+<p><em>Imputation Using Maximum Likelihood</em>
+(<code>method =&quot;impute.w.mle&quot;</code>)<br />
+This is exactly the same method as imputation with quantile-quantile
+regression<br />
+(<code>method=&quot;impute.w.qq.reg&quot;</code>), except that the maximum
+likelihood method (<code>method=&quot;mle&quot;</code>) is used to compute the
+initial estimates of the mean and standard deviation. In the context of
+lognormal data, this method is discussed by El-Shaarawi (1989), which he
+denotes as the Modified Maximum Likelihood Method.</p>
+<p><em>Iterative Imputation Using Quantile-Quantile Regression</em>
+(<code>method=&quot;iterative.impute.w.qq.reg&quot;</code>)<br />
+This method is similar to the imputation with quantile-quantile
+regression method<br />
+(<code>method=&quot;impute.w.qq.reg&quot;</code>), but iterates until the
+estimates of the mean and standard deviation converge. The algorithm
+is:</p>
+<ol style="list-style-type: decimal">
+<li>Compute the initial estimates of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> using the
+<code>&quot;impute.w.qq.reg&quot;</code> method. (Actually, any suitable estimates
+will do.)</li>
+<li>Using the current values of <span class="math inline">\(\mu\)</span>
+and <span class="math inline">\(\sigma\)</span> and Equation (19),
+compute new imputed values of the censored observations.</li>
+<li>Use the new imputed values along with the uncensored observations to
+compute new estimates of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> based on the usual formulas
+(see <a href="../help/enorm"><code>enorm</code></a>).</li>
+<li>Repeat Steps 2 and 3 until the estimates converge (the convergence
+criterion is determined by the arguments <code>tol</code> and
+<code>convergence</code>; see the <code>...</code> arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help
+page</a>).</li>
+</ol>
+<p>This method is discussed by Gleit (1985), which he denotes as
+“Fill-In with Expected Values”.</p>
+<p><em>M-Estimators</em> (<code>method=&quot;m.est&quot;</code>)<br />
+This method was contributed by Leo R. Korn (Korn and Tyler, 2001). This
+method finds location and scale estimates that are consistent at the
+normal model and robust to deviations from the normal model, including
+both outliers on the right and outliers on the left above and below the
+limit of detection. The estimates are found by solving the simultaneous
+equations:</p>
+<p><span class="math display">\[\sum_{i=1}^c h_{\nu}
+(\frac{T-\mu}{\sigma}) + \sum_{i=c+1}^N \psi_{\nu} (\frac{x_i -
+\mu}{\sigma}) = 0 \;\;\;\;\;\; (23)\]</span></p>
+<p><span class="math display">\[\sum_{i=1}^c \lambda_{\nu}
+(\frac{T-\mu}{\sigma}) + \sum_{i=c+1}^N \chi_{\nu} (\frac{x_i -
+\mu}{\sigma}) = 0 \;\;\;\;\;\; (24)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[H_{\nu}(r) = -log[F_{\nu}(r)]
+\;\;\;\;\;\; (25)\]</span></p>
+<p><span class="math display">\[h_{\nu}(r) = \frac{d}{dr} H_{\nu}(r) =
+H&#39;_{\nu}(r) \;\;\;\;\;\; (26)\]</span></p>
+<p><span class="math display">\[\rho_{\nu}(r) = -log[f_{\nu}(r)]
+\;\;\;\;\;\; (27)\]</span></p>
+<p><span class="math display">\[\psi_{\nu}(r) = \frac{d}{dr}
+\rho_{\nu}(r) = \rho&#39;_{\nu}(r) \;\;\;\;\;\; (28)\]</span></p>
+<p><span class="math display">\[\lambda_{\nu}(r) = r h_{\nu}(r)
+\;\;\;\;\;\; (29)\]</span></p>
+<p><span class="math display">\[\chi_{\nu}(r) = r \psi_{\nu}(r) - 1
+\;\;\;\;\;\; (30)\]</span></p>
+<p>and <span class="math inline">\(f_{\nu}\)</span> and <span class="math inline">\(F_{\nu}\)</span> denote the probability density
+function (pdf) and cumulative distribution function (cdf) of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom.</p>
+<p>This results in an M-estimating equation based on the t-density
+function (Korn and Tyler., 2001). Since the t-density has heavier tails
+than the normal density, this M-estimator will tend to down-weight
+values that are far away from the center of the data. When censoring is
+present, neither the location nor the scale estimates are consistent at
+the normal model. A computational correction is performed that converts
+the above M-estimator to another M-estimator that is consistent at the
+normal model, even under censoring.</p>
+<p>The degrees of freedom parameter <span class="math inline">\(\nu\)</span> is set by the argument
+<code>t.df</code> and may be viewed as a tuning parameter that will
+determine the robustness and efficiency properties. When
+<code>t.df</code> is large, the estimator is similar to the usual mle
+and the output will then be very close to that when
+<code>method=&quot;mle&quot;</code>. As <code>t.df</code> decreases, the
+efficiency will decline and the outlier rejection property will increase
+in strength. Choosing <code>t.df=3</code> (the default) provides a good
+combination of efficiency and robustness. A reasonable strategy is to
+transform the data so that they are approximately symmetric (often the
+log transformation for environmental data is appropriate) and then apply
+the M-estimator using <code>t.df=3</code>.</p>
+<p><strong>CONFIDENCE INTERVALS</strong><br />
+This section explains how confidence intervals for the mean <span class="math inline">\(\mu\)</span> are computed.</p>
+<p><strong><em>Likelihood Profile</em></strong>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\mu\)</span> while treating the standard deviation
+<span class="math inline">\(\sigma\)</span> as a nuisance parameter.
+Equation (3) above shows the form of the likelihood function <span class="math inline">\(L(\mu, \sigma | \underline{x})\)</span> for
+multiply left-censored data, and Equation (7) shows the function for
+multiply right-censored data.</p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimates of the mean and standard deviation by <span class="math inline">\((\mu^*, \sigma^*)\)</span>. The likelihood ratio
+test statistic (<span class="math inline">\(G^2\)</span>) of the
+hypothesis <span class="math inline">\(H_0: \mu = \mu_0\)</span> (where
+<span class="math inline">\(\mu_0\)</span> is a fixed value) equals the
+drop in <span class="math inline">\(2 log(L)\)</span> between the “full”
+model and the reduced model with <span class="math inline">\(\mu\)</span> fixed at <span class="math inline">\(\mu_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\mu^*, \sigma^*)] -
+log[L(\mu_0, \sigma_0^*)]\} \;\;\;\;\;\; (30)\]</span></p>
+<p>where <span class="math inline">\(\sigma_0^*\)</span> is the maximum
+likelihood estimate of <span class="math inline">\(\sigma\)</span> for
+the reduced model (i.e., when <span class="math inline">\(\mu =
+\mu_0\)</span>). Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>Alternatively, we may express the test statistic in terms of the
+profile likelihood function <span class="math inline">\(L_1\)</span> for
+the mean <span class="math inline">\(\mu\)</span>, which is obtained
+from the usual likelihood function by maximizing over the parameter
+<span class="math inline">\(\sigma\)</span>, i.e.,</p>
+<p><span class="math display">\[L_1(\mu) = max_{\sigma} L(\mu, \sigma)
+\;\;\;\;\;\; (31)\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[G^2 = 2 \{log[L_1(\mu^*)] -
+log[L_1(\mu_0)]\} \;\;\;\;\;\; (32)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\mu\)</span> consists of all values of <span class="math inline">\(\mu_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\mu_0: G^2 \le \chi^2_{1, {1-\alpha}}
+\;\;\;\;\;\; (33)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (33) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><strong><em>Normal Approximation</em></strong>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+This method constructs approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence intervals for
+<span class="math inline">\(\mu\)</span> based on the assumption that
+the estimator of <span class="math inline">\(\mu\)</span> is
+approximately normally distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\mu\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\mu} - t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}, \; \hat{\mu} + t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}] \;\;\;\; (34)\]</span></p>
+<p>where <span class="math inline">\(\hat{\mu}\)</span> denotes the
+estimate of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\hat{\sigma}_{\hat{\mu}}\)</span> denotes the
+estimated asymptotic standard deviation of the estimator of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided confidence intervals are computed in a similar
+fashion.</p>
+<p>The argument <code>ci.sample.size</code> determines the value of
+<span class="math inline">\(m\)</span> (see the <code>...</code>
+arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help page</a>).
+When <code>method</code> equals <code>&quot;mle&quot;</code> or
+<code>&quot;bcmle&quot;</code>, the default value is the expected number of
+uncensored observations, otherwise it is the observed number of
+uncensored observations. This is simply an ad-hoc method of constructing
+confidence intervals and is not based on any published theoretical
+results.</p>
+<p>When <code>pivot.statistic=&quot;z&quot;</code>, the <span class="math inline">\(p\)</span>’th quantile from the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">standard
+normal distribution</a> is used in place of the <span class="math inline">\(p\)</span>’th quantile from Student’s
+t-distribution.</p>
+<p><em>Approximate Confidence Interval Based on Maximum Likelihood
+Estimators</em><br />
+When <code>method=&quot;mle&quot;</code>, the standard deviation of the mle of
+<span class="math inline">\(\mu\)</span> is estimated based on the
+inverse of the Fisher Information matrix. The estimated
+variance-covariance matrix for the estimates of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are based on the observed
+information matrix, formulas for which are given in Cohen (1991).</p>
+<p><em>Approximate Confidence Interval Based on Bias-Corrected Maximum
+Likelihood Estimators</em><br />
+When <code>method=&quot;bcmle&quot;</code> (available only for singly censored
+data), the same procedures are used to construct the confidence interval
+as for <code>method=&quot;mle&quot;</code>. The true variance of the
+bias-corrected mle of <span class="math inline">\(\mu\)</span> is
+necessarily larger than the variance of the mle of <span class="math inline">\(\mu\)</span> (although the differences in the
+variances goes to 0 as the sample size gets large). Hence this method of
+constructing a confidence interval leads to intervals that are too short
+for small sample sizes, but these intervals should be better centered
+about the true value of <span class="math inline">\(\mu\)</span>.</p>
+<p><em>Approximate Confidence Interval Based on Other
+Estimators</em><br />
+When method is some value other than <code>&quot;mle&quot;</code>, the standard
+deviation of the estimated mean is approximated by</p>
+<p><span class="math display">\[\hat{\sigma}_{\hat{\mu}} =
+\frac{\hat{\sigma}}{\sqrt{m}} \;\;\;\;\;\; (35)\]</span></p>
+<p>where, as already noted, <span class="math inline">\(m\)</span>
+denotes the assumed sample size. This is simply an ad-hoc method of
+constructing confidence intervals and is not based on any published
+theoretical results.</p>
+<p><strong><em>Normal Approximation Using Covariance</em></strong>
+(<code>ci.method=&quot;normal.approx.w.cov&quot;</code>) This method is only
+available for singly censored data and only applicable when
+<code>method=&quot;mle&quot;</code> or <code>method=&quot;bcmle&quot;</code>. It was
+proposed by Schneider (1986, pp. 191-193) for the case of Type II
+censoring, but is applicable to any situation where the estimated mean
+and standard deviation are consistent estimators and are correlated. In
+particular, the mle’s of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> are correlated under Type I
+censoring as well.</p>
+<p>Schneider’s idea is to determine two positive quantities <span class="math inline">\(z_1, z_2\)</span> such that</p>
+<p><span class="math display">\[Pr(\hat{\mu} + z_1\hat{\sigma} &lt; \mu)
+= \frac{\alpha}{2} \;\;\;\;\;\; (36)\]</span></p>
+<p><span class="math display">\[Pr(\hat{\mu} - z_2\hat{\sigma} &gt; \mu)
+= \frac{\alpha}{2} \;\;\;\;\;\; (37)\]</span></p>
+<p>so that</p>
+<p><span class="math display">\[[\hat{\mu} - z_2\hat{\sigma}, \;
+\hat{\mu} + z_1\hat{\sigma}] \;\;\;\;\;\; (38)\]</span></p>
+<p>is a <span class="math inline">\((1-\alpha)100\%\)</span> confidence
+interval for <span class="math inline">\(\mu\)</span>.</p>
+<p>For cases where the estimators of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are independent (e.g., complete
+samples), it is well known that setting</p>
+<p><span class="math display">\[z_1 = z_2 = \frac{t_{1-\alpha/2,
+N}}{\sqrt{N}} \;\;\;\;\;\; (39)\]</span></p>
+<p>yields an exact confidence interval and setting</p>
+<p><span class="math display">\[z_1 = z_2 =
+\frac{z_{1-\alpha/2}}{\sqrt{N}} \;\;\;\;\;\; (40)\]</span></p>
+<p>where <span class="math inline">\(z_p\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of the standard normal
+distribution yields an approximate confidence interval that is
+asymptotically correct.</p>
+<p>For the general case, Schneider (1986) considers the random
+variable</p>
+<p><span class="math display">\[W(z) = \hat{\mu} + z\hat{\sigma}
+\;\;\;\;\;\; (41)\]</span></p>
+<p>and provides formulas for <span class="math inline">\(z_1\)</span>
+and <span class="math inline">\(z_2\)</span>.</p>
+<p>Note that the resulting confidence interval for the mean is not
+symmetric about the estimated mean. Also note that the quantity <span class="math inline">\(m\)</span> is a random variable for Type I
+censoring, while Schneider (1986) assumed it to be fixed since he
+derived the result for Type II censoring (in which case <span class="math inline">\(m=n\)</span>).</p>
+<p><strong><em>Bootstrap and Bias-Corrected Bootstrap
+Approximation</em></strong> (<code>ci.method=&quot;bootstrap&quot;</code>)<br />
+The bootstrap is a nonparametric method of estimating the distribution
+(and associated distribution parameters and quantiles) of a sample
+statistic, regardless of the distribution of the population from which
+the sample was drawn. The bootstrap was introduced by Efron (1979) and a
+general reference is Efron and Tibshirani (1993).</p>
+<p>In the context of deriving an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the population mean <span class="math inline">\(\mu\)</span>, the
+bootstrap can be broken down into the following steps:</p>
+<ol style="list-style-type: decimal">
+<li>Create a bootstrap sample by taking a random sample of size <span class="math inline">\(N\)</span> from the observations in <span class="math inline">\(\underline{x}\)</span>, where sampling is done
+with replacement. Note that because sampling is done with replacement,
+the same element of <span class="math inline">\(\underline{x}\)</span>
+can appear more than once in the bootstrap sample. Thus, the bootstrap
+sample will usually not look exactly like the original sample (e.g., the
+number of censored observations in the bootstrap sample will often
+differ from the number of censored observations in the original
+sample).</li>
+<li>Estimate <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample created in Step 1, using the same method that was used
+to estimate <span class="math inline">\(\mu\)</span> using the original
+observations in <span class="math inline">\(\underline{x}\)</span>.
+Because the bootstrap sample usually does not match the original sample,
+the estimate of <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample will usually differ from the original estimate based on
+<span class="math inline">\(\underline{x}\)</span>.</li>
+<li>Repeat Steps 1 and 2 <span class="math inline">\(B\)</span> times,
+where <span class="math inline">\(B\)</span> is some large number. For
+the function <code>enormCensored</code>, the number of bootstraps <span class="math inline">\(B\)</span> is determined by the argument
+<code>n.bootstraps</code> (see the arguments in the <a href="../help/enormCensored"><code>enormCensored</code> help page</a>).
+The default value of <code>n.bootstraps</code> is
+<code>1000</code>.</li>
+<li>Use the <span class="math inline">\(B\)</span> estimated values of
+<span class="math inline">\(\mu\)</span> to compute the empirical
+cumulative distribution function of this estimator of <span class="math inline">\(\mu\)</span> (see <a href="../help/ecdfPlot"><code>ecdfPlot</code></a>), and then create a
+confidence interval for <span class="math inline">\(\mu\)</span> based
+on this estimated cdf.</li>
+</ol>
+<p>The two-sided percentile interval (Efron and Tibshirani, 1993, p.170)
+is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\frac{\alpha}{2}), \;
+\hat{G}^{-1}(1-\frac{\alpha}{2})] \;\;\;\;\;\; (42)\]</span></p>
+<p>where <span class="math inline">\(\hat{G}(t)\)</span> denotes the
+empirical cdf evaluated at <span class="math inline">\(t\)</span> and
+thus <span class="math inline">\(\hat{G}^{-1}(p)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile, that is,
+the <span class="math inline">\(p\)</span>’th quantile associated with
+the empirical cdf. Similarly, a one-sided lower confidence interval is
+computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha), \; \infty]
+\;\;\;\;\;\; (43)\]</span></p>
+<p>and a one-sided upper confidence interval is computed as:</p>
+<p><span class="math display">\[[-\infty, \; \hat{G}^{-1}(1-\alpha)]
+\;\;\;\;\;\; (44)\]</span></p>
+<p>The function <code>enormCensored</code> calls the R function <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"><code>quantile</code></a>
+to compute the empirical quantiles used in Equations (42)-(44).</p>
+<p>The percentile method bootstrap confidence interval is only
+first-order accurate (Efron and Tibshirani, 1993, pp.187-188), meaning
+that the probability that the confidence interval will contain the true
+value of <span class="math inline">\(\mu\)</span> can be off by <span class="math inline">\(k/\sqrt{N}\)</span>, where <span class="math inline">\(k\)</span> is some constant. Efron and Tibshirani
+(1993, pp.184-188) proposed a bias-corrected and accelerated interval
+that is second-order accurate, meaning that the probability that the
+confidence interval will contain the true value of <span class="math inline">\(\mu\)</span> may be off by <span class="math inline">\(k/N\)</span> instead of <span class="math inline">\(k/\sqrt{N}\)</span>. The two-sided bias-corrected
+and accelerated confidence interval is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \;
+\hat{G}^{-1}(\alpha_2)] \;\;\;\;\;\; (45)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\alpha_1 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{\alpha/2}}{1 - \hat{a}(z_0 + z_{\alpha/2})}]
+\;\;\;\;\;\; (46)\]</span></p>
+<p><span class="math display">\[\alpha_2 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{1-\alpha/2}}{1 - \hat{a}(z_0 + z_{1-\alpha/2})}]
+\;\;\;\;\;\; (47)\]</span></p>
+<p><span class="math display">\[\hat{z}_0 =
+\Phi^{-1}[\hat{G}(\hat{\mu})] \;\;\;\;\;\; (48)\]</span></p>
+<p><span class="math display">\[\hat{a} = \frac{\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^3}{6[\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^2]^{3/2}} \;\;\;\;\;\;
+(49)\]</span></p>
+<p>where the quantity <span class="math inline">\(\hat{\mu}_{(i)}\)</span> denotes the estimate of
+<span class="math inline">\(\mu\)</span> using all the values in <span class="math inline">\(\underline{x}\)</span> except the <span class="math inline">\(i\)</span>’th one, and</p>
+<p><span class="math display">\[\hat{\mu}{(\cdot)} = \frac{1}{N}
+\sum_{i=1}^N \hat{\mu_{(i)}} \;\;\;\;\;\; (50)\]</span></p>
+<p>A one-sided lower confidence interval is given by:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \; \infty]
+\;\;\;\;\;\; (51)\]</span></p>
+<p>and a one-sided upper confidence interval is given by:</p>
+<p><span class="math display">\[[-\infty, \; \hat{G}^{-1}(\alpha_2)]
+\;\;\;\;\;\; (52)\]</span></p>
+<p>where <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\alpha_2\)</span> are computed as for a two-sided
+confidence interval, except <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equations (46) and (47).</p>
+<p>The constant <span class="math inline">\(\hat{z}_0\)</span>
+incorporates the bias correction, and the constant <span class="math inline">\(\hat{a}\)</span> is the acceleration constant. The
+term “acceleration” refers to the rate of change of the standard error
+of the estimate of <span class="math inline">\(\mu\)</span> with respect
+to the true value of <span class="math inline">\(\mu\)</span> (Efron and
+Tibshirani, 1993, p.186). For a normal (Gaussian) distribution, the
+standard error of the estimate of <span class="math inline">\(\mu\)</span> does not depend on the value of <span class="math inline">\(\mu\)</span>, hence the acceleration constant is
+not really necessary.</p>
+<p>When <code>ci.method=&quot;bootstrap&quot;</code>, the function
+<code>enormCensored</code> computes both the percentile method and
+bias-corrected and accelerated method bootstrap confidence
+intervals.</p>
+<p>This method of constructing confidence intervals for censored data
+was studied by Shumway et al. (1989).</p>
+<p><strong><em>Generalized Pivotal Quantity</em></strong>
+(<code>ci.method=&quot;gpq&quot;</code>)<br />
+This method was introduced by Schmee et al. (1985) and is discussed by
+Krishnamoorthy and Mathew (2009). The idea is essentially to use a
+parametric bootstrap to estimate the correct pivotal quantities <span class="math inline">\(z_1\)</span> and <span class="math inline">\(z_2\)</span> in Equation (38) above. For singly
+censored data, these quantities are computed as follows:</p>
+<ol style="list-style-type: decimal">
+<li>Generate a random sample of <span class="math inline">\(N\)</span>
+observations from a standard normal (i.e., N(0,1)) distribution and let
+<span class="math inline">\(z_{(1)}, z_{(2)}, \ldots, z_{(N)}\)</span>
+denote the ordered (sorted) observations.</li>
+<li>Set the smallest <code>c</code> observations to be censored.</li>
+<li>Compute the estimates of <span class="math inline">\(\mu\)</span>
+and <span class="math inline">\(\sigma\)</span> using the method
+specified by the <code>method</code> argument, and denote these
+estimates as <span class="math inline">\(\hat{\mu}^*, \;
+\hat{\sigma}^*\)</span>.</li>
+<li>Compute the t-like pivotal quantity <span class="math inline">\(\hat{t} =
+\hat{\mu}^*/\hat{\sigma}^*\)</span>.</li>
+<li>Repeat steps 1-4 <code>nmc</code> times to produce an empirical
+distribution of the t-like pivotal quantity.</li>
+</ol>
+<p>The function <code>enormCensored</code> calls the function <a href="../help/gpqCiNormCensored"><code>gpqCiNormSinglyCensored</code></a>
+to generate the distribution of pivotal quantities in the case of singly
+censored data. A two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\mu\)</span> is then computed as:</p>
+<p><span class="math display">\[[\hat{\mu} - \hat{t}_{1-(\alpha/2)}
+\hat{\sigma}, \; \hat{\mu} - \hat{t}_{\alpha/2} \hat{\sigma}]
+\;\;\;\;\;\; (49)\]</span></p>
+<p>where <span class="math inline">\(\hat{t}_p\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile of the
+<code>nmc</code> generated <span class="math inline">\(\hat{t}\)</span>
+values.</p>
+<p>Schmee at al. (1985) derived this method in the context of Type II
+singly censored data (for which these limits are exact within Monte
+Carlo error), but state that according to Regal (1982) this method
+produces confidence intervals that are close apporximations to the
+correct limits for Type I censored data.</p>
+<p>For multiply censored data, this method has been extended as follows.
+The algorithm stays the same, except that Step 2 becomes:</p>
+<ol start="2" style="list-style-type: decimal">
+<li>Set the <span class="math inline">\(i\)</span>’th ordered generated
+observation to be censored or not censored according to whether the
+<span class="math inline">\(i\)</span>’th observed observation in the
+original data is censored or not censored.</li>
+</ol>
+<p>The function <code>enormCensored</code> calls the function <a href="../help/gpqCiNormCensored"><code>gpqCiNormMultiplyCensored</code></a>
+to generate the distribution of pivotal quantities in the case of
+multiply censored data.</p>
+</div>
+<div id="elnormaltcensored" class="section level2">
+<h2>elnormAltCensored</h2>
+<p>Help topic: <a href="../help/elnormAltCensored"><code>elnormAltCensored</code></a>.</p>
+<p>If <code>x</code> or <code>censored</code> contain any missing
+(<code>NA</code>), undefined (<code>NaN</code>) or infinite
+(<code>Inf</code>, <code>-Inf</code>) values, they will be removed prior
+to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> be a vector of
+<span class="math inline">\(n\)</span> observations from a <a href="../help/LognormalAlt">lognormal distribution</a> with parameters
+<code>mean=</code><span class="math inline">\(\theta\)</span> and
+<code>cv=</code><span class="math inline">\(\tau\)</span>. Let <span class="math inline">\(\eta\)</span> denote the standard deviation of
+this distribution, so that <span class="math inline">\(\eta = \theta
+\tau\)</span>. Set <span class="math inline">\(\underline{y} =
+log(\underline{x})\)</span>. Then <span class="math inline">\(\underline{y}\)</span> is a vector of observations
+from a normal distribution with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. See the help file for <a href="../help/LognormalAlt">LognormalAlt</a> for the relationship
+between <span class="math inline">\(\theta, \tau, \eta, \mu\)</span>,
+and <span class="math inline">\(\sigma\)</span>.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> denote a
+vector of <span class="math inline">\(N\)</span> observations from a <a href="../help/LognormalAlt">lognormal distribution</a> with parameters
+<code>mean=</code><span class="math inline">\(\theta\)</span> and
+<code>cv=</code><span class="math inline">\(\tau\)</span>. Let <span class="math inline">\(\eta\)</span> denote the standard deviation of
+this distribution, so that <span class="math inline">\(\eta = \theta
+\tau\)</span>. Set <span class="math inline">\(\underline{y} =
+log(\underline{x})\)</span>. Then <span class="math inline">\(\underline{y}\)</span> is a vector of observations
+from a normal distribution with parameters <code>mean=</code><span class="math inline">\(\mu\)</span> and <code>sd=</code><span class="math inline">\(\sigma\)</span>. See the help file for <a href="../help/LognormalAlt">LognormalAlt</a> for the relationship
+between <span class="math inline">\(\theta, \tau, \eta, \mu\)</span>,
+and <span class="math inline">\(\sigma\)</span>.</p>
+<p>Assume <span class="math inline">\(n\)</span> (<span class="math inline">\(0 &lt; n &lt; N\)</span>) of the <span class="math inline">\(N\)</span> observations are known and <span class="math inline">\(c\)</span> (<span class="math inline">\(c=N-n\)</span>) of the observations are all
+censored below (left-censored) or all censored above (right-censored) at
+<span class="math inline">\(k\)</span> fixed censoring levels</p>
+<p><span class="math display">\[T_1, T_2, \ldots, T_k; \; k \ge 1
+\;\;\;\;\;\; (1)\]</span></p>
+<p>For the case when <span class="math inline">\(k \ge 2\)</span>, the
+data are said to be Type I <strong><em>multiply censored</em></strong>.
+For the case when <span class="math inline">\(k=1\)</span>, set <span class="math inline">\(T = T_1\)</span>. If the data are left-censored
+and all <span class="math inline">\(n\)</span> known observations are
+greater than or equal to <span class="math inline">\(T\)</span>, or if
+the data are right-censored and all <span class="math inline">\(n\)</span> known observations are less than or
+equal to <span class="math inline">\(T\)</span>, then the data are said
+to be Type I <strong><em>singly censored</em></strong> (Nelson, 1982,
+p.7), otherwise they are considered to be Type I multiply censored.</p>
+<p>Let <span class="math inline">\(c_j\)</span> denote the number of
+observations censored below or above censoring level <span class="math inline">\(T_j\)</span> for <span class="math inline">\(j =
+1, 2, \ldots, k\)</span>, so that</p>
+<p><span class="math display">\[\sum_{i=1}^k c_j = c \;\;\;\;\;\;
+(2)\]</span></p>
+<p>Let <span class="math inline">\(x_{(1)}, x_{(2)}, \ldots,
+x_{(N)}\)</span> denote the “ordered” observations, where now
+“observation” means either the actual observation (for uncensored
+observations) or the censoring level (for censored observations). For
+right-censored data, if a censored observation has the same value as an
+uncensored one, the uncensored observation should be placed first. For
+left-censored data, if a censored observation has the same value as an
+uncensored one, the censored observation should be placed first.</p>
+<p>Note that in this case the quantity <span class="math inline">\(x_{(i)}\)</span> does not necessarily represent
+the <span class="math inline">\(i\)</span>’th “largest” observation from
+the (unknown) complete sample.</p>
+<p>Finally, let <span class="math inline">\(\Omega\)</span> (omega)
+denote the set of <span class="math inline">\(n\)</span> subscripts in
+the “ordered” sample that correspond to uncensored observations.</p>
+<p><strong>ESTIMATION</strong><br />
+This section explains how each of the estimators of
+<code>mean=</code><span class="math inline">\(\theta\)</span> and
+<code>cv=</code><span class="math inline">\(\tau\)</span> are computed.
+The approach is to first compute estimates of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> (the mean and variance of the
+lognormal distribution), say <span class="math inline">\(\hat{\theta}\)</span> and <span class="math inline">\(\hat{\eta}^2\)</span>, then compute the estimate
+of the cv <span class="math inline">\(\tau\)</span> by <span class="math inline">\(\hat{\tau} = \hat{\eta}/\hat{\theta}\)</span>.</p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+The maximum likelihood estimators of <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\tau\)</span>, and <span class="math inline">\(\eta\)</span> are computed as:</p>
+<p><span class="math display">\[\hat{\theta}_{mle} = exp(\hat{\mu}_{mle}
++ \frac{\hat{\sigma}^2_{mle}}{2}) \;\;\;\;\;\; (3)\]</span></p>
+<p><span class="math display">\[\hat{\tau}_{mle} =
+[exp(\hat{\sigma}^2_{mle})  - 1]^{1/2} \;\;\;\;\;\; (4)\]</span></p>
+<p><span class="math display">\[\hat{\eta}_{mle} = \hat{\theta}_{mle} \;
+\hat{\tau}_{mle} \;\;\;\;\;\; (5)\]</span></p>
+<p>where <span class="math inline">\(\hat{\mu}_{mle}\)</span> and <span class="math inline">\(\hat{\sigma}_{mle}\)</span> denote the maximum
+likelihood estimators of <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span>. See the help for for <a href="../help/enormCensored"><code>enormCensored</code></a> for
+information on how <span class="math inline">\(\hat{\mu}_{mle}\)</span>
+and <span class="math inline">\(\hat{\sigma}_{mle}\)</span> are
+computed.</p>
+<p><em>Quasi Minimum Variance Unbiased Estimation Based on the
+MLE’s</em> (<code>method=&quot;qmvue&quot;</code>)<br />
+The maximum likelihood estimators of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> are biased. Even for complete
+(uncensored) samples these estimators are biased (see equation (12) in
+the section on <a href="distributions-and-estimation.html#elnormalt"><code>elnormAlt</code></a>).
+The bias tends to 0 as the sample size increases, but it can be
+considerable for small sample sizes. (Cohn et al., 1989, demonstrate the
+bias for complete data sets.) For the case of complete samples, the
+minimum variance unbiased estimators (mvue’s) of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\eta^2\)</span> were derived by Finney (1941) and
+are discussed in Gilbert (1987, pp.164-167) and Cohn et al. (1989).
+These estimators are computed as:</p>
+<p><span class="math display">\[\hat{\theta}_{mvue} = e^{\bar{y}}
+g_{n-1}(\frac{s^2}{2}) \;\;\;\;\;\; (6)\]</span></p>
+<p><span class="math display">\[\hat{\eta}^2_{mvue} = e^{2 \bar{y}}
+\{g_{n-1}(2s^2) - g_{n-1}[\frac{(n-2)s^2}{n-1}]\} \;\;\;\;\;\;
+(7)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i
+\;\;\;\;\;\; (8)\]</span></p>
+<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (y_i -
+\bar{y})^2 \;\;\;\;\;\; (9)\]</span></p>
+<p><span class="math display">\[g_m(z) = \sum_{i=0}^\infty \frac{m^i
+(m+2i)}{m(m+2) \cdots (m+2i)} (\frac{m}{m+1})^i (\frac{z^i}{i!})
+\;\;\;\;\;\; (10)\]</span></p>
+<p>(see the section on <a href="distributions-and-estimation.html#elnormalt"><code>elnormAlt</code></a>).</p>
+<p>For Type I censored samples, the quasi minimum variance unbiased
+estimators (qmvue’s) of <span class="math inline">\(\theta\)</span> and
+<span class="math inline">\(\eta^2\)</span> are computed using equations
+(6) and (7) and estimating <span class="math inline">\(\mu\)</span> and
+<span class="math inline">\(\sigma\)</span> with their mle’s (see <a href="../help/elnormCensored"><code>elnormCensored</code></a>).</p>
+<p>For singly censored data, this is apparently the LM method of Gilliom
+and Helsel (1986, p.137) (it is not clear from their description on page
+137 whether their LM method is the straight <code>method=&quot;mle&quot;</code>
+described above or <code>method=&quot;qmvue&quot;</code> described here). This
+method was also used by Newman et al. (1989, p.915, equations
+10-11).</p>
+<p>For multiply censored data, this is apparently the MM method of
+Helsel and Cohn (1988, p.1998). (It is not clear from their description
+on page 1998 and the description in Gilliom and Helsel, 1986, page 137
+whether Helsel and Cohn’s (1988) MM method is the straight
+<code>method=&quot;mle&quot;</code> described above or <code>method=&quot;qmvue&quot;</code>
+described here.)</p>
+<p><em>Bias-Corrected Maximum Likelihood Estimation</em>
+(<code>method=&quot;bcmle&quot;</code>)<br />
+This method was derived by El-Shaarawi (1989) and can be applied to
+complete or censored data sets. For complete data, the exact relative
+bias of the mle of the mean <span class="math inline">\(\theta\)</span>
+is given as:</p>
+<p><span class="math display">\[B_{mle} =
+\frac{E[\hat{\theta}_{mle}]}{\theta} = exp[\frac{-(n-1)\sigma^2}{2n}] (1
+- \frac{\sigma^2}{n})^{-(n-1)/2} \;\;\;\;\;\; (11)\]</span></p>
+<p>(see equation (12) in the section on <a href="distributions-and-estimation.html#elnormalt"><code>elnormAlt</code></a>).</p>
+<p>For the case of complete or censored data, El-Shaarawi (1989)
+proposed the following “bias-corrected” maximum likelihood
+estimator:</p>
+<p><span class="math display">\[\hat{\theta}_{bcmle} =
+\frac{\hat{\theta}_{mle}}{\hat{B}_{mle}} \;\;\;\;\;\; (12)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\hat{B}_{mle} =
+exp[\frac{1}{2}(\hat{V}_{11} + 2\hat{\sigma}_{mle} \hat{V}_{12} +
+\hat{\sigma}^2_{mle} \hat{V}_{22})] \;\;\;\;\;\; (13)\]</span></p>
+<p>and <span class="math inline">\(V\)</span> denotes the asymptotic
+variance-covariance of the mle’s of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>, which is based on the observed
+information matrix, formulas for which are given in Cohen (1991).
+El-Shaarawi (1989) does not propose a bias-corrected estimator of the
+variance <span class="math inline">\(\eta^2\)</span>, so the mle of
+<span class="math inline">\(\eta\)</span> is computed when
+<code>method=&quot;bcmle&quot;</code>.</p>
+<p><em>Robust Regression on Order Statistics</em>
+(<code>method=&quot;rROS&quot;</code>) or<br />
+<em>Imputation Using Quantile-Quantile Regression</em>
+(<code>method =&quot;impute.w.qq.reg&quot;</code>)<br />
+This is the robust Regression on Order Statistics (rROS) method
+discussed in USEPA (2009) and Helsel (2012). This method involves using
+quantile-quantile regression on the log-transformed observations to fit
+a regression line (and thus initially estimate the mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span> in log-space), imputing the
+log-transformed values of the <span class="math inline">\(c\)</span>
+censored observations by predicting them from the regression equation,
+transforming the log-scale imputed values back to the original scale,
+and then computing the method of moments estimates of the mean and
+standard deviation based on the observed and imputed values.</p>
+<p>The steps are:</p>
+<ol style="list-style-type: decimal">
+<li><p>Estimate <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> by computing the least-squares
+estimates in the following model:</p>
+<p><span class="math display">\[y_{(i)} = \mu + \sigma \Phi^{-1}(p_i) +
+\epsilon_i, \; i \in \Omega \;\;\;\;\;\; (14)\]</span></p>
+<p>where <span class="math inline">\(p_i\)</span> denotes the plotting
+position associated with the <span class="math inline">\(i\)</span>’th
+largest value, <span class="math inline">\(a\)</span> is a constant such
+that <span class="math inline">\(0 \le a \le 1\)</span> (the default
+value is 0.375), <span class="math inline">\(\Phi\)</span> denotes the
+cumulative distribution function (cdf) of the standard normal
+distribution and <span class="math inline">\(\Omega\)</span> denotes the
+set of <span class="math inline">\(n\)</span> subscripts associated with
+the uncensored observations in the ordered sample. The plotting
+positions are computed by calling the function <a href="../help/ppointsCensored"><code>ppointsCensored</code></a>.</p></li>
+<li><p>Compute the log-scale imputed values as:</p>
+<p><span class="math display">\[\hat{y}_{(i)} = \hat{\mu}_{qqreg} +
+\hat{\sigma}_{qqreg} \Phi^{-1}(p_i), \; i \not \in \Omega \;\;\;\;\;\;
+(15)\]</span></p></li>
+<li><p>Retransform the log-scale imputed values:</p>
+<p><span class="math display">\[\hat{x}_{(i)} = exp[\hat{y}_{(i)}], \; i
+\not \in \Omega  \;\;\;\;\;\; (16)\]</span></p></li>
+<li><p>Compute the usual method of moments estimates of the mean and
+variance.</p>
+<p><span class="math display">\[\hat{\theta} = \frac{1}{N} [\sum_{i \not
+\in \Omega} \hat{x}_{(i)} + \sum_{i \in \Omega} x_{(i)}] \;\;\;\;\;\;
+(17)\]</span></p>
+<p><span class="math display">\[\hat{\eta}^2 = \frac{1}{N-1} [\sum_{i
+\not \in \Omega} (\hat{x}_{(i)} - \hat{\theta}^2) + \sum_{i \in \Omega}
+(x_{(i)} - \hat{\theta}^2)] \;\;\;\;\;\; (18)\]</span></p>
+<p>Note that the estimate of variance is actually the usual unbiased one
+(not the method of moments one) in the case of complete data.</p></li>
+</ol>
+<p>For sinlgy censored data, this method is discussed by Hashimoto and
+Trussell (1983), Gilliom and Helsel (1986), and El-Shaarawi (1989), and
+is referred to as the LR (Log-Regression) or Log-Probability Method.</p>
+<p>For multiply censored data, this is the MR method of Helsel and Cohn
+(1988, p.1998). They used it with the probability method of Hirsch and
+Stedinger (1987) and Weibull plotting positions (i.e.,
+<code>prob.method=&quot;hirsch-stedinger&quot;</code> and
+<code>plot.pos.con=0</code>).</p>
+<p>The argument <code>plot.pos.con</code> (see the <code>...</code>
+arguments in the <a href="../help/elnormAltCensored"><code>elnormAltCensored</code> help
+page</a>) determines the value of the plotting positions computed in
+equations (14) and (15) when <code>method</code> equals
+<code>&quot;hirsch-stedinger&quot;</code> or <code>&quot;michael-schucany&quot;</code>. The
+default value is <code>plot.pos.con=0.375</code>. See the section on <a href="distribution-diagnostics.html#ppointscensored"><code>ppointsCensored</code></a>
+for more information.</p>
+<p>The arguments <code>lb.impute</code> and <code>ub.impute</code> (see
+the <code>...</code> arguments in the <a href="../help/elnormAltCensored"><code>elnormAltCensored</code> help
+page</a>) determine the lower and upper bounds for the imputed values.
+Imputed values smaller than <code>lb.impute</code> are set to this
+value. Imputed values larger than <code>ub.impute</code> are set to this
+value. The default values are <code>lb.impute=0</code> and
+<code>ub.impute=Inf</code>.</p>
+<p><em>Imputation Using Quantile-Quantile Regression Including the
+Censoring Level</em><br />
+(<code>method =&quot;impute.w.qq.reg.w.cen.level&quot;</code>)<br />
+<strong>This method is only available for sinlgy censored data</strong>.
+This method was proposed by El-Shaarawi (1989), which he denoted as the
+Modified LR Method. It is exactly the same method as imputation using
+quantile-quantile regression (<code>method=&quot;impute.w.qq.reg&quot;</code>),
+except that the quantile-quantile regression includes the censoring
+level. For left singly censored data, the modification involves adding
+the point <span class="math inline">\([\Phi^{-1}(p_c), T]\)</span> to
+the plot before fitting the least-squares line. For right singly
+censored data, the point <span class="math inline">\([\Phi^{-1}(p_{n+1}), T]\)</span> is added to the
+plot before fitting the least-squares line.</p>
+<p><em>Imputation Using Maximum Likelihood</em>
+(<code>method =&quot;impute.w.mle&quot;</code>)<br />
+<strong>This method is only available for sinlgy censored data</strong>.
+This is exactly the same method as robust Regression on Order Statistics
+(i.e., the same as using <code>method=&quot;rROS&quot;</code> or<br />
+<code>method=&quot;impute.w.qq.reg&quot;</code>), except that the maximum
+likelihood method (<code>method=&quot;mle&quot;</code>) is used to compute the
+initial estimates of the mean and standard deviation. In the context of
+lognormal data, this method is discussed by El-Shaarawi (1989), which he
+denotes as the Modified Maximum Likelihood Method.</p>
+<p><em>Setting Censored Observations to Half the Censoring Level</em>
+(<code>method=&quot;half.cen.level&quot;</code>)<br />
+This method is applicable only to left censored data that is bounded
+below by 0. This method involves simply replacing all the censored
+observations with half their detection limit, and then computing the
+usual moment estimators of the mean and variance. That is, all censored
+observations are imputed to be half the detection limit, and then
+Equations (17) and (18) are used to estimate the mean and varaince.</p>
+<p>This method is included only to allow comparison of this method to
+other methods. <strong><em>Setting left-censored observations to half
+the censoring level is not recommended</em></strong>. In particular,
+El-Shaarawi and Esterby (1992) show that these estimators are biased and
+inconsistent (i.e., the bias remains even as the sample size
+increases).</p>
+<p><strong>CONFIDENCE INTERVALS</strong><br />
+This section explains how confidence intervals for the mean <span class="math inline">\(\theta\)</span> are computed. f</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\theta\)</span> while treating the coefficient of
+variation <span class="math inline">\(\tau\)</span> as a nuisance
+parameter.</p>
+<p>For Type I left censored data, the likelihood function is given
+by:</p>
+<p><span class="math display">\[L(\theta, \tau | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [F(T_j)]^{c_j} \prod_{i \in
+\Omega} f[x_{(i)}] \;\;\;\;\;\; (19)\]</span></p>
+<p>where <span class="math inline">\(f\)</span> and <span class="math inline">\(F\)</span> denote the probability density function
+(pdf) and cumulative distribution function (cdf) of the population. That
+is,</p>
+<p><span class="math display">\[f(t) = \phi(\frac{t-\mu}{\sigma})
+\;\;\;\;\;\; (20)\]</span></p>
+<p><span class="math display">\[F(t) = \Phi(\frac{t-\mu}{\sigma})
+\;\;\;\;\;\; (21)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\mu = log(\frac{\theta}{\sqrt{\tau^2 +
+1}}) \;\;\;\;\;\; (22)\]</span></p>
+<p><span class="math display">\[\sigma = [log(\tau^2 + 1)]^{1/2}
+\;\;\;\;\;\; (23)\]</span></p>
+<p>and <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\Phi\)</span> denote the pdf and cdf of the
+standard normal distribution, respectively (Cohen, 1963; 1991, pp.6,
+50). For left singly censored data, equation (3) simplifies to:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c} [F(T)]^{c} \prod_{i = c+1}^n f[x_{(i)}] \;\;\;\;\;\;
+(24)\]</span></p>
+<p>Similarly, for Type I right censored data, the likelihood function is
+given by:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [1 - F(T_j)]^{c_j} \prod_{i
+\in \Omega} f[x_{(i)}] \;\;\;\;\;\; (25)\]</span></p>
+<p>and for right singly censored data this simplifies to:</p>
+<p><span class="math display">\[L(\mu, \sigma | \underline{x}) = {N
+\choose c} [1 - F(T)]^{c} \prod_{i = 1}^n f[x_{(i)}] \;\;\;\;\;\;
+(26)\]</span></p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimates of the mean and coefficient of variation by <span class="math inline">\((\theta^*, \tau^*)\)</span>. The likelihood ratio
+test statistic (<span class="math inline">\(G^2\)</span>) of the
+hypothesis <span class="math inline">\(H_0: \theta = \theta_0\)</span>
+(where <span class="math inline">\(\theta_0\)</span> is a fixed value)
+equals the drop in <span class="math inline">\(2 log(L)\)</span> between
+the “full” model and the reduced model with <span class="math inline">\(\theta\)</span> fixed at <span class="math inline">\(\theta_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\theta^*, \tau^*)] -
+log[L(\theta_0, \tau_0^*)]\} \;\;\;\;\;\; (27)\]</span></p>
+<p>where <span class="math inline">\(\tau_0^*\)</span> is the maximum
+likelihood estimate of <span class="math inline">\(\tau\)</span> for the
+reduced model (i.e., when <span class="math inline">\(\theta =
+\theta_0\)</span>). Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>Alternatively, we may express the test statistic in terms of the
+profile likelihood function <span class="math inline">\(L_1\)</span> for
+the mean <span class="math inline">\(\theta\)</span>, which is obtained
+from the usual likelihood function by maximizing over the parameter
+<span class="math inline">\(\tau\)</span>, i.e.,</p>
+<p><span class="math display">\[L_1(\theta) = max_{\tau} L(\theta, \tau)
+\;\;\;\;\;\; (28)\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[G^2 = 2 \{log[L_1(\theta^*)] -
+log[L_1(\theta_0)]\} \;\;\;\;\;\; (29)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\theta\)</span> consists of all values of <span class="math inline">\(\theta_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\theta_0: G^2 \le \chi^2_{1, {1-\alpha}}
+\;\;\;\;\;\; (30)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (30) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><strong><em>Direct Normal Approximations</em></strong>
+(<code>ci.method=&quot;delta&quot;</code> or
+<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+An approximate <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for <span class="math inline">\(\theta\)</span> can
+be constructed assuming the distribution of the estimator of <span class="math inline">\(\theta\)</span> is approximately normally
+distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\theta\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\theta} - t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\theta}}, \; \hat{\theta} + t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\theta}}] \;\;\;\;\;\; (31)\]</span></p>
+<p>where <span class="math inline">\(\hat{\theta}\)</span> denotes the
+estimate of <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\hat{\sigma}_{\hat{\theta}}\)</span> denotes the
+estimated asymptotic standard deviation of the estimator of <span class="math inline">\(\theta\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided confidence intervals are computed in a similar
+fashion.</p>
+<p>The argument <code>ci.sample.size</code> determines the value of
+<span class="math inline">\(m\)</span> (see the <code>...</code>
+arguments in the <a href="../help/elnormAltCensored"><code>elnormAltCensored</code> help
+page</a>). When <code>method</code> equals <code>&quot;mle&quot;</code>,
+<code>&quot;qmvue&quot;</code>, or <code>&quot;bcmle&quot;</code> and the data are singly
+censored, the default value is the expected number of uncensored
+observations, otherwise it is <span class="math inline">\(n\)</span>,
+the observed number of uncensored observations. This is simply an ad-hoc
+method of constructing confidence intervals and is not based on any
+published theoretical results.</p>
+<p>When <code>pivot.statistic=&quot;z&quot;</code>, the <span class="math inline">\(p\)</span>’th quantile from the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">standard
+normal distribution</a> is used in place of the <span class="math inline">\(p\)</span>’th quantile from Student’s
+t-distribution.</p>
+<p><em>Direct Normal Approximation Based on the Delta Method</em>
+(<code>ci.method=&quot;delta&quot;</code>)<br />
+This method is usually applied with the maximum likelihood estimators
+(<code>method=&quot;mle&quot;</code>). It should also work approximately for the
+quasi minimum variance unbiased estimators (<code>method=&quot;qmvue&quot;</code>)
+and the bias-corrected maximum likelihood estimators
+(<code>method=&quot;bcmle&quot;</code>).</p>
+<p>When <code>method=&quot;mle&quot;</code>, the variance of the mle of <span class="math inline">\(\theta\)</span> can be estimated based on the
+variance-covariance matrix of the mle’s of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> (denoted <span class="math inline">\(V\)</span>), and the delta method:</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\theta}} =
+(\frac{\partial \theta}{\partial
+\underline{\lambda}})^{&#39;}_{\hat{\underline{\lambda}}} \hat{V}
+(\frac{\partial \theta}{\partial
+\underline{\lambda}})_{\hat{\underline{\lambda}}} \;\;\;\;\;\;
+(32)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\underline{\lambda}&#39; = (\mu, \sigma)
+\;\;\;\;\;\; (33)\]</span></p>
+<p><span class="math display">\[\frac{\partial \theta}{\partial \mu} =
+exp(\mu + \frac{\sigma^2}{2}) \;\;\;\;\;\; (34)\]</span></p>
+<p><span class="math display">\[\frac{\partial \theta}{\partial \sigma}
+= \sigma exp(\mu + \frac{\sigma^2}{2}) \;\;\;\;\;\; (35)\]</span></p>
+<p>(Shumway et al., 1989). The variance-covariance matrix <span class="math inline">\(V\)</span> of the mle’s of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> is estimated based on the inverse
+of the observed Fisher Information matrix, formulas for which are given
+in Cohen (1991).</p>
+<p><em>Direct Normal Approximation Based on the Moment Estimators</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+This method is valid only for the moment estimators based on imputed
+values<br />
+(i.e., <code>method=&quot;impute.w.qq.reg&quot;</code> or
+<code>method=&quot;half.cen.level&quot;</code>). For these cases, the standard
+deviation of the estimated mean is assumed to be approximated by</p>
+<p><span class="math display">\[\hat{\sigma}_{\hat{\theta}} =
+\frac{\hat{\eta}}{\sqrt{m}} \;\;\;\;\;\; (36)\]</span></p>
+<p>where, as already noted, <span class="math inline">\(m\)</span>
+denotes the assumed sample size. This is simply an ad-hoc method of
+constructing confidence intervals and is not based on any published
+theoretical results.</p>
+<p><em>Cox’s Method</em> (<code>ci.method=&quot;cox&quot;</code>)<br />
+This method may be applied with the maximum likelihood estimators
+(<code>method=&quot;mle&quot;</code>), the quasi minimum variance unbiased
+estimators (<code>method=&quot;qmvue&quot;</code>), and the bias-corrected maximum
+likelihood estimators (<code>method=&quot;bcmle&quot;</code>).</p>
+<p>This method was proposed by El-Shaarawi (1989) and is an extension of
+the method derived by Cox and presented in Land (1972) for the case of
+complete data (see the explanation of <code>ci.method=&quot;cox&quot;</code> in
+the section on <a href="distributions-and-estimation.html#elnormalt"><code>elnormAlt</code></a>).
+The idea is to construct an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the quantity</p>
+<p><span class="math display">\[\beta = exp(\mu + \frac{\sigma^2}{2})
+\;\;\;\;\;\; (37)\]</span></p>
+<p>assuming the estimate of <span class="math inline">\(\beta\)</span></p>
+<p><span class="math display">\[\hat{\beta} = exp(\hat{\mu} +
+\frac{\hat{\sigma}^2}{2}) \;\;\;\;\;\; (38)\]</span></p>
+<p>is approximately normally distributed, and then exponentiate the
+confidence limits. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\theta\)</span> is constructed as:</p>
+<p><span class="math display">\[[ exp(\hat{\beta} - h), \;
+exp(\hat{\beta} + h) ]\;\;\;\;\;\; (39)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[h = t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\beta}} \;\;\;\;\;\; (40)\]</span></p>
+<p>and <span class="math inline">\(\hat{\sigma}_{\hat{\beta}}\)</span>
+denotes the estimated asymptotic standard deviation of the estimator of
+<span class="math inline">\(\beta\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom.</p>
+<p>El-Shaarawi (1989) shows that the standard deviation of the mle of
+<span class="math inline">\(\beta\)</span> can be estimated by:</p>
+<p><span class="math display">\[\hat{\sigma}_{\hat{\beta}} = \sqrt{
+\hat{V}_{11} + 2 \hat{\sigma} \hat{V}_{12} + \hat{\sigma}^2 \hat{V}_{22}
+} \;\;\;\;\;\; (41)\]</span></p>
+<p>where <span class="math inline">\(V\)</span> denotes the
+variance-covariance matrix of the mle’s of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> and is estimated based on the
+inverse of the Fisher Information matrix.</p>
+<p>One-sided confidence intervals are computed in a similar fashion.</p>
+<p><strong><em>Bootstrap and Bias-Corrected Bootstrap
+Approximation</em></strong> (<code>ci.method=&quot;bootstrap&quot;</code>)<br />
+The bootstrap is a nonparametric method of estimating the distribution
+(and associated distribution parameters and quantiles) of a sample
+statistic, regardless of the distribution of the population from which
+the sample was drawn. The bootstrap was introduced by Efron (1979) and a
+general reference is Efron and Tibshirani (1993).</p>
+<p>In the context of deriving an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the population mean <span class="math inline">\(\theta\)</span>, the
+bootstrap can be broken down into the following steps:</p>
+<ol style="list-style-type: decimal">
+<li>Create a bootstrap sample by taking a random sample of size <span class="math inline">\(N\)</span> from the observations in <span class="math inline">\(\underline{x}\)</span>, where sampling is done
+with replacement. Note that because sampling is done with replacement,
+the same element of <span class="math inline">\(\underline{x}\)</span>
+can appear more than once in the bootstrap sample. Thus, the bootstrap
+sample will usually not look exactly like the original sample (e.g., the
+number of censored observations in the bootstrap sample will often
+differ from the number of censored observations in the original
+sample).</li>
+<li>Estimate <span class="math inline">\(\theta\)</span> based on the
+bootstrap sample created in Step 1, using the same method that was used
+to estimate <span class="math inline">\(\theta\)</span> using the
+original observations in <span class="math inline">\(\underline{x}\)</span>. Because the bootstrap
+sample usually does not match the original sample, the estimate of <span class="math inline">\(\theta\)</span> based on the bootstrap sample will
+usually differ from the original estimate based on <span class="math inline">\(\underline{x}\)</span>.</li>
+<li>Repeat Steps 1 and 2 <span class="math inline">\(B\)</span> times,
+where <span class="math inline">\(B\)</span> is some large number. The
+number of bootstraps <span class="math inline">\(B\)</span> is
+determined by the argument <code>n.bootstraps</code> (see the arguments
+in the <a href="../help/elnormAltCensored"><code>elnormAltCensored</code> help
+page</a>). The default value of <code>n.bootstraps</code> is
+<code>1000</code>.</li>
+<li>Use the <span class="math inline">\(B\)</span> estimated values of
+<span class="math inline">\(\theta\)</span> to compute the empirical
+cumulative distribution function of this estimator of <span class="math inline">\(\theta\)</span> (see <a href="../help/ecdfPlot"><code>ecdfPlot</code></a>), and then create a
+confidence interval for <span class="math inline">\(\theta\)</span>
+based on this estimated cdf.</li>
+</ol>
+<p>The two-sided percentile interval (Efron and Tibshirani, 1993, p.170)
+is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\frac{\alpha}{2}), \;
+\hat{G}^{-1}(1-\frac{\alpha}{2})] \;\;\;\;\;\; (42)\]</span></p>
+<p>where <span class="math inline">\(\hat{G}(t)\)</span> denotes the
+empirical cdf evaluated at <span class="math inline">\(t\)</span> and
+thus <span class="math inline">\(\hat{G}^{-1}(p)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile, that is,
+the <span class="math inline">\(p\)</span>’th quantile associated with
+the empirical cdf. Similarly, a one-sided lower confidence interval is
+computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha), \; \infty]
+\;\;\;\;\;\; (43)\]</span></p>
+<p>and a one-sided upper confidence interval is computed as:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(1-\alpha)]
+\;\;\;\;\;\; (44)\]</span></p>
+<p>The function <code>elnormAltCensored</code> calls the R function <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"><code>quantile</code></a>
+to compute the empirical quantiles used in Equations (42)-(44).</p>
+<p>The percentile method bootstrap confidence interval is only
+first-order accurate (Efron and Tibshirani, 1993, pp.187-188), meaning
+that the probability that the confidence interval will contain the true
+value of <span class="math inline">\(\theta\)</span> can be off by <span class="math inline">\(k/\sqrt{N}\)</span>, where <span class="math inline">\(k\)</span>is some constant. Efron and Tibshirani
+(1993, pp.184-188) proposed a bias-corrected and accelerated interval
+that is second-order accurate, meaning that the probability that the
+confidence interval will contain the true value of <span class="math inline">\(\theta\)</span> may be off by <span class="math inline">\(k/N\)</span> instead of <span class="math inline">\(k/\sqrt{N}\)</span>. The two-sided bias-corrected
+and accelerated confidence interval is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \;
+\hat{G}^{-1}(\alpha_2)] \;\;\;\;\;\; (45)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\alpha_1 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{\alpha/2}}{1 - \hat{a}(z_0 + z_{\alpha/2})}]
+\;\;\;\;\;\; (46)\]</span></p>
+<p><span class="math display">\[\alpha_2 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{1-\alpha/2}}{1 - \hat{a}(z_0 + z_{1-\alpha/2})}]
+\;\;\;\;\;\; (47)\]</span></p>
+<p><span class="math display">\[\hat{z}_0 =
+\Phi^{-1}[\hat{G}(\hat{\theta})] \;\;\;\;\;\; (48)\]</span></p>
+<p><span class="math display">\[\hat{a} = \frac{\sum_{i=1}^N
+(\hat{\theta}_{(\cdot)} - \hat{\theta}_{(i)})^3}{6[\sum_{i=1}^N
+(\hat{\theta}_{(\cdot)} - \hat{\theta}_{(i)})^2]^{3/2}} \;\;\;\;\;\;
+(49)\]</span></p>
+<p>where the quantity <span class="math inline">\(\hat{\theta}_{(i)}\)</span> denotes the estimate
+of <span class="math inline">\(\theta\)</span> using all the values in
+<span class="math inline">\(\underline{x}\)</span> except the <span class="math inline">\(i\)</span>’th one, and</p>
+<p><span class="math display">\[\hat{\theta}{(\cdot)} = \frac{1}{N}
+\sum_{i=1}^N \hat{\theta_{(i)}} \;\;\;\;\;\; (50)\]</span></p>
+<p>A one-sided lower confidence interval is given by:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \; \infty]
+\;\;\;\;\;\; (51)\]</span></p>
+<p>and a one-sided upper confidence interval is given by:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(\alpha_2)]
+\;\;\;\;\;\; (52)\]</span></p>
+<p>where <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\alpha_2\)</span> are computed as for a two-sided
+confidence interval, except <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equations (51) and (52).</p>
+<p>The constant <span class="math inline">\(\hat{z}_0\)</span>
+incorporates the bias correction, and the constant <span class="math inline">\(\hat{a}\)</span> is the acceleration constant. The
+term “acceleration” refers to the rate of change of the standard error
+of the estimate of <span class="math inline">\(\theta\)</span> with
+respect to the true value of <span class="math inline">\(\theta\)</span>
+(Efron and Tibshirani, 1993, p.186). For a normal (Gaussian)
+distribution, the standard error of the estimate of <span class="math inline">\(\theta\)</span> does not depend on the value of
+<span class="math inline">\(\theta\)</span>, hence the acceleration
+constant is not really necessary.</p>
+<p>When <code>ci.method=&quot;bootstrap&quot;</code>, the function
+<code>elnormAltCensored</code> computes both the percentile method and
+bias-corrected and accelerated method bootstrap confidence
+intervals.</p>
+<p>This method of constructing confidence intervals for censored data
+was studied by Shumway et al. (1989).</p>
+</div>
+<div id="egammacensored" class="section level2">
+<h2>egammaCensored</h2>
+<p>Help topic: <a href="../help/egammaCensored"><code>egammaCensored</code></a>.</p>
+<p>If <code>x</code> or <code>censored</code> contain any missing
+(<code>NA</code>), undefined (<code>NaN</code>) or infinite
+(<code>Inf</code>, <code>-Inf</code>) values, they will be removed prior
+to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> denote a
+vector of <span class="math inline">\(N\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html">gamma
+distribution</a> with parameters <code>shape=</code><span class="math inline">\(\kappa\)</span> and <code>scale=</code><span class="math inline">\(\theta\)</span>. The relationship between these
+parameters and the mean <span class="math inline">\(\mu\)</span> and
+coefficient of variation <span class="math inline">\(\tau\)</span> of
+this distribution is given by:</p>
+<p><span class="math display">\[\kappa = \tau^{-2} \;\;\;\;\;\;
+(1)\]</span></p>
+<p><span class="math display">\[\theta = \mu/\kappa \;\;\;\;\;\;
+(2)\]</span></p>
+<p><span class="math display">\[\mu = \kappa \; \theta \;\;\;\;\;\;
+(3)\]</span></p>
+<p><span class="math display">\[\tau = \kappa^{-1/2} \;\;\;\;\;\;
+(4)\]</span></p>
+<p>Assume <span class="math inline">\(n\)</span> (<span class="math inline">\(0 &lt; n &lt; N\)</span>) of these observations
+are known and <span class="math inline">\(c\)</span> (<span class="math inline">\(c=N-n\)</span>) of these observations are all
+censored below (left-censored) or all censored above (right-censored) at
+<span class="math inline">\(k\)</span> fixed censoring levels</p>
+<p><span class="math display">\[T_1, T_2, \ldots, T_k; \; k \ge 1
+\;\;\;\;\;\; (5)\]</span></p>
+<p>For the case when <span class="math inline">\(k \ge 2\)</span>, the
+data are said to be Type I <strong><em>multiply censored</em></strong>.
+For the case when <span class="math inline">\(k=1\)</span>, set <span class="math inline">\(T = T_1\)</span>. If the data are left-censored
+and all <span class="math inline">\(n\)</span> known observations are
+greater than or equal to <span class="math inline">\(T\)</span>, or if
+the data are right-censored and all <span class="math inline">\(n\)</span> known observations are less than or
+equal to <span class="math inline">\(T\)</span>, then the data are said
+to be Type I <strong><em>singly censored</em></strong> (Nelson, 1982,
+p.7), otherwise they are considered to be Type I multiply censored.</p>
+<p>Let <span class="math inline">\(c_j\)</span> denote the number of
+observations censored below or above censoring level <span class="math inline">\(T_j\)</span> for <span class="math inline">\(j =
+1, 2, \ldots, k\)</span>, so that</p>
+<p><span class="math display">\[\sum_{i=1}^k c_j = c \;\;\;\;\;\;
+(6)\]</span></p>
+<p>Let <span class="math inline">\(x_{(1)}, x_{(2)}, \ldots,
+x_{(N)}\)</span> denote the “ordered” observations, where now
+“observation” means either the actual observation (for uncensored
+observations) or the censoring level (for censored observations). For
+right-censored data, if a censored observation has the same value as an
+uncensored one, the uncensored observation should be placed first. For
+left-censored data, if a censored observation has the same value as an
+uncensored one, the censored observation should be placed first.</p>
+<p>Note that in this case the quantity <span class="math inline">\(x_{(i)}\)</span> does not necessarily represent
+the <span class="math inline">\(i\)</span>’th “largest” observation from
+the (unknown) complete sample.</p>
+<p>Finally, let <span class="math inline">\(\Omega\)</span> (omega)
+denote the set of <span class="math inline">\(n\)</span> subscripts in
+the “ordered” sample that correspond to uncensored observations.</p>
+<p><strong>Estimation</strong></p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+For Type I left censored data, the likelihood function is given by:</p>
+<p><span class="math display">\[L(\kappa, \theta | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [F(T_j)]^{c_j} \prod_{i \in
+\Omega} f[x_{(i)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>where <span class="math inline">\(f\)</span> and <span class="math inline">\(F\)</span> denote the probability density function
+(pdf) and cumulative distribution function (cdf) of the population
+(Cohen, 1963; Cohen, 1991, pp.6, 50). That is,</p>
+<p><span class="math display">\[f(t) =  \frac{t^{\kappa-1}
+e^{-t/\theta}}{\theta^\kappa \Gamma(\kappa)} \;\;\;\;\;\;
+(8)\]</span></p>
+<p>(Johnson et al., 1994, p.343). For left singly censored data,
+Equation (7) simplifies to:</p>
+<p><span class="math display">\[L(\kappa, \theta | \underline{x}) = {N
+\choose c} [F(T)]^{c} \prod_{i = c+1}^n f[x_{(i)}] \;\;\;\;\;\;
+(9)\]</span></p>
+<p>Similarly, for Type I right censored data, the likelihood function is
+given by:</p>
+<p><span class="math display">\[L(\kappa, \theta | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [1 - F(T_j)]^{c_j} \prod_{i
+\in \Omega} f[x_{(i)}] \;\;\;\;\;\; (10)\]</span></p>
+<p>and for right singly censored data this simplifies to:</p>
+<p><span class="math display">\[L(\kappa, \theta | \underline{x}) = {N
+\choose c} [1 - F(T)]^{c} \prod_{i = 1}^n f[x_{(i)}] \;\;\;\;\;\;
+(11)\]</span></p>
+<p>The maximum likelihood estimators are computed by minimizing the
+negative log-likelihood function.</p>
+<p><strong>Confidence Intervals</strong><br />
+This section explains how confidence intervals for the mean <span class="math inline">\(\mu\)</span> are computed.</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\mu\)</span> while treating the coefficient of
+variation <span class="math inline">\(\tau\)</span> as a nuisance
+parameter. Equation (7) above shows the form of the likelihood function
+<span class="math inline">\(L(\mu, \tau | \underline{x})\)</span> for
+multiply left-censored data and Equation (10) shows the function for
+multiply right-censored data, where <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\tau\)</span> are defined by Equations (3) and
+(4).</p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimates of the mean and coefficient of variation by <span class="math inline">\((\mu^*, \tau^*)\)</span>. The likelihood ratio
+test statistic (<span class="math inline">\(G^2\)</span>) of the
+hypothesis <span class="math inline">\(H_0: \mu = \mu_0\)</span> (where
+<span class="math inline">\(\mu_0\)</span> is a fixed value) equals the
+drop in <span class="math inline">\(2 log(L)\)</span> between the “full”
+model and the reduced model with <span class="math inline">\(\mu\)</span> fixed at <span class="math inline">\(\mu_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\mu^*, \tau^*)] -
+log[L(\mu_0, \tau_0^*)]\} \;\;\;\;\;\; (12)\]</span></p>
+<p>where <span class="math inline">\(\tau_0^*\)</span> is the maximum
+likelihood estimate of <span class="math inline">\(\tau\)</span> for the
+reduced model (i.e., when <span class="math inline">\(\mu =
+\mu_0\)</span>). Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>Alternatively, we may express the test statistic in terms of the
+profile likelihood function <span class="math inline">\(L_1\)</span> for
+the mean <span class="math inline">\(\mu\)</span>, which is obtained
+from the usual likelihood function by maximizing over the parameter
+<span class="math inline">\(\tau\)</span>, i.e.,</p>
+<p><span class="math display">\[L_1(\mu) = max_{\tau} L(\mu, \tau)
+\;\;\;\;\;\; (13)\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[G^2 = 2 \{log[L_1(\mu^*)] -
+log[L_1(\mu_0)]\} \;\;\;\;\;\; (14)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\mu\)</span> consists of all values of <span class="math inline">\(\mu_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\mu_0: G^2 \le \chi^2_{1, {1-\alpha}}
+\;\;\;\;\;\; (15)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (15) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><em>Normal Approximation</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+This method constructs approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence intervals for
+<span class="math inline">\(\mu\)</span> based on the assumption that
+the estimator of <span class="math inline">\(\mu\)</span> is
+approximately normally distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\mu\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\mu} - t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}, \; \hat{\mu} + t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}] \;\;\;\; (16)\]</span></p>
+<p>where <span class="math inline">\(\hat{\mu}\)</span> denotes the
+estimate of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\hat{\sigma}_{\hat{\mu}}\)</span> denotes the
+estimated asymptotic standard deviation of the estimator of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided confidence intervals are computed in a similar
+fashion.</p>
+<p>The argument <code>ci.sample.size</code> determines the value of
+<span class="math inline">\(m\)</span> and by default is equal to the
+number of uncensored observations. This is simply an ad-hoc method of
+constructing confidence intervals and is not based on any published
+theoretical results.</p>
+<p>When <code>pivot.statistic=&quot;z&quot;</code>, the <span class="math inline">\(p\)</span>’th quantile from the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">standard
+normal distribution</a> is used in place of the <span class="math inline">\(p\)</span>’th quantile from Student’s
+t-distribution.</p>
+<p>The standard deviation of the mle of <span class="math inline">\(\mu\)</span> is estimated based on the inverse of
+the Fisher Information matrix.</p>
+<p><em>Bootstrap and Bias-Corrected Bootstrap Approximation</em>
+(<code>ci.method=&quot;bootstrap&quot;</code>)<br />
+The bootstrap is a nonparametric method of estimating the distribution
+(and associated distribution parameters and quantiles) of a sample
+statistic, regardless of the distribution of the population from which
+the sample was drawn. The bootstrap was introduced by Efron (1979) and a
+general reference is Efron and Tibshirani (1993).</p>
+<p>In the context of deriving an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the population mean <span class="math inline">\(\mu\)</span>, the
+bootstrap can be broken down into the following steps:</p>
+<ol style="list-style-type: decimal">
+<li>Create a bootstrap sample by taking a random sample of size <span class="math inline">\(N\)</span> from the observations in <span class="math inline">\(\underline{x}\)</span>, where sampling is done
+with replacement. Note that because sampling is done with replacement,
+the same element of <span class="math inline">\(\underline{x}\)</span>
+can appear more than once in the bootstrap sample. Thus, the bootstrap
+sample will usually not look exactly like the original sample (e.g., the
+number of censored observations in the bootstrap sample will often
+differ from the number of censored observations in the original
+sample).</li>
+<li>Estimate <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample created in Step 1, using the same method that was used
+to estimate <span class="math inline">\(\mu\)</span> using the original
+observations in <span class="math inline">\(\underline{x}\)</span>.
+Because the bootstrap sample usually does not match the original sample,
+the estimate of <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample will usually differ from the original estimate based on
+<span class="math inline">\(\underline{x}\)</span>.</li>
+<li>Repeat Steps 1 and 2 <span class="math inline">\(B\)</span> times,
+where <span class="math inline">\(B\)</span> is some large number. For
+the function <code>egammaCensored</code>, the number of bootstraps <span class="math inline">\(B\)</span> is determined by the argument
+<code>n.bootstraps</code> (see the arguments in the <a href="../help/egammaCensored"><code>egammaCensored</code> help
+page</a>). The default value of <code>n.bootstraps</code> is
+<code>1000</code>.</li>
+<li>Use the <span class="math inline">\(B\)</span> estimated values of
+<span class="math inline">\(\mu\)</span> to compute the empirical
+cumulative distribution function of this estimator of <span class="math inline">\(\mu\)</span> (see <a href="../help/ecdfPlot"><code>ecdfPlot</code></a>), and then create a
+confidence interval for <span class="math inline">\(\mu\)</span> based
+on this estimated cdf.</li>
+</ol>
+<p>The two-sided percentile interval (Efron and Tibshirani, 1993, p.170)
+is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\frac{\alpha}{2}), \;
+\hat{G}^{-1}(1-\frac{\alpha}{2})] \;\;\;\;\;\; (17)\]</span></p>
+<p>where <span class="math inline">\(\hat{G}(t)\)</span> denotes the
+empirical cdf evaluated at <span class="math inline">\(t\)</span> and
+thus <span class="math inline">\(\hat{G}^{-1}(p)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile, that is,
+the <span class="math inline">\(p\)</span>’th quantile associated with
+the empirical cdf. Similarly, a one-sided lower confidence interval is
+computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha), \; \infty]
+\;\;\;\;\;\; (18)\]</span></p>
+<p>and a one-sided upper confidence interval is computed as:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(1-\alpha)]
+\;\;\;\;\;\; (19)\]</span></p>
+<p>The function <code>egammaCensored</code> calls the R function <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"><code>quantile</code></a>
+to compute the empirical quantiles used in Equations (17)-(19).</p>
+<p>The percentile method bootstrap confidence interval is only
+first-order accurate (Efron and Tibshirani, 1993, pp.187-188), meaning
+that the probability that the confidence interval will contain the true
+value of <span class="math inline">\(\mu\)</span> can be off by <span class="math inline">\(k/\sqrt{N}\)</span>, where <span class="math inline">\(k\)</span>is some constant. Efron and Tibshirani
+(1993, pp.184-188) proposed a bias-corrected and accelerated interval
+that is second-order accurate, meaning that the probability that the
+confidence interval will contain the true value of <span class="math inline">\(\mu\)</span> may be off by <span class="math inline">\(k/N\)</span> instead of <span class="math inline">\(k/\sqrt{N}\)</span>. The two-sided bias-corrected
+and accelerated confidence interval is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \;
+\hat{G}^{-1}(\alpha_2)] \;\;\;\;\;\; (20)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\alpha_1 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{\alpha/2}}{1 - \hat{a}(z_0 + z_{\alpha/2})}]
+\;\;\;\;\;\; (21)\]</span></p>
+<p><span class="math display">\[\alpha_2 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{1-\alpha/2}}{1 - \hat{a}(z_0 + z_{1-\alpha/2})}]
+\;\;\;\;\;\; (22)\]</span></p>
+<p><span class="math display">\[\hat{z}_0 =
+\Phi^{-1}[\hat{G}(\hat{\mu})] \;\;\;\;\;\; (23)\]</span></p>
+<p><span class="math display">\[\hat{a} = \frac{\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^3}{6[\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^2]^{3/2}} \;\;\;\;\;\;
+(24)\]</span></p>
+<p>where the quantity <span class="math inline">\(\hat{\mu}_{(i)}\)</span> denotes the estimate of
+<span class="math inline">\(\mu\)</span> using all the values in <span class="math inline">\(\underline{x}\)</span> except the <span class="math inline">\(i\)</span>’th one, and</p>
+<p><span class="math display">\[\hat{\mu}{(\cdot)} = \frac{1}{N}
+\sum_{i=1}^N \hat{\mu_{(i)}} \;\;\;\;\;\; (25)\]</span></p>
+<p>A one-sided lower confidence interval is given by:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \; \infty]
+\;\;\;\;\;\; (26)\]</span></p>
+<p>and a one-sided upper confidence interval is given by:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(\alpha_2)]
+\;\;\;\;\;\; (27)\]</span></p>
+<p>where <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\alpha_2\)</span> are computed as for a two-sided
+confidence interval, except <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equations (21) and (22).</p>
+<p>The constant <span class="math inline">\(\hat{z}_0\)</span>
+incorporates the bias correction, and the constant <span class="math inline">\(\hat{a}\)</span> is the acceleration constant. The
+term “acceleration” refers to the rate of change of the standard error
+of the estimate of <span class="math inline">\(\mu\)</span> with respect
+to the true value of <span class="math inline">\(\mu\)</span> (Efron and
+Tibshirani, 1993, p.186). For a normal (Gaussian) distribution, the
+standard error of the estimate of <span class="math inline">\(\mu\)</span> does not depend on the value of <span class="math inline">\(\mu\)</span>, hence the acceleration constant is
+not really necessary.</p>
+<p>When <code>ci.method=&quot;bootstrap&quot;</code>, the function
+<code>egammaCensored</code> computes both the percentile method and
+bias-corrected and accelerated method bootstrap confidence
+intervals.</p>
+</div>
+<div id="egammaaltcensored" class="section level2">
+<h2>egammaAltCensored</h2>
+<p>Help topic: <a href="../help/egammaAltCensored"><code>egammaAltCensored</code></a>.</p>
+<p>If <code>x</code> or <code>censored</code> contain any missing
+(<code>NA</code>), undefined (<code>NaN</code>) or infinite
+(<code>Inf</code>, <code>-Inf</code>) values, they will be removed prior
+to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> denote a
+vector of <span class="math inline">\(N\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html">gamma
+distribution</a> with parameters <code>shape=</code><span class="math inline">\(\kappa\)</span> and <code>scale=</code><span class="math inline">\(\theta\)</span>. The relationship between these
+parameters and the mean <span class="math inline">\(\mu\)</span> and
+coefficient of variation <span class="math inline">\(\tau\)</span> of
+this distribution is given by:</p>
+<p><span class="math display">\[\kappa = \tau^{-2} \;\;\;\;\;\;
+(1)\]</span></p>
+<p><span class="math display">\[\theta = \mu/\kappa \;\;\;\;\;\;
+(2)\]</span></p>
+<p><span class="math display">\[\mu = \kappa \; \theta \;\;\;\;\;\;
+(3)\]</span></p>
+<p><span class="math display">\[\tau = \kappa^{-1/2} \;\;\;\;\;\;
+(4)\]</span></p>
+<p>Assume <span class="math inline">\(n\)</span> (<span class="math inline">\(0 &lt; n &lt; N\)</span>) of these observations
+are known and <span class="math inline">\(c\)</span> (<span class="math inline">\(c=N-n\)</span>) of these observations are all
+censored below (left-censored) or all censored above (right-censored) at
+<span class="math inline">\(k\)</span> fixed censoring levels</p>
+<p><span class="math display">\[T_1, T_2, \ldots, T_k; \; k \ge 1
+\;\;\;\;\;\; (5)\]</span></p>
+<p>For the case when <span class="math inline">\(k \ge 2\)</span>, the
+data are said to be Type I <strong><em>multiply censored</em></strong>.
+For the case when <span class="math inline">\(k=1\)</span>, set <span class="math inline">\(T = T_1\)</span>. If the data are left-censored
+and all <span class="math inline">\(n\)</span> known observations are
+greater than or equal to <span class="math inline">\(T\)</span>, or if
+the data are right-censored and all <span class="math inline">\(n\)</span> known observations are less than or
+equal to <span class="math inline">\(T\)</span>, then the data are said
+to be Type I <strong><em>singly censored</em></strong> (Nelson, 1982,
+p.7), otherwise they are considered to be Type I multiply censored.</p>
+<p>Let <span class="math inline">\(c_j\)</span> denote the number of
+observations censored below or above censoring level <span class="math inline">\(T_j\)</span> for <span class="math inline">\(j =
+1, 2, \ldots, k\)</span>, so that</p>
+<p><span class="math display">\[\sum_{i=1}^k c_j = c \;\;\;\;\;\;
+(6)\]</span></p>
+<p>Let <span class="math inline">\(x_{(1)}, x_{(2)}, \ldots,
+x_{(N)}\)</span> denote the “ordered” observations, where now
+“observation” means either the actual observation (for uncensored
+observations) or the censoring level (for censored observations). For
+right-censored data, if a censored observation has the same value as an
+uncensored one, the uncensored observation should be placed first. For
+left-censored data, if a censored observation has the same value as an
+uncensored one, the censored observation should be placed first.</p>
+<p>Note that in this case the quantity <span class="math inline">\(x_{(i)}\)</span> does not necessarily represent
+the <span class="math inline">\(i\)</span>’th “largest” observation from
+the (unknown) complete sample.</p>
+<p>Finally, let <span class="math inline">\(\Omega\)</span> (omega)
+denote the set of <span class="math inline">\(n\)</span> subscripts in
+the “ordered” sample that correspond to uncensored observations.</p>
+<p><strong>Estimation</strong></p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+For Type I left censored data, the likelihood function is given by:</p>
+<p><span class="math display">\[L(\mu, \tau | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [F(T_j)]^{c_j} \prod_{i \in
+\Omega} f[x_{(i)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>where <span class="math inline">\(f\)</span> and <span class="math inline">\(F\)</span> denote the probability density function
+(pdf) and cumulative distribution function (cdf) of the population
+(Cohen, 1963; Cohen, 1991, pp.6, 50). That is,</p>
+<p><span class="math display">\[f(t) =  \frac{t^{\kappa-1}
+e^{-t/\theta}}{\theta^\kappa \Gamma(\kappa)} \;\;\;\;\;\;
+(8)\]</span></p>
+<p>(Johnson et al., 1994, p.343), where <span class="math inline">\(\kappa\)</span> and <span class="math inline">\(\theta\)</span> are defined in terms of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\tau\)</span> by Equations (1) and (2) above.</p>
+<p>For left singly censored data, Equation (7) simplifies to:</p>
+<p><span class="math display">\[L(\mu, \tau | \underline{x}) = {N
+\choose c} [F(T)]^{c} \prod_{i = c+1}^n f[x_{(i)}] \;\;\;\;\;\;
+(9)\]</span></p>
+<p>Similarly, for Type I right censored data, the likelihood function is
+given by:</p>
+<p><span class="math display">\[L(\mu, \tau | \underline{x}) = {N
+\choose c_1 c_2 \ldots c_k n} \prod_{j=1}^k [1 - F(T_j)]^{c_j} \prod_{i
+\in \Omega} f[x_{(i)}] \;\;\;\;\;\; (10)\]</span></p>
+<p>and for right singly censored data this simplifies to:</p>
+<p><span class="math display">\[L(\kappa, \theta | \underline{x}) = {N
+\choose c} [1 - F(T)]^{c} \prod_{i = 1}^n f[x_{(i)}] \;\;\;\;\;\;
+(11)\]</span></p>
+<p>The maximum likelihood estimators are computed by minimizing the
+negative log-likelihood function.</p>
+<p><strong>Confidence Intervals</strong><br />
+This section explains how confidence intervals for the mean <span class="math inline">\(\mu\)</span> are computed.</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\mu\)</span> while treating the coefficient of
+variation <span class="math inline">\(\tau\)</span> as a nuisance
+parameter. Equation (7) above shows the form of the likelihood function
+<span class="math inline">\(L(\mu, \tau | \underline{x})\)</span> for
+multiply left-censored data, where <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\tau\)</span> are defined by Equations (3) and
+(4), and Equation (10) shows the function for multiply right-censored
+data.</p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimates of the mean and coefficient of variation by <span class="math inline">\((\mu^*, \tau^*)\)</span>. The likelihood ratio
+test statistic (<span class="math inline">\(G^2\)</span>) of the
+hypothesis <span class="math inline">\(H_0: \mu = \mu_0\)</span> (where
+<span class="math inline">\(\mu_0\)</span> is a fixed value) equals the
+drop in <span class="math inline">\(2 log(L)\)</span> between the “full”
+model and the reduced model with <span class="math inline">\(\mu\)</span> fixed at <span class="math inline">\(\mu_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\mu^*, \tau^*)] -
+log[L(\mu_0, \tau_0^*)]\} \;\;\;\;\;\; (12)\]</span></p>
+<p>where <span class="math inline">\(\tau_0^*\)</span> is the maximum
+likelihood estimate of <span class="math inline">\(\tau\)</span> for the
+reduced model (i.e., when <span class="math inline">\(\mu =
+\mu_0\)</span>). Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>Alternatively, we may express the test statistic in terms of the
+profile likelihood function <span class="math inline">\(L_1\)</span> for
+the mean <span class="math inline">\(\mu\)</span>, which is obtained
+from the usual likelihood function by maximizing over the parameter
+<span class="math inline">\(\tau\)</span>, i.e.,</p>
+<p><span class="math display">\[L_1(\mu) = max_{\tau} L(\mu, \tau)
+\;\;\;\;\;\; (13)\]</span></p>
+<p>Then we have</p>
+<p><span class="math display">\[G^2 = 2 \{log[L_1(\mu^*)] -
+log[L_1(\mu_0)]\} \;\;\;\;\;\; (14)\]</span></p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\mu\)</span> consists of all values of <span class="math inline">\(\mu_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\mu_0: G^2 \le \chi^2_{1, {1-\alpha}}
+\;\;\;\;\;\; (15)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (15) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><em>Normal Approximation</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+This method constructs approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence intervals for
+<span class="math inline">\(\mu\)</span> based on the assumption that
+the estimator of <span class="math inline">\(\mu\)</span> is
+approximately normally distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\mu\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\mu} - t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}, \; \hat{\mu} + t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\mu}}] \;\;\;\; (16)\]</span></p>
+<p>where <span class="math inline">\(\hat{\mu}\)</span> denotes the
+estimate of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\hat{\sigma}_{\hat{\mu}}\)</span> denotes the
+estimated asymptotic standard deviation of the estimator of <span class="math inline">\(\mu\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided confidence intervals are computed in a similar
+fashion.</p>
+<p>The argument <code>ci.sample.size</code> determines the value of
+<span class="math inline">\(m\)</span> and by default is equal to the
+number of uncensored observations. This is simply an ad-hoc method of
+constructing confidence intervals and is not based on any published
+theoretical results.</p>
+<p>When <code>pivot.statistic=&quot;z&quot;</code>, the <span class="math inline">\(p\)</span>’th quantile from the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">standard
+normal distribution</a> is used in place of the <span class="math inline">\(p\)</span>’th quantile from Student’s
+t-distribution.</p>
+<p>The standard deviation of the mle of <span class="math inline">\(\mu\)</span> is estimated based on the inverse of
+the Fisher Information matrix.</p>
+<p><em>Bootstrap and Bias-Corrected Bootstrap Approximation</em>
+(<code>ci.method=&quot;bootstrap&quot;</code>)<br />
+The bootstrap is a nonparametric method of estimating the distribution
+(and associated distribution parameters and quantiles) of a sample
+statistic, regardless of the distribution of the population from which
+the sample was drawn. The bootstrap was introduced by Efron (1979) and a
+general reference is Efron and Tibshirani (1993).</p>
+<p>In the context of deriving an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the population mean <span class="math inline">\(\mu\)</span>, the
+bootstrap can be broken down into the following steps:</p>
+<ol style="list-style-type: decimal">
+<li>Create a bootstrap sample by taking a random sample of size <span class="math inline">\(N\)</span> from the observations in <span class="math inline">\(\underline{x}\)</span>, where sampling is done
+with replacement. Note that because sampling is done with replacement,
+the same element of <span class="math inline">\(\underline{x}\)</span>
+can appear more than once in the bootstrap sample. Thus, the bootstrap
+sample will usually not look exactly like the original sample (e.g., the
+number of censored observations in the bootstrap sample will often
+differ from the number of censored observations in the original
+sample).</li>
+<li>Estimate <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample created in Step 1, using the same method that was used
+to estimate <span class="math inline">\(\mu\)</span> using the original
+observations in <span class="math inline">\(\underline{x}\)</span>.
+Because the bootstrap sample usually does not match the original sample,
+the estimate of <span class="math inline">\(\mu\)</span> based on the
+bootstrap sample will usually differ from the original estimate based on
+<span class="math inline">\(\underline{x}\)</span>.</li>
+<li>Repeat Steps 1 and 2 <span class="math inline">\(B\)</span> times,
+where <span class="math inline">\(B\)</span> is some large number. For
+the function<br />
+<code>egammaAltCensored</code>, the number of bootstraps <span class="math inline">\(B\)</span> is determined by the argument
+<code>n.bootstraps</code> (see the arguments in the <a href="../help/egammaAltCensored"><code>egammaAltCensored</code> help
+page</a>). The default value of <code>n.bootstraps</code> is
+<code>1000</code>.</li>
+<li>Use the <span class="math inline">\(B\)</span> estimated values of
+<span class="math inline">\(\mu\)</span> to compute the empirical
+cumulative distribution function of this estimator of <span class="math inline">\(\mu\)</span> (see <a href="../help/ecdfPlot"><code>ecdfPlot</code></a>), and then create a
+confidence interval for <span class="math inline">\(\mu\)</span> based
+on this estimated cdf.</li>
+</ol>
+<p>The two-sided percentile interval (Efron and Tibshirani, 1993, p.170)
+is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\frac{\alpha}{2}), \;
+\hat{G}^{-1}(1-\frac{\alpha}{2})] \;\;\;\;\;\; (17)\]</span></p>
+<p>where <span class="math inline">\(\hat{G}(t)\)</span> denotes the
+empirical cdf evaluated at <span class="math inline">\(t\)</span> and
+thus <span class="math inline">\(\hat{G}^{-1}(p)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile, that is,
+the <span class="math inline">\(p\)</span>’th quantile associated with
+the empirical cdf. Similarly, a one-sided lower confidence interval is
+computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha), \; \infty]
+\;\;\;\;\;\; (18)\]</span></p>
+<p>and a one-sided upper confidence interval is computed as:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(1-\alpha)]
+\;\;\;\;\;\; (19)\]</span></p>
+<p>The function <code>egammaAltCensored</code> calls the R function <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"><code>quantile</code></a>
+to compute the empirical quantiles used in Equations (17)-(19).</p>
+<p>The percentile method bootstrap confidence interval is only
+first-order accurate (Efron and Tibshirani, 1993, pp.187-188), meaning
+that the probability that the confidence interval will contain the true
+value of <span class="math inline">\(\mu\)</span> can be off by <span class="math inline">\(k/\sqrt{N}\)</span>, where <span class="math inline">\(k\)</span>is some constant. Efron and Tibshirani
+(1993, pp.184-188) proposed a bias-corrected and accelerated interval
+that is second-order accurate, meaning that the probability that the
+confidence interval will contain the true value of <span class="math inline">\(\mu\)</span> may be off by <span class="math inline">\(k/N\)</span> instead of <span class="math inline">\(k/\sqrt{N}\)</span>. The two-sided bias-corrected
+and accelerated confidence interval is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \;
+\hat{G}^{-1}(\alpha_2)] \;\;\;\;\;\; (20)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\alpha_1 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{\alpha/2}}{1 - \hat{a}(z_0 + z_{\alpha/2})}]
+\;\;\;\;\;\; (21)\]</span></p>
+<p><span class="math display">\[\alpha_2 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{1-\alpha/2}}{1 - \hat{a}(z_0 + z_{1-\alpha/2})}]
+\;\;\;\;\;\; (22)\]</span></p>
+<p><span class="math display">\[\hat{z}_0 =
+\Phi^{-1}[\hat{G}(\hat{\mu})] \;\;\;\;\;\; (23)\]</span></p>
+<p><span class="math display">\[\hat{a} = \frac{\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^3}{6[\sum_{i=1}^N
+(\hat{\mu}_{(\cdot)} - \hat{\mu}_{(i)})^2]^{3/2}} \;\;\;\;\;\;
+(24)\]</span></p>
+<p>where the quantity <span class="math inline">\(\hat{\mu}_{(i)}\)</span> denotes the estimate of
+<span class="math inline">\(\mu\)</span> using all the values in <span class="math inline">\(\underline{x}\)</span> except the <span class="math inline">\(i\)</span>’th one, and</p>
+<p><span class="math display">\[\hat{\mu}{(\cdot)} = \frac{1}{N}
+\sum_{i=1}^N \hat{\mu_{(i)}} \;\;\;\;\;\; (25)\]</span></p>
+<p>A one-sided lower confidence interval is given by:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \; \infty]
+\;\;\;\;\;\; (26)\]</span></p>
+<p>and a one-sided upper confidence interval is given by:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(\alpha_2)]
+\;\;\;\;\;\; (27)\]</span></p>
+<p>where <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\alpha_2\)</span> are computed as for a two-sided
+confidence interval, except <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equations (21) and (22).</p>
+<p>The constant <span class="math inline">\(\hat{z}_0\)</span>
+incorporates the bias correction, and the constant <span class="math inline">\(\hat{a}\)</span> is the acceleration constant. The
+term “acceleration” refers to the rate of change of the standard error
+of the estimate of <span class="math inline">\(\mu\)</span> with respect
+to the true value of <span class="math inline">\(\mu\)</span> (Efron and
+Tibshirani, 1993, p.186). For a normal (Gaussian) distribution, the
+standard error of the estimate of <span class="math inline">\(\mu\)</span> does not depend on the value of <span class="math inline">\(\mu\)</span>, hence the acceleration constant is
+not really necessary.</p>
+<p>When <code>ci.method=&quot;bootstrap&quot;</code>, the function
+<code>egammaAltCensored</code> computes both the percentile method and
+bias-corrected and accelerated method bootstrap confidence
+intervals.</p>
+</div>
+<div id="epoiscensored" class="section level2">
+<h2>epoisCensored</h2>
+<p>Help topic: <a href="../help/epoisCensored"><code>epoisCensored</code></a>.</p>
+<p>If <code>x</code> or <code>censored</code> contain any missing
+(<code>NA</code>), undefined (<code>NaN</code>) or infinite
+(<code>Inf</code>, <code>-Inf</code>) values, they will be removed prior
+to performing the estimation.</p>
+<p>Let <span class="math inline">\(\underline{x}\)</span> denote a
+vector of <span class="math inline">\(N\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html">Poisson
+distribution</a> with mean <code>lambda=</code><span class="math inline">\(\lambda\)</span>.</p>
+<p>Assume <span class="math inline">\(n\)</span> (<span class="math inline">\(0 &lt; n &lt; N\)</span>) of these observations
+are known and <span class="math inline">\(c\)</span> (<span class="math inline">\(c=N-n\)</span>) of these observations are all
+censored below (left-censored) or all censored above (right-censored) at
+<span class="math inline">\(k\)</span> fixed censoring levels</p>
+<p><span class="math display">\[T_1, T_2, \ldots, T_k; \; k \ge 1
+\;\;\;\;\;\; (1)\]</span></p>
+<p>For the case when <span class="math inline">\(k \ge 2\)</span>, the
+data are said to be Type I <strong><em>multiply censored</em></strong>.
+For the case when <span class="math inline">\(k=1\)</span>, set <span class="math inline">\(T = T_1\)</span>. If the data are left-censored
+and all <span class="math inline">\(n\)</span> known observations are
+greater than or equal to <span class="math inline">\(T\)</span>, or if
+the data are right-censored and all <span class="math inline">\(n\)</span> known observations are less than or
+equal to <span class="math inline">\(T\)</span>, then the data are said
+to be Type I <strong><em>singly censored</em></strong> (Nelson, 1982,
+p.7), otherwise they are considered to be Type I multiply censored.</p>
+<p>Let <span class="math inline">\(c_j\)</span> denote the number of
+observations censored below or above censoring level <span class="math inline">\(T_j\)</span> for <span class="math inline">\(j =
+1, 2, \ldots, k\)</span>, so that</p>
+<p><span class="math display">\[\sum_{i=1}^k c_j = c \;\;\;\;\;\;
+(2)\]</span></p>
+<p>Let <span class="math inline">\(x_{(1)}, x_{(2)}, \ldots,
+x_{(N)}\)</span> denote the “ordered” observations, where now
+“observation” means either the actual observation (for uncensored
+observations) or the censoring level (for censored observations). For
+right-censored data, if a censored observation has the same value as an
+uncensored one, the uncensored observation should be placed first. For
+left-censored data, if a censored observation has the same value as an
+uncensored one, the censored observation should be placed first.</p>
+<p>Note that in this case the quantity <span class="math inline">\(x_{(i)}\)</span> does not necessarily represent
+the <span class="math inline">\(i\)</span>’th “largest” observation from
+the (unknown) complete sample.</p>
+<p>Finally, let <span class="math inline">\(\Omega\)</span> (omega)
+denote the set of <span class="math inline">\(n\)</span> subscripts in
+the “ordered” sample that correspond to uncensored observations.</p>
+<p><strong>Estimation</strong></p>
+<p><em>Maximum Likelihood Estimation</em>
+(<code>method=&quot;mle&quot;</code>)<br />
+For Type I left censored data, the likelihood function is given by:</p>
+<p><span class="math display">\[L(\lambda | \underline{x}) = {N \choose
+c_1 c_2 \ldots c_k n} \prod_{j=1}^k [F(T_j)]^{c_j} \prod_{i \in \Omega}
+f[x_{(i)}] \;\;\;\;\;\; (3)\]</span></p>
+<p>where <span class="math inline">\(f\)</span> and <span class="math inline">\(F\)</span> denote the probability density function
+(pdf) and cumulative distribution function (cdf) of the population
+(Cohen, 1963; Cohen, 1991, pp.6, 50). That is,</p>
+<p><span class="math display">\[f(t) =  \frac{e^{-\lambda}
+\lambda^t}{t!}, \; x = 0, 1, 2, \ldots \;\;\;\;\;\; (4)\]</span></p>
+<p><span class="math display">\[F(t) = \sum_{i=0}^t f(i) = \sum_{i=0}^t
+\frac{e^{-\lambda} \lambda^i}{i!} \;\;\;\;\;\; (5)\]</span></p>
+<p>(Johnson et al., 1992, p.151). For left singly censored data,
+equation (3) simplifies to:</p>
+<p><span class="math display">\[L(\lambda | \underline{x}) = {N \choose
+c} [F(T)]^{c} \prod_{i = c+1}^n f[x_{(i)}] \;\;\;\;\;\; (6)\]</span></p>
+<p>Similarly, for Type I right censored data, the likelihood function is
+given by:</p>
+<p><span class="math display">\[L(\lambda | \underline{x}) = {N \choose
+c_1 c_2 \ldots c_k n} \prod_{j=1}^k [1 - F(T_j)]^{c_j} \prod_{i \in
+\Omega} f[x_{(i)}] \;\;\;\;\;\; (7)\]</span></p>
+<p>and for right singly censored data this simplifies to:</p>
+<p><span class="math display">\[L(\lambda | \underline{x}) = {N \choose
+c} [1 - F(T)]^{c} \prod_{i = 1}^n f[x_{(i)}] \;\;\;\;\;\;
+(8)\]</span></p>
+<p>The maximum likelihood estimators are computed by maximizing the
+likelihood function. For right-censored data, taking the derivative of
+the log-likelihood function with respect to <span class="math inline">\(\lambda\)</span> and setting this to 0 produces
+the following equation:</p>
+<p><span class="math display">\[\bar{x} = \lambda \{1 - \sum_{j=1}^K
+\frac{c_j}{n} [\frac{f(T_j)}{1-F(T_j)}] \} \;\;\;\;\;\; (9)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum{i \in \Omega}
+x_i \;\;\;\;\;\; (10)\]</span></p>
+<p>Note that the quantity defined in equation (10) is simply the mean of
+the uncensored observations.</p>
+<p>For left-censored data, taking the derivative of the log-likelihood
+function with respect to <span class="math inline">\(\lambda\)</span>
+and setting this to 0 produces the following equation:</p>
+<p><span class="math display">\[\bar{x} = \lambda \{1 + \sum_{j=1}^K
+\frac{c_j}{n} [\frac{f(T_j - 1)}{F(T_j - 1)}] \} \;\;\;\;\;\;
+(11)\]</span></p>
+<p>The function <code>epoisCensored</code> computes the maximum
+likelihood estimator of <span class="math inline">\(\lambda\)</span> by
+solving Equation (9) (right-censored data) or Equation (11)
+(left-censored data); it uses the sample mean of the uncensored
+observations as the initial value.</p>
+<p><em>Setting Censored Observations to Half the Censoring Level</em>
+(<code>method=&quot;half.cen.level&quot;</code>)<br />
+This method is applicable only to left censored data. This method
+involves simply replacing all the censored observations with half their
+detection limit, and then computing the mean and standard deviation with
+the usual formulas (see <a href="../help/epois"><code>epois</code></a>).</p>
+<p>This method is included only to allow comparison of this method to
+other methods. <strong><em>Setting left-censored observations to half
+the censoring level is not recommended</em></strong>.</p>
+<p><strong>Confidence Intervals</strong><br />
+This section explains how confidence intervals for the mean <span class="math inline">\(\lambda\)</span> are computed.</p>
+<p><em>Likelihood Profile</em>
+(<code>ci.method=&quot;profile.likelihood&quot;</code>)<br />
+This method was proposed by Cox (1970, p.88), and Venzon and Moolgavkar
+(1988) introduced an efficient method of computation. This method is
+also discussed by Stryhn and Christensen (2003) and Royston (2007). The
+idea behind this method is to invert the likelihood-ratio test to obtain
+a confidence interval for the mean <span class="math inline">\(\lambda\)</span>. Equation (3) above shows the
+form of the likelihood function <span class="math inline">\(L(\lambda |
+\underline{x})\)</span> for multiply left-censored data, and Equation
+(7) shows the function for multiply right-censored data.</p>
+<p>Following Stryhn and Christensen (2003), denote the maximum
+likelihood estimate of the mean by <span class="math inline">\(\lambda^*\)</span>. The likelihood ratio test
+statistic (<span class="math inline">\(G^2\)</span>) of the hypothesis
+<span class="math inline">\(H_0: \lambda = \lambda_0\)</span> (where
+<span class="math inline">\(\lambda_0\)</span> is a fixed value) equals
+the drop in <span class="math inline">\(2 log(L)\)</span> between the
+“full” model and the reduced model with <span class="math inline">\(\lambda\)</span> fixed at <span class="math inline">\(\mu_0\)</span>, i.e.,</p>
+<p><span class="math display">\[G^2 = 2 \{log[L(\lambda^*)] -
+log[L(\lambda_0)]\} \;\;\;\;\;\; (11)\]</span></p>
+<p>. Under the null hypothesis, the test statistic <span class="math inline">\(G^2\)</span> follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with 1 degree of freedom.</p>
+<p>A two-sided <span class="math inline">\((1-\alpha)100\%\)</span>
+confidence interval for the mean <span class="math inline">\(\lambda\)</span> consists of all values of <span class="math inline">\(\lambda_0\)</span> for which the test is not
+significant at level <span class="math inline">\(alpha\)</span>:</p>
+<p><span class="math display">\[\lambda_0: G^2 \le \chi^2_{1,
+{1-\alpha}} \;\;\;\;\;\; (12)\]</span></p>
+<p>where <span class="math inline">\(\chi^2_{\nu, p}\)</span> denotes
+the <span class="math inline">\(p\)</span>’th quantile of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html">chi-squared
+distribution</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided lower and one-sided upper confidence intervals are
+computed in a similar fashion, except that the quantity <span class="math inline">\(1-\alpha\)</span> in Equation (12) is replaced
+with <span class="math inline">\(1-2\alpha\)</span>.</p>
+<p><em>Normal Approximation</em>
+(<code>ci.method=&quot;normal.approx&quot;</code>)<br />
+This method constructs approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence intervals for
+<span class="math inline">\(\lambda\)</span> based on the assumption
+that the estimator of <span class="math inline">\(\lambda\)</span> is
+approximately normally distributed. That is, a two-sided <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+<span class="math inline">\(\lambda\)</span> is constructed as:</p>
+<p><span class="math display">\[[\hat{\lambda} - t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\lambda}}, \; \hat{\lambda} + t_{1-\alpha/2,
+m-1}\hat{\sigma}_{\hat{\lambda}}] \;\;\;\; (13)\]</span></p>
+<p>where <span class="math inline">\(\hat{\lambda}\)</span> denotes the
+estimate of <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(\hat{\sigma}_{\hat{\lambda}}\)</span> denotes the
+estimated asymptotic standard deviation of the estimator of <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(m\)</span> denotes the assumed sample size for the
+confidence interval, and <span class="math inline">\(t_{p,\nu}\)</span>
+denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribuiton</a> with <span class="math inline">\(\nu\)</span> degrees
+of freedom. One-sided confidence intervals are computed in a similar
+fashion.</p>
+<p>The argument <code>ci.sample.size</code> determines the value of
+<span class="math inline">\(m\)</span> and by default is equal to the
+number of uncensored observations. This is simply an ad-hoc method of
+constructing confidence intervals and is not based on any published
+theoretical results.</p>
+<p>When <code>pivot.statistic=&quot;z&quot;</code>, the <span class="math inline">\(p\)</span>’th quantile from the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">standard
+normal distribution</a> is used in place of the <span class="math inline">\(p\)</span>’th quantile from Student’s
+t-distribution.</p>
+<p>When <span class="math inline">\(\lambda\)</span> is estimated with
+the maximum likelihood estimator (<code>method=&quot;mle&quot;</code>), the
+variance of <span class="math inline">\(\hat{\lambda}\)</span> is
+estimated based on the inverse of the Fisher Information matrix. When
+<span class="math inline">\(\lambda\)</span> is estimated using the
+half-censoring-level method (<code>method=&quot;half.cen.level&quot;</code>), the
+variance of <span class="math inline">\(\hat{\lambda}\)</span> is
+estimated as:</p>
+<p><span class="math display">\[\hat{\sigma}^2_{\hat{\lambda}} =
+\frac{\hat{\lambda}}{m} \;\;\;\;\;\; (14)\]</span></p>
+<p>where <span class="math inline">\(m\)</span> denotes the assumed
+sample size (see above).</p>
+<p><em>Bootstrap and Bias-Corrected Bootstrap Approximation</em>
+(<code>ci.method=&quot;bootstrap&quot;</code>)<br />
+The bootstrap is a nonparametric method of estimating the distribution
+(and associated distribution parameters and quantiles) of a sample
+statistic, regardless of the distribution of the population from which
+the sample was drawn. The bootstrap was introduced by Efron (1979) and a
+general reference is Efron and Tibshirani (1993).</p>
+<p>In the context of deriving an approximate <span class="math inline">\((1-\alpha)100\%\)</span> confidence interval for
+the population mean <span class="math inline">\(\lambda\)</span>, the
+bootstrap can be broken down into the following steps:</p>
+<ol style="list-style-type: decimal">
+<li>Create a bootstrap sample by taking a random sample of size <span class="math inline">\(N\)</span> from the observations in <span class="math inline">\(\underline{x}\)</span>, where sampling is done
+with replacement. Note that because sampling is done with replacement,
+the same element of <span class="math inline">\(\underline{x}\)</span>
+can appear more than once in the bootstrap sample. Thus, the bootstrap
+sample will usually not look exactly like the original sample (e.g., the
+number of censored observations in the bootstrap sample will often
+differ from the number of censored observations in the original
+sample).</li>
+<li>Estimate <span class="math inline">\(\lambda\)</span> based on the
+bootstrap sample created in Step 1, using the same method that was used
+to estimate <span class="math inline">\(\lambda\)</span> using the
+original observations in <span class="math inline">\(\underline{x}\)</span>. Because the bootstrap
+sample usually does not match the original sample, the estimate of <span class="math inline">\(\lambda\)</span> based on the bootstrap sample
+will usually differ from the original estimate based on <span class="math inline">\(\underline{x}\)</span>.</li>
+<li>Repeat Steps 1 and 2 <span class="math inline">\(B\)</span> times,
+where <span class="math inline">\(B\)</span> is some large number. For
+the function <code>epoisCensored</code>, the number of bootstraps <span class="math inline">\(B\)</span> is determined by the argument
+<code>n.bootstraps</code> (see the arguments in the <a href="../help/epoisCensored"><code>epoisCensored</code> help page</a>).
+The default value of <code>n.bootstraps</code> is
+<code>1000</code>.</li>
+<li>Use the <span class="math inline">\(B\)</span> estimated values of
+<span class="math inline">\(\lambda\)</span> to compute the empirical
+cumulative distribution function of this estimator of <span class="math inline">\(\lambda\)</span> (see <a href="../help/ecdfPlot"><code>ecdfPlot</code></a>), and then create a
+confidence interval for <span class="math inline">\(\lambda\)</span>
+based on this estimated cdf.</li>
+</ol>
+<p>The two-sided percentile interval (Efron and Tibshirani, 1993, p.170)
+is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\frac{\alpha}{2}), \;
+\hat{G}^{-1}(1-\frac{\alpha}{2})] \;\;\;\;\;\; (15)\]</span></p>
+<p>where <span class="math inline">\(\hat{G}(t)\)</span> denotes the
+empirical cdf evaluated at <span class="math inline">\(t\)</span> and
+thus <span class="math inline">\(\hat{G}^{-1}(p)\)</span> denotes the
+<span class="math inline">\(p\)</span>’th empirical quantile, that is,
+the <span class="math inline">\(p\)</span>’th quantile associated with
+the empirical cdf. Similarly, a one-sided lower confidence interval is
+computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha), \; \infty]
+\;\;\;\;\;\; (16)\]</span></p>
+<p>and a one-sided upper confidence interval is computed as:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(1-\alpha)]
+\;\;\;\;\;\; (17)\]</span></p>
+<p>The function <code>epoisCensored</code> calls the R function <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"><code>quantile</code></a>
+to compute the empirical quantiles used in Equations (15)-(17).</p>
+<p>The percentile method bootstrap confidence interval is only
+first-order accurate (Efron and Tibshirani, 1993, pp.187-188), meaning
+that the probability that the confidence interval will contain the true
+value of <span class="math inline">\(\lambda\)</span> can be off by
+<span class="math inline">\(k/\sqrt{N}\)</span>, where <span class="math inline">\(k\)</span>is some constant. Efron and Tibshirani
+(1993, pp.184-188) proposed a bias-corrected and accelerated interval
+that is second-order accurate, meaning that the probability that the
+confidence interval will contain the true value of <span class="math inline">\(\lambda\)</span> may be off by <span class="math inline">\(k/N\)</span> instead of <span class="math inline">\(k/\sqrt{N}\)</span>. The two-sided bias-corrected
+and accelerated confidence interval is computed as:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \;
+\hat{G}^{-1}(\alpha_2)] \;\;\;\;\;\; (18)\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\alpha_1 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{\alpha/2}}{1 - \hat{a}(z_0 + z_{\alpha/2})}]
+\;\;\;\;\;\; (19)\]</span></p>
+<p><span class="math display">\[\alpha_2 = \Phi[\hat{z}_0 +
+\frac{\hat{z}_0 + z_{1-\alpha/2}}{1 - \hat{a}(z_0 + z_{1-\alpha/2})}]
+\;\;\;\;\;\; (20)\]</span></p>
+<p><span class="math display">\[\hat{z}_0 =
+\Phi^{-1}[\hat{G}(\hat{\lambda})] \;\;\;\;\;\; (21)\]</span></p>
+<p><span class="math display">\[\hat{a} = \frac{\sum_{i=1}^N
+(\hat{\lambda}_{(\cdot)} - \hat{\lambda}_{(i)})^3}{6[\sum_{i=1}^N
+(\hat{\lambda}_{(\cdot)} - \hat{\lambda}_{(i)})^2]^{3/2}} \;\;\;\;\;\;
+(22)\]</span></p>
+<p>where the quantity <span class="math inline">\(\hat{\lambda}_{(i)}\)</span> denotes the estimate
+of <span class="math inline">\(\lambda\)</span> using all the values in
+<span class="math inline">\(\underline{x}\)</span> except the <span class="math inline">\(i\)</span>’th one, and</p>
+<p><span class="math display">\[\hat{\lambda}{(\cdot)} = \frac{1}{N}
+\sum_{i=1}^N \hat{\lambda_{(i)}} \;\;\;\;\;\; (23)\]</span></p>
+<p>A one-sided lower confidence interval is given by:</p>
+<p><span class="math display">\[[\hat{G}^{-1}(\alpha_1), \; \infty]
+\;\;\;\;\;\; (24)\]</span></p>
+<p>and a one-sided upper confidence interval is given by:</p>
+<p><span class="math display">\[[0, \; \hat{G}^{-1}(\alpha_2)]
+\;\;\;\;\;\; (25)\]</span></p>
+<p>where <span class="math inline">\(\alpha_1\)</span> and <span class="math inline">\(\alpha_2\)</span> are computed as for a two-sided
+confidence interval, except <span class="math inline">\(\alpha/2\)</span> is replaced with <span class="math inline">\(\alpha\)</span> in Equations (19) and (20).</p>
+<p>The constant <span class="math inline">\(\hat{z}_0\)</span>
+incorporates the bias correction, and the constant <span class="math inline">\(\hat{a}\)</span> is the acceleration constant. The
+term “acceleration” refers to the rate of change of the standard error
+of the estimate of <span class="math inline">\(\lambda\)</span> with
+respect to the true value of <span class="math inline">\(\lambda\)</span> (Efron and Tibshirani, 1993,
+p.186). For a normal (Gaussian) distribution, the standard error of the
+estimate of <span class="math inline">\(\lambda\)</span> does not depend
+on the value of <span class="math inline">\(\lambda\)</span>, hence the
+acceleration constant is not really necessary.</p>
+<p>When <code>ci.method=&quot;bootstrap&quot;</code>, the function
+<code>epoisCensored</code> computes both the percentile method and
+bias-corrected and accelerated method bootstrap confidence
+intervals.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
