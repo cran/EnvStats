@@ -860,7 +860,9 @@ interval for a normal distribution.
 <a href="../help/predIntNormK"><code>predIntNormK</code></a>
 </td>
 <td>
-Compute the required value of <span class="math inline">\(K\)</span> for
+Compute the required value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+for
 </td>
 </tr>
 <tr>
@@ -1435,8 +1437,9 @@ interval for a normal distribution.
 <a href="../help/tolIntNormK"><code>tolIntNormK</code></a>
 </td>
 <td>
-Compute the required value of <span class="math inline">\(K\)</span> for
-a
+Compute the required value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+for a
 </td>
 </tr>
 <tr>
@@ -1587,47 +1590,62 @@ same length, they are replicated to be the same length as the length of
 the longest argument.</p>
 <p><strong>One-Sample Case</strong>
 (<code>sample.type=&quot;one.sample&quot;</code>)<br />
-Let <span class="math inline">\(\underline{x} = x_1, x_2, \ldots,
-x_n\)</span> denote a vector of <span class="math inline">\(n\)</span>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi>x</mi><mo accent="true">_</mo></munder><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\underline{x} = x_1, x_2, \ldots, x_n</annotation></semantics></math>
+denote a vector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
-distribution</a> with mean <span class="math inline">\(\mu\)</span> and
-standard deviation <span class="math inline">\(\sigma\)</span>, and
-consider the null hypothesis:</p>
-<p><span class="math display">\[H_0: \mu = \mu_0 \;\;\;\;\;\;
-(1)\]</span></p>
+distribution</a> with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>,
+and consider the null hypothesis:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_0: \mu = \mu_0 \;\;\;\;\;\; (1)
+</annotation></semantics></math></p>
 <p>The three possible alternative hypotheses are the upper one-sided
 alternative (<code>alternative=&quot;greater&quot;</code>):</p>
-<p><span class="math display">\[H_a: \mu &gt; \mu_0 \;\;\;\;\;\;
-(2)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>μ</mi><mo>&gt;</mo><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu &gt; \mu_0 \;\;\;\;\;\; (2)
+</annotation></semantics></math></p>
 <p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
-<p><span class="math display">\[H_a: \mu &lt; \mu_0 \;\;\;\;\;\;
-(3)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>μ</mi><mo>&lt;</mo><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu &lt; \mu_0 \;\;\;\;\;\; (3)
+</annotation></semantics></math></p>
 <p>and the two-sided alternative
 (<code>alternative=&quot;two.sided&quot;</code>)</p>
-<p><span class="math display">\[H_a: \mu \ne \mu_0 \;\;\;\;\;\;
-(4)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>μ</mi><mo>≠</mo><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu \ne \mu_0 \;\;\;\;\;\; (4)
+</annotation></semantics></math></p>
 <p>The test of the null hypothesis (1) versus any of the three
 alternatives (2)-(4) is based on the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">Student
 t-statistic</a>:</p>
-<p><span class="math display">\[t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}}
-\;\;\;\;\;\; (5)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} \;\;\;\;\;\; (5)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
-\;\;\;\;\;\; (6)\]</span></p>
-<p><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i -
-\bar{x})^2 \;\;\;\;\;\; (7)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i \;\;\;\;\;\; (6)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})^2 \;\;\;\;\;\; (7)
+</annotation></semantics></math></p>
 <p>Under the null hypothesis (1), the t-statistic in (5) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
-t-distribution</a> with <span class="math inline">\(n-1\)</span> degrees
-of freedom (Zar, 2010, Chapter 7; Johnson et al., 1995, pp.362-363).</p>
+t-distribution</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+degrees of freedom (Zar, 2010, Chapter 7; Johnson et al., 1995,
+pp.362-363).</p>
 <p>The formula for the power of the test depends on which alternative is
 being tested. The two subsections below describe exact and approximate
 formulas for the power of the one-sample t-test. Note that none of the
 equations for the power of the t-test requires knowledge of the values
-<span class="math inline">\(\delta\)</span> (Equation (12) below) or
-<span class="math inline">\(\sigma\)</span> (the population standard
-deviation), only the ratio <span class="math inline">\(\delta/\sigma\)</span>. The argument
-<code>delta.over.sigma</code> is this ratio, and it is referred to as
-the “scaled difference”.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+(Equation (12) below) or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+(the population standard deviation), only the ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\delta/\sigma</annotation></semantics></math>.
+The argument <code>delta.over.sigma</code> is this ratio, and it is
+referred to as the “scaled difference”.</p>
 <p><strong><em>Exact Power Calculations</em></strong>
 (<code>approx=FALSE</code>)<br />
 This subsection describes the exact formulas for the power of the
@@ -1635,93 +1653,145 @@ one-sample t-test.</p>
 <p><em>Upper one-sided alternative</em>
 (<code>alternative=&quot;greater&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (1) in favor
-of the upper alternative hypothesis (2) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\;
-(8)\]</span></p>
+of the upper alternative hypothesis (2) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\; (8)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\nu = n - 1 \;\;\;\;\;\;
-(9)\]</span></p>
-<p>and <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of Student’s t-distribution
-with <span class="math inline">\(\nu\)</span> degrees of freedom (Zar,
-2010; Berthouex and Brown, 2002). The power of this test, denoted by
-<span class="math inline">\(1-\beta\)</span>, where <span class="math inline">\(\beta\)</span> denotes the probability of a Type
-II error, is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \ge
-t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta]
-\;\;\;\;\;\; (10)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\nu = n - 1 \;\;\;\;\;\; (9)
+</annotation></semantics></math></p>
+<p>and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_{\nu}(p)</annotation></semantics></math>
+denotes the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of Student’s t-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom (Zar, 2010; Berthouex and Brown, 2002). The power of
+this test, denoted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+denotes the probability of a Type II error, is given by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \ge t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta] \;\;\;\;\;\; (10)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\Delta = \sqrt{n}
-(\frac{\delta}{\sigma}) \;\;\;\;\;\; (11)\]</span></p>
-<p><span class="math display">\[\delta = \mu - \mu_0 \;\;\;\;\;\
-(12)\]</span></p>
-<p>and <span class="math inline">\(t_{\nu, \Delta}\)</span> denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
-Student’s t-random variable</a> with <span class="math inline">\(\nu\)</span> degrees of freedom and non-centrality
-parameter <span class="math inline">\(\Delta\)</span>, and <span class="math inline">\(G(x, \nu, \Delta)\)</span> denotes the cumulative
-distribution function of this random variable evaluated at <span class="math inline">\(x\)</span> (Johnson et al., 1995, pp.508-510).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="prefix">(</mo><mfrac><mi>δ</mi><mi>σ</mi></mfrac><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Delta = \sqrt{n} (\frac{\delta}{\sigma}) \;\;\;\;\;\; (11)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>μ</mi><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\delta = \mu - \mu_0 \;\;\;\;\;\ (12)
+</annotation></semantics></math></p>
+<p>and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><annotation encoding="application/x-tex">t_{\nu, \Delta}</annotation></semantics></math>
+denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-random variable</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom and non-centrality parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x, \nu, \Delta)</annotation></semantics></math>
+denotes the cumulative distribution function of this random variable
+evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+(Johnson et al., 1995, pp.508-510).</p>
 <p><em>Lower one-sided alternative</em>
 (<code>alternative=&quot;less&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (1) in favor
-of the lower alternative hypothesis (3) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[t \le t_{\nu}(\alpha) \;\;\;\;\;\;
-(13)\]</span></p>
+of the lower alternative hypothesis (3) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t \le t_{\nu}(\alpha) \;\;\;\;\;\; (13)
+</annotation></semantics></math></p>
 <p>and the power of this test is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
-t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\;
-(14)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \le t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\; (14)
+</annotation></semantics></math></p>
 <p><em>Two-sided alternative</em>
 (<code>alternative=&quot;two.sided&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (1) in favor
-of the two-sided alternative hypothesis (4) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[|t| \ge t_{\nu}(1 - \alpha/2)
-\;\;\;\;\;\; (15)\]</span></p>
+of the two-sided alternative hypothesis (4) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+|t| \ge t_{\nu}(1 - \alpha/2) \;\;\;\;\;\; (15)
+</annotation></semantics></math></p>
 <p>and the power of this test is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
-t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 -
-\alpha/2)]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1
-- G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (16)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \le t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 - \alpha/2)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1 - G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (16)
+</annotation></semantics></math></p>
 <p>The power of the t-test given in Equation (16) can also be expressed
 in terms of the cumulative distribution function of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
-F-distribution</a> as follows. Let <span class="math inline">\(F_{\nu_1,
-\nu_2, \Delta}\)</span> denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
-F random variable</a> with <span class="math inline">\(\nu_1\)</span>
-and <span class="math inline">\(\nu_2\)</span> degrees of freedom and
-non-centrality parameter <span class="math inline">\(\Delta\)</span>,
-and let <span class="math inline">\(H(x, \nu_1, \nu_2, \Delta)\)</span>
+F-distribution</a> as follows. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><annotation encoding="application/x-tex">F_{\nu_1, \nu_2, \Delta}</annotation></semantics></math>
+denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F random variable</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\nu_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\nu_2</annotation></semantics></math>
+degrees of freedom and non-centrality parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(x, \nu_1, \nu_2, \Delta)</annotation></semantics></math>
 denote the cumulative distribution function of this random variable
-evaluated at <span class="math inline">\(x\)</span>. Also, let <span class="math inline">\(F_{\nu_1, \nu_2}(p)\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of the central
-F-distribution with <span class="math inline">\(\nu_1\)</span> and <span class="math inline">\(\nu_2\)</span> degrees of freedom. It can be shown
-that</p>
-<p><span class="math display">\[(t_{\nu, \Delta})^2 \cong F_{1, \nu,
-\Delta^2} \;\;\;\;\;\; (17)\]</span></p>
-<p>where <span class="math inline">\(\cong\)</span> denotes “equal in
-distribution”. Thus, it follows that</p>
-<p><span class="math display">\[[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1
-- \alpha) \;\;\;\;\;\; (18)\]</span></p>
+evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Also, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{\nu_1, \nu_2}(p)</annotation></semantics></math>
+denote the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of the central F-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\nu_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\nu_2</annotation></semantics></math>
+degrees of freedom. It can be shown that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≅</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup></mrow></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(t_{\nu, \Delta})^2 \cong F_{1, \nu, \Delta^2} \;\;\;\;\;\; (17)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≅</mo><annotation encoding="application/x-tex">\cong</annotation></semantics></math>
+denotes “equal in distribution”. Thus, it follows that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>=</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1 - \alpha) \;\;\;\;\;\; (18)
+</annotation></semantics></math></p>
 <p>so the formula for the power of the t-test given in Equation (16) can
 also be written as:</p>
-<p><span class="math display">\[1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge
-[t_{\nu}(1 - \alpha/2)]^2\}\]</span></p>
-<p><span class="math display">\[= Pr[F_{1, \nu, \Delta^2} \ge F_{1,
-\nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2]
-\;\;\;\;\;\; (19)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≥</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge [t_{\nu}(1 - \alpha/2)]^2\}
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup></mrow></msub><mo>≥</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>19</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= Pr[F_{1, \nu, \Delta^2} \ge F_{1, \nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2] \;\;\;\;\;\; (19)
+</annotation></semantics></math></p>
 <p><strong><em>Approximate Power Calculations</em></strong>
 (<code>approx=TRUE</code>)<br />
 Zar (2010, pp.115–118) presents an approximation to the power for the
 t-test given in Equations (10), (14), and (16) above. His approximation
 to the power can be derived by using the approximation</p>
-<p><span class="math display">\[\sqrt{n} (\frac{\delta}{s}) \approx
-\sqrt{n} (\frac{\delta}{\sigma}) = \Delta \;\;\;\;\;\; (20)\]</span></p>
-<p>where <span class="math inline">\(\approx\)</span> denotes
-“approximately equal to”. Zar’s approximation can be summarized in terms
-of the cumulative distribution function of the non-central
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="prefix">(</mo><mfrac><mi>δ</mi><mi>s</mi></mfrac><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="prefix">(</mo><mfrac><mi>δ</mi><mi>σ</mi></mfrac><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Δ</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\sqrt{n} (\frac{\delta}{s}) \approx \sqrt{n} (\frac{\delta}{\sigma}) = \Delta \;\;\;\;\;\; (20)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≈</mo><annotation encoding="application/x-tex">\approx</annotation></semantics></math>
+denotes “approximately equal to”. Zar’s approximation can be summarized
+in terms of the cumulative distribution function of the non-central
 t-distribution as follows:</p>
-<p><span class="math display">\[G(x, \nu, \Delta) \approx G(x - \Delta,
-\nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (21)\]</span></p>
-<p>where <span class="math inline">\(G(x, \nu)\)</span> denotes the
-cumulative distribution function of the central Student’s t-distribution
-with <span class="math inline">\(\nu\)</span> degrees of freedom
-evaluated at <span class="math inline">\(x\)</span>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>21</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+G(x, \nu, \Delta) \approx G(x - \Delta, \nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (21)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x, \nu)</annotation></semantics></math>
+denotes the cumulative distribution function of the central Student’s
+t-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
 <p>The following three subsections explicitly derive the approximation
 to the power of the t-test for each of the three alternative
 hypotheses.</p>
@@ -1729,104 +1799,143 @@ hypotheses.</p>
 (<code>alternative=&quot;greater&quot;</code>)<br />
 The power for the upper one-sided alternative (2) given in Equation (10)
 can be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \ge t_{\nu}(1 -
-\alpha)]\]</span></p>
-<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
-\ge t_{\nu}(1 - \alpha) - \sqrt{n}\frac{\delta}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \ge t_{\nu}(1 -
-\alpha) - \Delta]\]</span></p>
-<p><span class="math display">\[= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha)
-- \Delta]\]</span></p>
-<p><span class="math display">\[= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu]
-\;\;\;\;\;\; (22)\]</span></p>
-<p>where <span class="math inline">\(t_{\nu}\)</span> denotes a central
-Student’s t-random variable with <span class="math inline">\(\nu\)</span> degrees of freedom.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \ge t_{\nu}(1 - \alpha)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mi>n</mi></msqrt><mfrac><mi>δ</mi><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}} \ge t_{\nu}(1 - \alpha) - \sqrt{n}\frac{\delta}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \ge t_{\nu}(1 - \alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu] \;\;\;\;\;\; (22)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">t_{\nu}</annotation></semantics></math>
+denotes a central Student’s t-random variable with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom.</p>
 <p><em>Lower one-sided alternative</em>
 (<code>alternative=&quot;less&quot;</code>)<br />
 The power for the lower one-sided alternative (3) given in Equation (14)
 can be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \le
-t_{\nu}(\alpha)]\]</span></p>
-<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
-\le t_{\nu}(\alpha) - \sqrt{n}\frac{\delta}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha) -
-\Delta]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha) - \Delta, \nu]
-\;\;\;\;\;\; (23)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \le t_{\nu}(\alpha)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mi>n</mi></msqrt><mfrac><mi>δ</mi><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}} \le t_{\nu}(\alpha) - \sqrt{n}\frac{\delta}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \le t_{\nu}(\alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>23</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha) - \Delta, \nu] \;\;\;\;\;\; (23)
+</annotation></semantics></math></p>
 <p><em>Two-sided alternative</em>
 (<code>alternative=&quot;two.sided&quot;</code>)<br />
 The power for the two-sided alternative (4) given in Equation (16) can
 be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \le t_{\nu}(\alpha/2)]
-+ Pr[t \ge t_{\nu}(1 - \alpha/2)]\]</span></p>
-<p><span class="math display">\[= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}}
-\le t_{\nu}(\alpha/2) - \sqrt{n}\frac{\delta}{s}] + Pr[\frac{\bar{x} -
-\mu}{s/\sqrt{n}} \ge t_{\nu}(1 - \alpha) -
-\sqrt{n}\frac{\delta}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2)
-- \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1
-- G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (24)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \le t_{\nu}(\alpha/2)] + Pr[t \ge t_{\nu}(1 - \alpha/2)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mi>n</mi></msqrt><mfrac><mi>δ</mi><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mi>n</mi></msqrt><mfrac><mi>δ</mi><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}} \le t_{\nu}(\alpha/2) - \sqrt{n}\frac{\delta}{s}] + Pr[\frac{\bar{x} - \mu}{s/\sqrt{n}} \ge t_{\nu}(1 - \alpha) - \sqrt{n}\frac{\delta}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2) - \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1 - G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (24)
+</annotation></semantics></math></p>
 <p><strong>Two-Sample Case</strong>
 (<code>sample.type=&quot;two.sample&quot;</code>)<br />
-Let <span class="math inline">\(\underline{x}_1 = x_{11}, x_{12},
-\ldots, x_{1n_1}\)</span> denote a vector of <span class="math inline">\(n_1\)</span> observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
-distribution</a> with mean <span class="math inline">\(\mu_1\)</span>
-and standard deviation <span class="math inline">\(\sigma\)</span>, and
-let <span class="math inline">\(\underline{x}_2 = x_{21}, x_{22},
-\ldots, x_{2n_2}\)</span> denote a vector of <span class="math inline">\(n_2\)</span> observations from a normal
-distribution with mean <span class="math inline">\(\mu_2\)</span> and
-standard deviation <span class="math inline">\(\sigma\)</span>, and
-consider the null hypothesis:</p>
-<p><span class="math display">\[H_0: \mu_1 = \mu_2 \;\;\;\;\;\;
-(25)\]</span></p>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><munder><mi>x</mi><mo accent="true">_</mo></munder><mn>1</mn></msub><mo>=</mo><msub><mi>x</mi><mn>11</mn></msub><mo>,</mo><msub><mi>x</mi><mn>12</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mrow><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mrow></msub></mrow><annotation encoding="application/x-tex">\underline{x}_1 = x_{11}, x_{12}, \ldots, x_{1n_1}</annotation></semantics></math>
+denote a vector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
+observations from a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html">normal
+distribution</a> with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mu_1</annotation></semantics></math>
+and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><munder><mi>x</mi><mo accent="true">_</mo></munder><mn>2</mn></msub><mo>=</mo><msub><mi>x</mi><mn>21</mn></msub><mo>,</mo><msub><mi>x</mi><mn>22</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mrow><mn>2</mn><msub><mi>n</mi><mn>2</mn></msub></mrow></msub></mrow><annotation encoding="application/x-tex">\underline{x}_2 = x_{21}, x_{22}, \ldots, x_{2n_2}</annotation></semantics></math>
+denote a vector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>
+observations from a normal distribution with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\mu_2</annotation></semantics></math>
+and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>,
+and consider the null hypothesis:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_0: \mu_1 = \mu_2 \;\;\;\;\;\; (25)
+</annotation></semantics></math></p>
 <p>The three possible alternative hypotheses are the upper one-sided
 alternative (<code>alternative=&quot;greater&quot;</code>):</p>
-<p><span class="math display">\[H_a: \mu_1 &gt; \mu_2 \;\;\;\;\;\;
-(26)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>μ</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu_1 &gt; \mu_2 \;\;\;\;\;\; (26)
+</annotation></semantics></math></p>
 <p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
-<p><span class="math display">\[H_a: \mu_1 &lt; \mu_2 \;\;\;\;\;\;
-(27)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>μ</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu_1 &lt; \mu_2 \;\;\;\;\;\; (27)
+</annotation></semantics></math></p>
 <p>and the two-sided alternative
 (<code>alternative=&quot;two.sided&quot;</code>)</p>
-<p><span class="math display">\[H_a: \mu_1 \ne \mu_2 \;\;\;\;\;\;
-(28)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>≠</mo><msub><mi>μ</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>28</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \mu_1 \ne \mu_2 \;\;\;\;\;\; (28)
+</annotation></semantics></math></p>
 <p>The test of the null hypothesis (25) versus any of the three
 alternatives (26)-(28) is based on the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html">Student
 t-statistic</a>:</p>
-<p><span class="math display">\[t = \frac{\bar{x}_1 -
-\bar{x}_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \;\;\;\;\;\;
-(29)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub></mrow><mrow><msub><mi>s</mi><mi>p</mi></msub><msqrt><mrow><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \;\;\;\;\;\; (29)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\bar{x}_1 = \frac{1}{n_1}
-\sum_{i=1}^{n_1} x_{1i} \;\;\;\;\;\; (30)\]</span></p>
-<p><span class="math display">\[\bar{x}_2 = \frac{1}{n_2}
-\sum_{i=1}^{n_2} x_{2i} \;\;\;\;\;\; (31)\]</span></p>
-<p><span class="math display">\[s_p^2 = \frac{(n_1 - 1) s_1^2 + (n_2 -
-1) s_2^2}{n_1 + n_2 - 2} \;\;\;\;\;\; (32)\]</span></p>
-<p><span class="math display">\[s_1^2 = \frac{1}{n_1 - 1}
-\sum_{i=1}^{n_1} (x_{1i} - \bar{x}_1)^2 \;\;\;\;\;\; (33)\]</span></p>
-<p><span class="math display">\[s_2^2 = \frac{1}{n_2 - 1}
-\sum_{i=1}^{n_2} (x_{2i} - \bar{x}_2)^2 \;\;\;\;\;\; (34)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mn>1</mn></msub></munderover><msub><mi>x</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{x}_1 = \frac{1}{n_1} \sum_{i=1}^{n_1} x_{1i} \;\;\;\;\;\; (30)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mn>2</mn></msub></munderover><msub><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{x}_2 = \frac{1}{n_2} \sum_{i=1}^{n_2} x_{2i} \;\;\;\;\;\; (31)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+s_p^2 = \frac{(n_1 - 1) s_1^2 + (n_2 - 1) s_2^2}{n_1 + n_2 - 2} \;\;\;\;\;\; (32)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mn>1</mn></msub></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+s_1^2 = \frac{1}{n_1 - 1} \sum_{i=1}^{n_1} (x_{1i} - \bar{x}_1)^2 \;\;\;\;\;\; (33)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mn>2</mn></msub></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+s_2^2 = \frac{1}{n_2 - 1} \sum_{i=1}^{n_2} (x_{2i} - \bar{x}_2)^2 \;\;\;\;\;\; (34)
+</annotation></semantics></math></p>
 <p>Under the null hypothesis (25), the t-statistic in (29) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
-t-distribution</a> with <span class="math inline">\(n_1 + n_2 -
-2\)</span> degrees of freedom (Zar, 2010, Chapter 8; Johnson et al.,
-1995, pp.508–510, Helsel and Hirsch, 1992, pp.124–128).</p>
+t-distribution</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n_1 + n_2 - 2</annotation></semantics></math>
+degrees of freedom (Zar, 2010, Chapter 8; Johnson et al., 1995,
+pp.508–510, Helsel and Hirsch, 1992, pp.124–128).</p>
 <p>The formulas for the power of the two-sample t-test are precisely the
 same as those for the one-sample case, with the following
 modifications:</p>
-<p><span class="math display">\[\nu = n_1 + n_2 - 2 \;\;\;\;\;\;
-(35)\]</span></p>
-<p><span class="math display">\[\Delta = \sqrt{\frac{n_1 n_2}{n_1 +
-n_2}} (\frac{\delta}{\sigma}) \;\;\;\;\;\; (36)\]</span></p>
-<p><span class="math display">\[\delta = \mu_1 - \mu_2 \;\;\;\;\;\;
-(37)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\nu = n_1 + n_2 - 2 \;\;\;\;\;\; (35)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msqrt><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></msqrt><mo stretchy="false" form="prefix">(</mo><mfrac><mi>δ</mi><mi>σ</mi></mfrac><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>36</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Delta = \sqrt{\frac{n_1 n_2}{n_1 + n_2}} (\frac{\delta}{\sigma}) \;\;\;\;\;\; (36)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>37</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\delta = \mu_1 - \mu_2 \;\;\;\;\;\; (37)
+</annotation></semantics></math></p>
 <p>Note that none of the equations for the power of the t-test requires
-knowledge of the values <span class="math inline">\(\delta\)</span> or
-<span class="math inline">\(\sigma\)</span> (the population standard
-deviation for both populations), only the ratio <span class="math inline">\(\delta/\sigma\)</span>. The argument
-<code>delta.over.sigma</code> is this ratio, and it is referred to as
-the “scaled difference”.</p>
+knowledge of the values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+(the population standard deviation for both populations), only the ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\delta/\sigma</annotation></semantics></math>.
+The argument <code>delta.over.sigma</code> is this ratio, and it is
+referred to as the “scaled difference”.</p>
 </div>
 <div id="lineartrendtestpower" class="section level2">
 <h2>linearTrendTestPower</h2>
@@ -1838,110 +1947,153 @@ are not all the same length, they are replicated to be the same length
 as the length of the longest argument.</p>
 <p><strong>Basic Model</strong><br />
 Consider the simple linear regression model</p>
-<p><span class="math display">\[Y = \beta_0 + \beta_1 X + \epsilon
-\;\;\;\;\;\; (1)\]</span></p>
-<p>where <span class="math inline">\(X\)</span> denotes the predictor
-variable (observed without error), <span class="math inline">\(\beta_0\)</span> denotes the intercept, <span class="math inline">\(\beta_1\)</span> denotes the slope, and the error
-term <span class="math inline">\(\epsilon\)</span> is assumed to be a
-random variable from a normal distribution with mean 0 and standard
-deviation <span class="math inline">\(\sigma\)</span>. Let</p>
-<p><span class="math display">\[(\underline{x}, \underline{y}) = (x_1,
-y_1), (x_2, y_2), \ldots, (x_n, y_n) \;\;\;\;\;\; (2)\]</span></p>
-<p>denote <span class="math inline">\(n\)</span> independent observed
-<span class="math inline">\((X,Y)\)</span> pairs from the model (1).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>X</mi><mo>+</mo><mi>ϵ</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+Y = \beta_0 + \beta_1 X + \epsilon \;\;\;\;\;\; (1)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+denotes the predictor variable (observed without error),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math>
+denotes the intercept,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\beta_1</annotation></semantics></math>
+denotes the slope, and the error term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+is assumed to be a random variable from a normal distribution with mean
+0 and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.
+Let</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><munder><mi>x</mi><mo accent="true">_</mo></munder><mo>,</mo><munder><mi>y</mi><mo accent="true">_</mo></munder><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(\underline{x}, \underline{y}) = (x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n) \;\;\;\;\;\; (2)
+</annotation></semantics></math></p>
+<p>denote
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+independent observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X,Y)</annotation></semantics></math>
+pairs from the model (1).</p>
 <p>Often in environmental data analysis, we are interested in
 determining whether there is a trend in some indicator variable over
-time. In this case, the predictor variable <span class="math inline">\(X\)</span> is time (e.g., day, month, quarter,
-year, etc.), and the <span class="math inline">\(n\)</span> values of
-the response variable <span class="math inline">\(Y\)</span> represent
-measurements taken over time. The slope then represents the change in
-the average of the response variable per one unit of time.</p>
+time. In this case, the predictor variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is time (e.g., day, month, quarter, year, etc.), and the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+values of the response variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+represent measurements taken over time. The slope then represents the
+change in the average of the response variable per one unit of time.</p>
 <p>When the argument <code>x</code> is a numeric vector, it represents
-the <span class="math inline">\(n\)</span> values of the predictor
-variable. When the argument <code>x</code> is a list, each component of
-<code>x</code> is a numeric vector that represents a set values of the
-predictor variable (and the number of elements may vary by component).
-By default, the argument <code>x</code> is a list for which the i’th
-component is simply the integers from 1 to the value of the i’th element
-of the argument <code>n</code>, representing, for example, Day 1, Day2,
-…, Day <code>n[i]</code>.</p>
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+values of the predictor variable. When the argument <code>x</code> is a
+list, each component of <code>x</code> is a numeric vector that
+represents a set values of the predictor variable (and the number of
+elements may vary by component). By default, the argument <code>x</code>
+is a list for which the i’th component is simply the integers from 1 to
+the value of the i’th element of the argument <code>n</code>,
+representing, for example, Day 1, Day2, …, Day <code>n[i]</code>.</p>
 <p>In the discussion that follows, be sure not to confuse the intercept
-and slope coefficients <span class="math inline">\(\beta_0\)</span> and
-<span class="math inline">\(\beta_1\)</span> with the Type II error of
-the hypothesis test, which is denoted by <span class="math inline">\(\beta\)</span>.</p>
+and slope coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\beta_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\beta_1</annotation></semantics></math>
+with the Type II error of the hypothesis test, which is denoted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>.</p>
 <p><strong>Estimation of Coefficients and Confidence Interval for
 Slope</strong><br />
 The standard least-squares estimators of the slope and intercept are
 given by:</p>
-<p><span class="math display">\[\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}
-\;\;\;\;\;\; (3)\]</span></p>
-<p><span class="math display">\[\hat{\beta}_0 = \bar{y} - \hat{\beta}_1
-\bar{x} \;\;\;\;\;\; (4)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} \;\;\;\;\;\; (3)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x} \;\;\;\;\;\; (4)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[S_{xy} = \sum_{i=1}^n (x_i -
-\bar{x})(y_i - \bar{y}) \;\;\;\;\;\; (5)\]</span></p>
-<p><span class="math display">\[S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2
-\;\;\;\;\;\; (6)\]</span></p>
-<p><span class="math display">\[\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
-\;\;\;\;\;\; (7)\]</span></p>
-<p><span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i
-\;\;\;\;\;\; (8)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+S_{xy} = \sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y}) \;\;\;\;\;\; (5)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2 \;\;\;\;\;\; (6)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{x} = \frac{1}{n} \sum_{i=1}^n x_i \;\;\;\;\;\; (7)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>y</mi><mi>i</mi></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i \;\;\;\;\;\; (8)
+</annotation></semantics></math></p>
 <p>(Draper and Smith, 1998, p.25; Zar, 2010, p.332-334; Berthoux and
 Brown, 2002, p.297; Helsel and Hirsch, p.226). The estimator of slope in
 Equation (3) has a normal distribution with mean equal to the true
 slope, and variance given by:</p>
-<p><span class="math display">\[Var(\hat{\beta}_1) =
-\sigma_{\hat{\beta}_1}^2 = \frac{\sigma^2}{S_{xx}} \;\;\;\;\;\;
-(9)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>σ</mi><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mn>2</mn></msubsup><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+Var(\hat{\beta}_1) = \sigma_{\hat{\beta}_1}^2 = \frac{\sigma^2}{S_{xx}} \;\;\;\;\;\; (9)
+</annotation></semantics></math></p>
 <p>(Draper and Smith, 1998, p.35; Zar, 2010, p.341; Berthoux and Brown,
-2002, p.299; Helsel and Hirsch, 1992, p.227). Thus, a <span class="math inline">\((1-\alpha)100\%\)</span> two-sided confidence
-interval for the slope is given by:</p>
-<p><span class="math display">\[[ \hat{\beta}_1 - t_{n-2}(1-\alpha/2)
-\hat{\sigma}_{\hat{\beta}_1}, \;\; \hat{\beta}_1 + t_{n-2}(1-\alpha/2)
-\hat{\sigma}_{\hat{\beta}_1} ] \;\;\;\;\;\; (10)\]</span></p>
+2002, p.299; Helsel and Hirsch, 1992, p.227). Thus, a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mn>100</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(1-\alpha)100\%</annotation></semantics></math>
+two-sided confidence interval for the slope is given by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>σ</mi><mo accent="true">̂</mo></mover><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub></msub><mo>,</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>σ</mi><mo accent="true">̂</mo></mover><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub></msub><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+[ \hat{\beta}_1 - t_{n-2}(1-\alpha/2) \hat{\sigma}_{\hat{\beta}_1}, \;\; \hat{\beta}_1 + t_{n-2}(1-\alpha/2) \hat{\sigma}_{\hat{\beta}_1} ] \;\;\;\;\;\; (10)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\hat{\sigma}_{\hat{\beta}_1} =
-\frac{\hat{\sigma}}{\sqrt{S_{xx}}} \;\;\;\;\;\; (11)\]</span></p>
-<p><span class="math display">\[\hat{\sigma}^2 = s^2 = \frac{1}{n-2}
-\sum_{i=1}^n (y_i - \hat{y}_i)^2 \;\;\;\;\;\; (12)\]</span></p>
-<p><span class="math display">\[\hat{y}_i = \hat{\beta}_0 +
-\hat{\beta}_1 x_i \;\;\;\;\;\; (13)\]</span></p>
-<p>and <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
-t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
-of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.343; Berthoux and
-Brown, 2002, p.300; Helsel and Hirsch, 1992, p.240).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>σ</mi><mo accent="true">̂</mo></mover><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub></msub><mo>=</mo><mfrac><mover><mi>σ</mi><mo accent="true">̂</mo></mover><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat{\sigma}_{\hat{\beta}_1} = \frac{\hat{\sigma}}{\sqrt{S_{xx}}} \;\;\;\;\;\; (11)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat{\sigma}^2 = s^2 = \frac{1}{n-2} \sum_{i=1}^n (y_i - \hat{y}_i)^2 \;\;\;\;\;\; (12)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>+</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><msub><mi>x</mi><mi>i</mi></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i \;\;\;\;\;\; (13)
+</annotation></semantics></math></p>
+<p>and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_{\nu}(p)</annotation></semantics></math>
+denotes the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.343;
+Berthoux and Brown, 2002, p.300; Helsel and Hirsch, 1992, p.240).</p>
 <p><strong>Testing for a Non-Zero Slope</strong><br />
 Consider the null hypothesis of a zero slope coefficient:</p>
-<p><span class="math display">\[H_0: \beta_1 = 0 \;\;\;\;\;\;
-(14)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_0: \beta_1 = 0 \;\;\;\;\;\; (14)
+</annotation></semantics></math></p>
 <p>The three possible alternative hypotheses are the upper one-sided
 alternative (<code>alternative=&quot;greater&quot;</code>):</p>
-<p><span class="math display">\[H_a: \beta_1 &gt; 0 \;\;\;\;\;\;
-(15)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>&gt;</mo><mn>0</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \beta_1 &gt; 0 \;\;\;\;\;\; (15)
+</annotation></semantics></math></p>
 <p>the lower one-sided alternative (<code>alternative=&quot;less&quot;</code>)</p>
-<p><span class="math display">\[H_a: \beta_1 &lt; 0 \;\;\;\;\;\;
-(16)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>&lt;</mo><mn>0</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \beta_1 &lt; 0 \;\;\;\;\;\; (16)
+</annotation></semantics></math></p>
 <p>and the two-sided alternative
 (<code>alternative=&quot;two.sided&quot;</code>)</p>
-<p><span class="math display">\[H_a: \beta_1 \ne 0 \;\;\;\;\;\;
-(17)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>≠</mo><mn>0</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+H_a: \beta_1 \ne 0 \;\;\;\;\;\; (17)
+</annotation></semantics></math></p>
 <p>The test of the null hypothesis (14) versus any of the three
 alternatives (15)-(17) is based on the Student t-statistic:</p>
-<p><span class="math display">\[t =
-\frac{\hat{\beta}_1}{\hat{\sigma}_{\hat{\beta}_1}}
-=  \frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \;\;\;\;\;\; (18)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><msub><mover><mi>σ</mi><mo accent="true">̂</mo></mover><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub></msub></mfrac><mo>=</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mrow><mi>s</mi><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t = \frac{\hat{\beta}_1}{\hat{\sigma}_{\hat{\beta}_1}} =  \frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \;\;\;\;\;\; (18)
+</annotation></semantics></math></p>
 <p>Under the null hypothesis (14), the t-statistic in (18) follows a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
-t-distribution</a> with <span class="math inline">\(n-2\)</span> degrees
-of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.341; Helsel and
-Hirsch, 1992, pp.238-239).</p>
+t-distribution</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math>
+degrees of freedom (Draper and Smith, 1998, p.36; Zar, 2010, p.341;
+Helsel and Hirsch, 1992, pp.238-239).</p>
 <p>The formula for the power of the test of a zero slope depends on
 which alternative is being tested. The two subsections below describe
 exact and approximate formulas for the power of the test. Note that none
 of the equations for the power of the t-test requires knowledge of the
-values <span class="math inline">\(\beta_1\)</span> or <span class="math inline">\(\sigma\)</span> (the population standard deviation
-of the error terms), only the ratio <span class="math inline">\(\beta_1/\sigma\)</span>. The argument
-<code>slope.over.sigma</code> is this ratio, and it is referred to as
-the “scaled slope”.</p>
+values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\beta_1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+(the population standard deviation of the error terms), only the ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\beta_1/\sigma</annotation></semantics></math>.
+The argument <code>slope.over.sigma</code> is this ratio, and it is
+referred to as the “scaled slope”.</p>
 <p><strong><em>Exact Power Calculations</em></strong>
 (<code>approx=FALSE</code>)<br />
 This subsection describes the exact formulas for the power of the t-test
@@ -1949,98 +2101,152 @@ for a zero slope.</p>
 <p><em>Upper one-sided alternative</em>
 (<code>alternative=&quot;greater&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (1) in favor
-of the upper alternative hypothesis (2) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\;
-(19)\]</span></p>
+of the upper alternative hypothesis (2) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>19</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t \ge t_{\nu}(1 - \alpha) \;\;\;\;\;\; (19)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\nu = n - 2 \;\;\;\;\;\;
-(20)\]</span></p>
-<p>and, as noted previously, <span class="math inline">\(t_{\nu}(p)\)</span> denotes the <span class="math inline">\(p\)</span>’th quantile of Student’s t-distribution
-with <span class="math inline">\(\nu\)</span> degrees of freedom. The
-power of this test, denoted by <span class="math inline">\(1-\beta\)</span>, where <span class="math inline">\(\beta\)</span> denotes the probability of a Type
-II error, is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \ge
-t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta]
-\;\;\;\;\;\; (21)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\nu = n - 2 \;\;\;\;\;\; (20)
+</annotation></semantics></math></p>
+<p>and, as noted previously,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_{\nu}(p)</annotation></semantics></math>
+denotes the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of Student’s t-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom. The power of this test, denoted by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">1-\beta</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+denotes the probability of a Type II error, is given by:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>21</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \ge t_{\nu}(1 - \alpha)] = 1 - G[t_{\nu}(1 - \alpha), \nu, \Delta] \;\;\;\;\;\; (21)
+</annotation></semantics></math></p>
 <p>where</p>
-<p><span class="math display">\[\Delta = \sqrt{S_{xx}}
-\frac{\beta_1}{\sigma} \;\;\;\;\;\; (22)\]</span></p>
-<p>and <span class="math inline">\(t_{\nu, \Delta}\)</span> denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
-Student’s t-random variable</a> with <span class="math inline">\(\nu\)</span> degrees of freedom and non-centrality
-parameter <span class="math inline">\(\Delta\)</span>, and <span class="math inline">\(G(x, \nu, \Delta)\)</span> denotes the cumulative
-distribution function of this random variable evaluated at <span class="math inline">\(x\)</span> (Johnson et al., 1995, pp.508-510).
-Note that when the predictor variable <span class="math inline">\(X\)</span> represents equally-spaced measures of
-time (e.g., days, months, quarters, etc.) and</p>
-<p><span class="math display">\[x_i = i, \;\; i = 1, 2, \ldots, n
-\;\;\;\;\;\; (23)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>σ</mi></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Delta = \sqrt{S_{xx}} \frac{\beta_1}{\sigma} \;\;\;\;\;\; (22)
+</annotation></semantics></math></p>
+<p>and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><annotation encoding="application/x-tex">t_{\nu, \Delta}</annotation></semantics></math>
+denotes a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">non-central
+Student’s t-random variable</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom and non-centrality parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x, \nu, \Delta)</annotation></semantics></math>
+denotes the cumulative distribution function of this random variable
+evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+(Johnson et al., 1995, pp.508-510). Note that when the predictor
+variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+represents equally-spaced measures of time (e.g., days, months,
+quarters, etc.) and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>i</mi><mo>,</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>23</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+x_i = i, \;\; i = 1, 2, \ldots, n \;\;\;\;\;\; (23)
+</annotation></semantics></math></p>
 <p>then the non-centrality parameter in Equation (22) becomes:</p>
-<p><span class="math display">\[\Delta = \sqrt{\frac{(n-1)n(n+1)}{12}}
-\frac{\beta_1}{\sigma} \;\;\;\;\;\; (24)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msqrt><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>12</mn></mfrac></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>σ</mi></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\Delta = \sqrt{\frac{(n-1)n(n+1)}{12}} \frac{\beta_1}{\sigma} \;\;\;\;\;\; (24)
+</annotation></semantics></math></p>
 <p><em>Lower one-sided alternative</em>
 (<code>alternative=&quot;less&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (1) in favor
-of the lower alternative hypothesis (3) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[t \le t_{\nu}(\alpha) \;\;\;\;\;\;
-(25)\]</span></p>
+of the lower alternative hypothesis (3) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+t \le t_{\nu}(\alpha) \;\;\;\;\;\; (25)
+</annotation></semantics></math></p>
 <p>and the power of this test is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
-t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\;
-(26)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>26</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \le t_{\nu}(\alpha)] = G[t_{\nu}(\alpha), \nu, \Delta] \;\;\;\;\;\; (26)
+</annotation></semantics></math></p>
 <p><em>Two-sided alternative</em>
 (<code>alternative=&quot;two.sided&quot;</code>)<br />
 The standard Student’s t-test rejects the null hypothesis (14) in favor
-of the two-sided alternative hypothesis (17) at level-<span class="math inline">\(\alpha\)</span> if</p>
-<p><span class="math display">\[|t| \ge t_{\nu}(1 - \alpha/2)
-\;\;\;\;\;\; (27)\]</span></p>
+of the two-sided alternative hypothesis (17) at
+level-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+if</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>27</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+|t| \ge t_{\nu}(1 - \alpha/2) \;\;\;\;\;\; (27)
+</annotation></semantics></math></p>
 <p>and the power of this test is given by:</p>
-<p><span class="math display">\[1 - \beta = Pr[t_{\nu, \Delta} \le
-t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 -
-\alpha/2)]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1
-- G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (28)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t_{\nu, \Delta} \le t_{\nu}(\alpha/2)] + Pr[t_{\nu, \Delta} \ge t_{\nu}(1 - \alpha/2)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>28</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha/2), \nu, \Delta] + 1 - G[t_{\nu}(1 - \alpha/2), \nu, \Delta] \;\;\;\;\;\; (28)
+</annotation></semantics></math></p>
 <p>The power of the t-test given in Equation (28) can also be expressed
 in terms of the cumulative distribution function of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
-F-distribution</a> as follows. Let <span class="math inline">\(F_{\nu_1,
-\nu_2, \Delta}\)</span> denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
-F random variable</a> with <span class="math inline">\(\nu_1\)</span>
-and <span class="math inline">\(\nu_2\)</span> degrees of freedom and
-non-centrality parameter <span class="math inline">\(\Delta\)</span>,
-and let <span class="math inline">\(H(x, \nu_1, \nu_2, \Delta)\)</span>
+F-distribution</a> as follows. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><annotation encoding="application/x-tex">F_{\nu_1, \nu_2, \Delta}</annotation></semantics></math>
+denote a <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">non-central
+F random variable</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\nu_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\nu_2</annotation></semantics></math>
+degrees of freedom and non-centrality parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(x, \nu_1, \nu_2, \Delta)</annotation></semantics></math>
 denote the cumulative distribution function of this random variable
-evaluated at <span class="math inline">\(x\)</span>. Also, let <span class="math inline">\(F_{\nu_1, \nu_2}(p)\)</span> denote the <span class="math inline">\(p\)</span>’th quantile of the central
-F-distribution with <span class="math inline">\(\nu_1\)</span> and <span class="math inline">\(\nu_2\)</span> degrees of freedom. It can be shown
-that</p>
-<p><span class="math display">\[(t_{\nu, \Delta})^2 \cong F_{1, \nu,
-\Delta^2} \;\;\;\;\;\; (29)\]</span></p>
-<p>where <span class="math inline">\(\cong\)</span> denotes “equal in
-distribution”. Thus, it follows that</p>
-<p><span class="math display">\[[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1
-- \alpha) \;\;\;\;\;\; (30)\]</span></p>
+evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Also, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ν</mi><mn>2</mn></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{\nu_1, \nu_2}(p)</annotation></semantics></math>
+denote the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of the central F-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\nu_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\nu_2</annotation></semantics></math>
+degrees of freedom. It can be shown that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≅</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup></mrow></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+(t_{\nu, \Delta})^2 \cong F_{1, \nu, \Delta^2} \;\;\;\;\;\; (29)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≅</mo><annotation encoding="application/x-tex">\cong</annotation></semantics></math>
+denotes “equal in distribution”. Thus, it follows that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>=</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+[t_{\nu}(1 - \alpha/2)]^2 = F_{1, \nu}(1 - \alpha) \;\;\;\;\;\; (30)
+</annotation></semantics></math></p>
 <p>so the formula for the power of the t-test given in Equation (28) can
 also be written as:</p>
-<p><span class="math display">\[1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge
-[t_{\nu}(1 - \alpha/2)]^2\}\]</span></p>
-<p><span class="math display">\[= Pr[F_{1, \nu, \Delta^2} \ge F_{1,
-\nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2]
-\;\;\;\;\;\; (31)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≥</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr\{(t_{\nu, \Delta})^2  \ge [t_{\nu}(1 - \alpha/2)]^2\}
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup></mrow></msub><mo>≥</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>1</mn><mo>,</mo><mi>ν</mi><mo>,</mo><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= Pr[F_{1, \nu, \Delta^2} \ge F_{1, \nu}(1 - \alpha)] = 1 - H[F_{1, \nu}(1-\alpha), 1, \nu, \Delta^2] \;\;\;\;\;\; (31)
+</annotation></semantics></math></p>
 <p><strong><em>Approximate Power Calculations</em></strong>
 (<code>approx=TRUE</code>)<br />
 Zar (2010, pp.115–118) presents an approximation to the power for the
 t-test given in Equations (21), (26), and (28) above. His approximation
 to the power can be derived by using the approximation</p>
-<p><span class="math display">\[\sqrt{S_{xx}} \frac{\beta_1}{s} \approx
-\sqrt{SS_{xx}} \frac{\beta_1}{\sigma} = \Delta \;\;\;\;\;\;
-(32)\]</span></p>
-<p>where <span class="math inline">\(\approx\)</span> denotes
-“approximately equal to”. Zar’s approximation can be summarized in terms
-of the cumulative distribution function of the non-central
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mfrac><mo>≈</mo><msqrt><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>σ</mi></mfrac><mo>=</mo><mi mathvariant="normal">Δ</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\sqrt{S_{xx}} \frac{\beta_1}{s} \approx \sqrt{SS_{xx}} \frac{\beta_1}{\sigma} = \Delta \;\;\;\;\;\; (32)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≈</mo><annotation encoding="application/x-tex">\approx</annotation></semantics></math>
+denotes “approximately equal to”. Zar’s approximation can be summarized
+in terms of the cumulative distribution function of the non-central
 t-distribution as follows:</p>
-<p><span class="math display">\[G(x, \nu, \Delta) \approx G(x - \Delta,
-\nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (33)\]</span></p>
-<p>where <span class="math inline">\(G(x, \nu)\)</span> denotes the
-cumulative distribution function of the central Student’s t-distribution
-with <span class="math inline">\(\nu\)</span> degrees of freedom
-evaluated at <span class="math inline">\(x\)</span>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+G(x, \nu, \Delta) \approx G(x - \Delta, \nu, 0) = G(x - \Delta, \nu) \;\;\;\;\;\; (33)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x, \nu)</annotation></semantics></math>
+denotes the cumulative distribution function of the central Student’s
+t-distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
 <p>The following three subsections explicitly derive the approximation
 to the power of the t-test for each of the three alternative
 hypotheses.</p>
@@ -2048,47 +2254,58 @@ hypotheses.</p>
 (<code>alternative=&quot;greater&quot;</code>)<br />
 The power for the upper one-sided alternative (15) given in Equation
 (21) can be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \ge t_{\nu}(1 -
-\alpha)]\]</span></p>
-<p><span class="math display">\[=
-Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) -
-\sqrt{S_{xx}}\frac{\beta_1}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \ge t_{\nu}(1 -
-\alpha) - \Delta]\]</span></p>
-<p><span class="math display">\[= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha)
-- \Delta]\]</span></p>
-<p><span class="math display">\[= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu]
-\;\;\;\;\;\; (34)\]</span></p>
-<p>where <span class="math inline">\(t_{\nu}\)</span> denotes a central
-Student’s t-random variable with <span class="math inline">\(\nu\)</span> degrees of freedom.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \ge t_{\nu}(1 - \alpha)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mrow><mi>s</mi><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow></mfrac><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) - \sqrt{S_{xx}}\frac{\beta_1}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \ge t_{\nu}(1 - \alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= 1 - Pr[t_{\nu} \le t_{\nu}(1 - \alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= 1 - G[t_{\nu}(1-\alpha) - \Delta, \nu] \;\;\;\;\;\; (34)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">t_{\nu}</annotation></semantics></math>
+denotes a central Student’s t-random variable with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom.</p>
 <p><em>Lower one-sided alternative</em>
 (<code>alternative=&quot;less&quot;</code>)<br />
 The power for the lower one-sided alternative (16) given in Equation
 (26) can be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \le
-t_{\nu}(\alpha)]\]</span></p>
-<p><span class="math display">\[=
-Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha) -
-\sqrt{S_{xx}}\frac{\beta_1}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha) -
-\Delta]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha) - \Delta, \nu]
-\;\;\;\;\;\; (35)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \le t_{\nu}(\alpha)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mrow><mi>s</mi><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow></mfrac><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha) - \sqrt{S_{xx}}\frac{\beta_1}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \le t_{\nu}(\alpha) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha) - \Delta, \nu] \;\;\;\;\;\; (35)
+</annotation></semantics></math></p>
 <p><em>Two-sided alternative</em>
 (<code>alternative=&quot;two.sided&quot;</code>)<br />
 The power for the two-sided alternative (17) given in Equation (28) can
 be approximated as:</p>
-<p><span class="math display">\[1 - \beta = Pr[t \le t_{\nu}(\alpha/2)]
-+ Pr[t \ge t_{\nu}(1 - \alpha/2)]\]</span></p>
-<p><span class="math display">\[=
-Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha/2) -
-\sqrt{SS_{xx}}\frac{\beta_1}{s}] +
-Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) -
-\sqrt{SS_{xx}}\frac{\beta_1}{s}]\]</span></p>
-<p><span class="math display">\[\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2)
-- \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]\]</span></p>
-<p><span class="math display">\[= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1
-- G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (36)\]</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+1 - \beta = Pr[t \le t_{\nu}(\alpha/2)] + Pr[t \ge t_{\nu}(1 - \alpha/2)]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mrow><mi>s</mi><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow></mfrac><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mfrac><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mrow><mi>s</mi><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow></mfrac><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow></msqrt><mfrac><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mfrac><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+= Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \le t_{\nu}(\alpha/2) - \sqrt{SS_{xx}}\frac{\beta_1}{s}] + Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) - \sqrt{SS_{xx}}\frac{\beta_1}{s}]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>P</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo>≥</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">
+\approx Pr[t_{\nu} \le t_{\nu}(\alpha/2) - \Delta] + Pr[t_{\nu} \ge t_{\nu}(1 - \alpha/2) - \Delta]
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>1</mn><mo>−</mo><mi>G</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>ν</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>36</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+= G[t_{\nu}(\alpha/2) - \Delta, \nu] + 1 - G[t_{\nu}(1-\alpha/2) - \Delta, \nu] \;\;\;\;\;\; (36)
+</annotation></semantics></math></p>
 </div>
 
 
@@ -2096,15 +2313,6 @@ Pr[\frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} \ge t_{\nu}(1 - \alpha) -
 <!-- code folding -->
 
 
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
 
 </body>
 </html>

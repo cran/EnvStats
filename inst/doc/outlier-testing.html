@@ -258,83 +258,142 @@ distributions and parameter estimation</a></li>
 <div id="rosnertest" class="section level2">
 <h2>rosnerTest</h2>
 <p>Help topic: <a href="../help/rosnerTest"><code>rosnerTest</code></a>.</p>
-<p>Let <span class="math inline">\(x_1, x_2, \ldots, x_n\)</span> denote
-the <span class="math inline">\(n\)</span> observations. We assume that
-<span class="math inline">\(n-k\)</span> of these observations come from
-the same normal (Gaussian) distribution, and that the <span class="math inline">\(k\)</span> most “extreme” observations may or may
-not represent observations from a different distribution. Let <span class="math inline">\(x^{*}_1, x^{*}_2, \ldots, x^{*}_{n-i}\)</span>
-denote the <span class="math inline">\(n-i\)</span> observations left
-after omiting the <span class="math inline">\(i\)</span> most extreme
-observations, where <span class="math inline">\(i = 0, 1, \ldots,
-k-1\)</span>. Let <span class="math inline">\(\bar{x}^{(i)}\)</span> and
-<span class="math inline">\(s^{(i)}\)</span> denote the mean and
-standard deviation, respectively, of the <span class="math inline">\(n-i\)</span> observations in the data that remain
-after removing the <span class="math inline">\(i\)</span> most extreme
-observations. Thus, <span class="math inline">\(\bar{x}^{(0)}\)</span>
-and <span class="math inline">\(s^{(0)}\)</span> denote the mean and
-standard deviation for the full sample, and in general</p>
-<p><span class="math display">\[\bar{x}^{(i)} =
-\frac{1}{n-i}\sum_{j=1}^{n-i} x^{*}_j \;\;\;\;\;\; (1)\]</span></p>
-<p><span class="math display">\[s^{(i)} = \sqrt{\frac{1}{n-i-1}
-\sum_{j=1}^{n-i} (x^{*}_j - \bar{x}^{(i)})^2} \;\;\;\;\;\;
-(2)\]</span></p>
-<p>For a specified value of <span class="math inline">\(i\)</span>, the
-most extreme observation <span class="math inline">\(x^{(i)}\)</span> is
-the one that is the greatest distance from the mean for that data set,
-i.e.,</p>
-<p><span class="math display">\[x^{(i)} = \max_{j=1,2,\ldots,n-i}
-|x^{*}_j - \bar{x}^{(i)}| \;\;\;\;\;\; (3)\]</span></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_1, x_2, \ldots, x_n</annotation></semantics></math>
+denote the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+observations. We assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n-k</annotation></semantics></math>
+of these observations come from the same normal (Gaussian) distribution,
+and that the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+most “extreme” observations may or may not represent observations from a
+different distribution. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mn>1</mn><mo>*</mo></msubsup><mo>,</mo><msubsup><mi>x</mi><mn>2</mn><mo>*</mo></msubsup><mo>,</mo><mi>…</mi><mo>,</mo><msubsup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow><mo>*</mo></msubsup></mrow><annotation encoding="application/x-tex">x^{*}_1, x^{*}_2, \ldots, x^{*}_{n-i}</annotation></semantics></math>
+denote the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">n-i</annotation></semantics></math>
+observations left after omiting the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+most extreme observations, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i = 0, 1, \ldots, k-1</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\bar{x}^{(i)}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">s^{(i)}</annotation></semantics></math>
+denote the mean and standard deviation, respectively, of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">n-i</annotation></semantics></math>
+observations in the data that remain after removing the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+most extreme observations. Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\bar{x}^{(0)}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">s^{(0)}</annotation></semantics></math>
+denote the mean and standard deviation for the full sample, and in
+general</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></munderover><msubsup><mi>x</mi><mi>j</mi><mo>*</mo></msubsup><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\bar{x}^{(i)} = \frac{1}{n-i}\sum_{j=1}^{n-i} x^{*}_j \;\;\;\;\;\; (1)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></munderover><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>j</mi><mo>*</mo></msubsup><mo>−</mo><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+s^{(i)} = \sqrt{\frac{1}{n-i-1} \sum_{j=1}^{n-i} (x^{*}_j - \bar{x}^{(i)})^2} \;\;\;\;\;\; (2)
+</annotation></semantics></math></p>
+<p>For a specified value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+the most extreme observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">x^{(i)}</annotation></semantics></math>
+is the one that is the greatest distance from the mean for that data
+set, i.e.,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>i</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><msubsup><mi>x</mi><mi>j</mi><mo>*</mo></msubsup><mo>−</mo><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">|</mo><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+x^{(i)} = \max_{j=1,2,\ldots,n-i} |x^{*}_j - \bar{x}^{(i)}| \;\;\;\;\;\; (3)
+</annotation></semantics></math></p>
 <p>Thus, an extreme observation may be the smallest or the largest one
 in that data set.</p>
-<p>Rosner’s test is based on the <span class="math inline">\(k\)</span>
-statistics <span class="math inline">\(R_1, R_2, \ldots, R_k\)</span>,
+<p>Rosner’s test is based on the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+statistics
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>,</mo><msub><mi>R</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>R</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">R_1, R_2, \ldots, R_k</annotation></semantics></math>,
 which represent the extreme Studentized deviates computed from
-successively reduced samples of size <span class="math inline">\(n, n-1,
-\ldots, n-k+1\)</span>:</p>
-<p><span class="math display">\[R_{i+1} = \frac{|x^{(i)} -
-\bar{x}^{(i)}|}{s^{(i)}} \;\;\;\;\;\; (4)\]</span></p>
-<p>Critical values for <span class="math inline">\(R_{i+1}\)</span> are
-denoted <span class="math inline">\(\lambda_{i+1}\)</span> and are
-computed as:</p>
-<p><span class="math display">\[\lambda_{i+1} = \frac{t_{p, n-i-2}
-(n-i-1)}{\sqrt{(n-i-2 + t^{2}_{p, n-i-2}) (n-i)}} \;\;\;\;\;\;
-(5)\]</span></p>
-<p>where <span class="math inline">\(t_{p, \nu}\)</span> denotes the
-<span class="math inline">\(p\)</span>’th quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
-t-distribution</a> with <span class="math inline">\(\nu\)</span> degrees
-of freedom, and in this case</p>
-<p><span class="math display">\[p = 1 - \frac{\alpha/2}{n - i}
-\;\;\;\;\;\; (6)\]</span></p>
-<p>where <span class="math inline">\(\alpha\)</span> denotes the Type I
-error level.</p>
+successively reduced samples of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n, n-1, \ldots, n-k+1</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>−</mo><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">|</mo></mrow><msup><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+R_{i+1} = \frac{|x^{(i)} - \bar{x}^{(i)}|}{s^{(i)}} \;\;\;\;\;\; (4)
+</annotation></semantics></math></p>
+<p>Critical values for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">R_{i+1}</annotation></semantics></math>
+are denoted
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\lambda_{i+1}</annotation></semantics></math>
+and are computed as:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mrow><mi>p</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>2</mn><mo>+</mo><msubsup><mi>t</mi><mrow><mi>p</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>2</mn></mrow><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\lambda_{i+1} = \frac{t_{p, n-i-2} (n-i-1)}{\sqrt{(n-i-2 + t^{2}_{p, n-i-2}) (n-i)}} \;\;\;\;\;\; (5)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>p</mi><mo>,</mo><mi>ν</mi></mrow></msub><annotation encoding="application/x-tex">t_{p, \nu}</annotation></semantics></math>
+denotes the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>’th
+quantile of <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html">Student’s
+t-distribution</a> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom, and in this case</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>α</mi><mi>/</mi><mn>2</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+p = 1 - \frac{\alpha/2}{n - i} \;\;\;\;\;\; (6)
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+denotes the Type I error level.</p>
 <p>The algorithm for determining the number of outliers is as
 follows:</p>
 <ol style="list-style-type: decimal">
-<li>Compare <span class="math inline">\(R_k\)</span> with <span class="math inline">\(\lambda_k\)</span>. If <span class="math inline">\(R_k &gt; \lambda_k\)</span> then conclude the
-<span class="math inline">\(k\)</span> most extreme values are
-outliers.</li>
-<li>If <span class="math inline">\(R_k \le \lambda_k\)</span> then
-compare <span class="math inline">\(R_{k-1}\)</span> with <span class="math inline">\(\lambda_{k-1}\)</span>. If <span class="math inline">\(R_{k-1} &gt; \lambda_{k-1}\)</span> then conclude
-the <span class="math inline">\(k-1\)</span> most extreme values are
-outliers.</li>
+<li>Compare
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>k</mi></msub><annotation encoding="application/x-tex">R_k</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\lambda_k</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">R_k &gt; \lambda_k</annotation></semantics></math>
+then conclude the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+most extreme values are outliers.</li>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>k</mi></msub><mo>≤</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">R_k \le \lambda_k</annotation></semantics></math>
+then compare
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">R_{k-1}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">\lambda_{k-1}</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&gt;</mo><msub><mi>λ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">R_{k-1} &gt; \lambda_{k-1}</annotation></semantics></math>
+then conclude the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+most extreme values are outliers.</li>
 <li>Continue in this fashion until a certain number of outliers have
 been identified or Rosner’s test finds no outliers at all.</li>
 </ol>
 <p>Based on a study using N=1,000 simulations, Rosner’s (1983) Table 1
 shows the estimated true Type I error of declaring at least one outlier
-when none exists for various sample sizes <span class="math inline">\(n\)</span> ranging from 10 to 100, and the
-declared maximum number of outliers <span class="math inline">\(k\)</span> ranging from 1 to 10. Based on that
-table, Roser (1983) declared that for an assumed Type I error level of
-0.05, as long as <span class="math inline">\(n \ge 25\)</span>, the
-estimated <span class="math inline">\(\alpha\)</span> levels are quite
-close to 0.05, and that similar results were obtained assuming a Type I
-error level of 0.01. However, the table below is an expanded version of
-Rosner’s (1983) Table 1 and shows results based on N=10,000 simulations.
-You can see that for an assumed Type I error of 0.05, the test maintains
-the Type I error fairly well for sample sizes as small as <span class="math inline">\(n = 3\)</span> as long as <span class="math inline">\(k = 1\)</span>, and for <span class="math inline">\(n \ge 15\)</span>, as long as <span class="math inline">\(k \le 2\)</span>. Also, for an assumed Type I
-error of 0.01, the test maintains the Type I error fairly well for
-sample sizes as small as <span class="math inline">\(n = 15\)</span> as
-long as <span class="math inline">\(k \le 7\)</span>.</p>
+when none exists for various sample sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+ranging from 10 to 100, and the declared maximum number of outliers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+ranging from 1 to 10. Based on that table, Roser (1983) declared that
+for an assumed Type I error level of 0.05, as long as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">n \ge 25</annotation></semantics></math>,
+the estimated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+levels are quite close to 0.05, and that similar results were obtained
+assuming a Type I error level of 0.01. However, the table below is an
+expanded version of Rosner’s (1983) Table 1 and shows results based on
+N=10,000 simulations. You can see that for an assumed Type I error of
+0.05, the test maintains the Type I error fairly well for sample sizes
+as small as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n = 3</annotation></semantics></math>
+as long as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math>,
+and for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n \ge 15</annotation></semantics></math>,
+as long as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k \le 2</annotation></semantics></math>.
+Also, for an assumed Type I error of 0.01, the test maintains the Type I
+error fairly well for sample sizes as small as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n = 15</annotation></semantics></math>
+as long as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k \le 7</annotation></semantics></math>.</p>
 <p>Based on these results, when <code>warn=TRUE</code>, a warning is
 issued for the following cases indicating that the assumed Type I error
 may not be correct:</p>
@@ -355,7 +414,9 @@ given for this case because simulations have not been done for this
 case.</li>
 </ul>
 <p><strong>Table 1a.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 3 to 5.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+3 to 5.</p>
 <table>
 <tbody>
 <tr>
@@ -369,7 +430,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -378,7 +439,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -386,13 +447,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -401,7 +462,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -543,8 +604,9 @@ case.</li>
 </tbody>
 </table>
 <p><strong>Table 1b.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 6 to
-10.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+6 to 10.</p>
 <table>
 <tbody>
 <tr>
@@ -558,7 +620,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -567,7 +629,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -575,13 +637,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -590,7 +652,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -1096,8 +1158,9 @@ case.</li>
 </tbody>
 </table>
 <p><strong>Table 1c.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 11 to
-15.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+11 to 15.</p>
 <table>
 <tbody>
 <tr>
@@ -1111,7 +1174,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -1120,7 +1183,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -1128,13 +1191,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -1143,7 +1206,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -1961,8 +2024,9 @@ case.</li>
 </tbody>
 </table>
 <p><strong>Table 1d.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 16 to
-20.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+16 to 20.</p>
 <table>
 <tbody>
 <tr>
@@ -1976,7 +2040,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -1985,7 +2049,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -1993,13 +2057,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -2008,7 +2072,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -3164,8 +3228,9 @@ case.</li>
 </tbody>
 </table>
 <p><strong>Table 1e.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 21 to
-25.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+21 to 25.</p>
 <table>
 <tbody>
 <tr>
@@ -3179,7 +3244,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -3188,7 +3253,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -3196,13 +3261,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -3211,7 +3276,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -4523,8 +4588,9 @@ case.</li>
 </tbody>
 </table>
 <p><strong>Table 1f.</strong> Observed Type I Error Levels based on
-10,000 Simulations, <span class="math inline">\(n =\)</span> 26 to
-30.</p>
+10,000 Simulations,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">n =</annotation></semantics></math>
+26 to 30.</p>
 <table>
 <tbody>
 <tr>
@@ -4538,7 +4604,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -4547,7 +4613,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -4555,13 +4621,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -4570,7 +4636,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -5896,7 +5962,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -5905,7 +5971,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -5913,13 +5979,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -5928,7 +5994,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -7254,7 +7320,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.05\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>
 </td>
 <td>
  
@@ -7263,7 +7329,7 @@ case.</li>
 <strong>Assumed</strong>
 </td>
 <td>
-<span class="math inline">\(\alpha=0.01\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math>
 </td>
 <td>
  
@@ -7271,13 +7337,13 @@ case.</li>
 </tr>
 <tr>
 <td>
-<span class="math inline">\(n\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(k\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -7286,7 +7352,7 @@ case.</li>
 <em>95% UCL</em>
 </td>
 <td>
-<span class="math inline">\(\hat{\alpha}\)</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>α</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{\alpha}</annotation></semantics></math>
 </td>
 <td>
 <em>95% LCL</em>
@@ -8604,15 +8670,6 @@ case.</li>
 <!-- code folding -->
 
 
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
 
 </body>
 </html>
